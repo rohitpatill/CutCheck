@@ -2,18 +2,28 @@
 
 Health insurers in India deducted ₹18,521 crore from claims in 2024–25 ([IRDAI Annual Report](https://irdai.gov.in/annual-reports), Table I.29). The person who gets the settlement letter is left with a table of cuts and one-line reasons.
 
-CutCheck reads three documents together: the insurer's settlement letter, the hospital bill and the policy. It lists every deduction, checks that the figures agree to the paisa, and marks each deduction on the original page.
+CutCheck reads three documents together: the insurer's settlement letter, the hospital bill and the policy. It compares every deduction with the policy's own wording and gives it one of four stamps:
+
+| Stamp                           | Meaning                                                      |
+| ------------------------------- | ------------------------------------------------------------ |
+| **Contradicted by your policy** | The wording rules the cut out, or allows less than was taken |
+| **Not explained**               | The insurer gave no clause, or no rates to support the cut   |
+| **Can't tell**                  | It depends on something the documents do not say             |
+| **Backed by your policy**       | The wording allows it and the amount is right                |
+
+Each stamp comes with the letter row, the policy clause and the bill lines, cropped from the original pages.
 
 Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 
 ## What works today
 
 - Upload a letter, bill and policy as PDF, JPG or PNG, or open the sample claim at `/sample`
-- Every deduction with the insurer's reason and the clause it cited, or a note that none was given
-- Four reconciliation checks between the letter and the bill
-- Each deduction marked on the page it came from
+- A stamp for every deduction, with the reason and the policy's exact words
+- The total that can be questioned, and a note when a co-payment would reduce it
+- Proof from all three documents side by side, or marked on the full page
+- Four checks that the letter and the bill agree to the paisa
 
-Next: checking each deduction against the policy wording, a spoken explanation, and a dispute letter.
+Next: the whole app in eight Indian languages, a spoken explanation, and a dispute letter.
 
 ## Run it
 
@@ -25,33 +35,39 @@ cp .env.example .env.local   # add your key
 npm run dev
 ```
 
-| Command                                | What it does                                                                                     |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `npm test`                             | Unit tests                                                                                       |
-| `npm run typecheck` and `npm run lint` | Static checks                                                                                    |
-| `npm run samples:build`                | Rebuilds the sample PDFs with a local Chrome or Edge                                             |
-| `npm run samples:record`               | Reads the samples through a running server and fails if any figure differs from the ground truth |
+| Command                                | What it does                                                                                              |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `npm test`                             | Unit tests                                                                                                |
+| `npm run typecheck` and `npm run lint` | Static checks                                                                                             |
+| `npm run samples:build`                | Rebuilds the sample PDFs with a local Chrome or Edge                                                      |
+| `npm run samples:record`               | Reads the samples through a running server and fails if any figure or stamp differs from the ground truth |
 
 ## How it is built
 
 ```
-src/domain      Claim model, money and reconciliation. Pure functions, no framework or network.
-src/server      Sarvam client, document reading, signed job tokens, request guards.
-src/app         Pages and one API route.
+src/domain      Claim model, money, reconciliation and the verdict rules. Pure functions, no framework or network.
+src/server      Sarvam client, document reading, policy checks, request guards.
+src/app         Pages and two API routes.
+src/i18n        Every sentence the verdict screens show.
 src/components  Upload, case and document viewer.
 samples         The sample claim, its PDFs and the script that checks them.
 ```
 
-Three rules shape the code:
+Four rules shape the code:
 
 1. **Models read, code calculates.** Sarvam Document AI turns pages into fields. Sums and comparisons use whole paise in `src/domain`.
 2. **Model output is untrusted input.** Every field is validated. A value that cannot be read becomes "not known", never zero.
-3. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
+3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree on what a clause means, or the stamp is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
+4. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
 
-### Sarvam Document AI
+### Sarvam products
 
-- **Extract** reads the letter, the bill and the policy schedule into fixed schemas, with positions.
-- **Parse** reads the policy wording into passages that can be quoted and marked.
+| Product              | Used for                                                           |
+| -------------------- | ------------------------------------------------------------------ |
+| Document AI, Extract | Letter, bill and policy schedule into fixed fields, with positions |
+| Document AI, Parse   | Policy wording into passages that can be quoted and marked         |
+| Sarvam 105B          | Links deductions to bill lines and finds the deciding clauses      |
+| Sarvam Prism         | Second opinion on what each clause says, with a probability        |
 
 ### Security and privacy
 
