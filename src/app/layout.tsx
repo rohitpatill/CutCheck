@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | CutCheck",
   },
   description:
-    "Your insurer paid less than you claimed. CutCheck lists every deduction and shows where it appears on your own documents.",
+    "Your insurer paid less than you claimed. CutCheck compares every deduction with your own policy and shows the proof on the page.",
 };
 
 export const viewport: Viewport = { themeColor: "#eef0ec" };

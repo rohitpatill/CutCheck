@@ -1,8 +1,8 @@
 import { Intake } from "@/components/intake/intake";
 import { LetterExcerpt } from "@/components/letter-excerpt";
-import { sampleClaim } from "@/data/sample";
+import { sampleClaim, sampleFindings } from "@/data/sample";
 
-const SHOWN = ["Implants", "Surgeon fee", "Non-medical items"];
+const SHOWN = ["Room rent above eligibility", "Implants", "Surgeon fee"];
 
 export default function HomePage() {
   const { letter } = sampleClaim;
@@ -15,13 +15,14 @@ export default function HomePage() {
               Your insurer cut your claim. <span className="marked">Check every rupee.</span>
             </h1>
             <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
-              CutCheck reads your settlement letter, hospital bill and policy together. It lists
-              every deduction, checks that the totals add up, and shows you the exact line each
-              figure came from.
+              CutCheck compares every deduction with your own policy. It shows which cuts the
+              wording backs, which it contradicts, and which your insurer never explained, with the
+              proof marked on the page.
             </p>
           </div>
           <LetterExcerpt
             letter={letter}
+            findings={sampleFindings}
             marked={letter.deductions.filter(({ description }) => SHOWN.includes(description))}
           />
         </section>

@@ -1,12 +1,16 @@
+import { Stamp } from "@/components/case/stamp";
 import type { Deduction, SettlementLetter } from "@/domain/claim";
 import { formatRupees, subtract, ZERO } from "@/domain/money";
+import type { Finding } from "@/domain/verdict";
 
-/** The hero picture is the sample letter's real figures, not an illustration. */
+/** The hero picture is the sample claim's real figures and findings. */
 export function LetterExcerpt({
   letter,
+  findings,
   marked,
 }: {
   letter: SettlementLetter;
+  findings: readonly Finding[];
   marked: readonly Deduction[];
 }) {
   const totals = [
@@ -55,7 +59,14 @@ export function LetterExcerpt({
             <tr key={deduction.id} className="border-b border-line align-top">
               <td className="py-2 pr-4">
                 <span className="marked">{deduction.description}</span>
-                <span className="block text-xs text-ink-soft">{deduction.reason}</span>
+                <span className="mt-0.5 mb-2 block text-xs text-ink-soft">{deduction.reason}</span>
+                {findings
+                  .filter(({ deductionId }) => deductionId === deduction.id)
+                  .map(({ stamp }) => (
+                    <span key={stamp} className="font-sans">
+                      <Stamp stamp={stamp} />
+                    </span>
+                  ))}
               </td>
               <td className="amount py-2 text-right">{formatRupees(deduction.amount)}</td>
             </tr>
