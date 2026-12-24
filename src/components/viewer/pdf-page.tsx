@@ -7,11 +7,13 @@ import { useEffect, useRef, useState } from "react";
 export function PdfPage({
   pdf,
   page,
+  label,
   onReady,
 }: {
   pdf: PDFDocumentProxy;
   page: number;
-  onReady: () => void;
+  label: string;
+  onReady: (ratio: number) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ratio, setRatio] = useState("210 / 297");
@@ -35,7 +37,7 @@ export function PdfPage({
       const task = proxy.render({ canvas: target, viewport });
       cancel = () => task.cancel();
       await task.promise;
-      if (isCurrent) onReady();
+      if (isCurrent) onReady(natural.height / natural.width);
     }
 
     draw(element).catch((error: unknown) => {
@@ -48,5 +50,13 @@ export function PdfPage({
     };
   }, [pdf, page, onReady]);
 
-  return <canvas ref={canvas} className="block w-full" style={{ aspectRatio: ratio }} />;
+  return (
+    <canvas
+      ref={canvas}
+      role="img"
+      aria-label={label}
+      className="block w-full"
+      style={{ aspectRatio: ratio }}
+    />
+  );
 }

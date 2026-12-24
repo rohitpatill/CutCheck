@@ -83,7 +83,7 @@
 }
 
 @utility reading-bar {
-  background: linear-gradient(90deg, var(--color-marker), var(--color-marker)) no-repeat;
+  background: linear-gradient(var(--bar, var(--color-marker)) 0 100%) no-repeat;
   background-size: 35% 100%;
   animation: reading 1.6s ease-in-out infinite alternate;
 }

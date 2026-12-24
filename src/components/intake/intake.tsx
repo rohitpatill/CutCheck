@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
-import { CaseView, type DocumentSources } from "@/components/case/case-view";
+import { CaseView } from "@/components/case/case-view";
 import { SiteHeader } from "@/components/site-header";
+import type { DocumentSources } from "@/components/viewer/document-viewer";
 import { type Claim, DOCUMENT_KINDS } from "@/domain/claim";
 import { DocumentSlot } from "./document-slot";
 import { type Readings, useReadings } from "./use-readings";
+import { useVerdicts } from "./use-verdicts";
 
 function toClaim({ letter, bill, policy }: Readings): Claim | null {
   if (letter.state !== "done" || bill.state !== "done" || policy.state !== "done") return null;
@@ -27,6 +29,7 @@ function toSources({ letter, bill, policy }: Readings): DocumentSources | null {
 /** Shows the landing page until all three documents are read, then the case. */
 export function Intake({ children }: { children: ReactNode }) {
   const { readings, start } = useReadings();
+  const { verdicts, check } = useVerdicts();
   const [isOpen, setIsOpen] = useState(false);
   const claim = toClaim(readings);
   const sources = toSources(readings);
@@ -47,7 +50,7 @@ export function Intake({ children }: { children: ReactNode }) {
             Change documents
           </button>
         </SiteHeader>
-        <CaseView claim={claim} sources={sources} />
+        <CaseView claim={claim} verdicts={verdicts} sources={sources} />
       </>
     );
   }
@@ -79,10 +82,14 @@ export function Intake({ children }: { children: ReactNode }) {
             <button
               type="button"
               disabled={!claim}
-              onClick={() => setIsOpen(true)}
+              onClick={() => {
+                if (!claim) return;
+                setIsOpen(true);
+                void check(claim);
+              }}
               className="h-12 rounded-md bg-ink px-6 font-semibold text-sheet transition-colors hover:bg-ink/85 disabled:bg-line disabled:text-ink-soft"
             >
-              See the deductions
+              Check the deductions
             </button>
             <Link href="/sample" className="font-semibold underline underline-offset-4">
               Open a sample claim
