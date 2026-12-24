@@ -8,9 +8,10 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { bill, billTotal, deductedTotal, deductions, paidTotal } from "./claim.mjs";
+import { bill, billTotal, deductedTotal, deductions, paidTotal, stamps } from "./claim.mjs";
 
-const api = `${process.env.BASE_URL ?? "http://localhost:3000"}/api/documents`;
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+const api = `${base}/api/documents`;
 const root = path.resolve(import.meta.dirname, "..");
 
 async function read(kind) {
@@ -50,7 +51,18 @@ assert.deepEqual(
   ),
 );
 
-const target = path.join(root, "src/data/sample-claim.json");
 const claim = { letter: letterData, bill: billData, policy: policyData };
-await writeFile(target, `${JSON.stringify(claim, null, 2)}\n`);
-console.log("Every figure matches the ground truth. Saved", path.relative(root, target));
+const checked = await fetch(`${base}/api/verdicts`, {
+  method: "POST",
+  body: JSON.stringify(claim),
+});
+const { findings, error } = await checked.json();
+if (!findings) throw new Error(`verdicts: ${error?.message}`);
+assert.deepEqual(
+  findings.map(({ stamp }) => stamp),
+  stamps,
+);
+
+const target = path.join(root, "src/data/sample-claim.json");
+await writeFile(target, `${JSON.stringify({ claim, findings }, null, 2)}\n`);
+console.log("Every figure and stamp matches the ground truth. Saved", path.relative(root, target));

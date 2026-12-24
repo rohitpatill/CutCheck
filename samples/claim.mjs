@@ -114,3 +114,16 @@ export const billTotal = total(
 );
 export const deductedTotal = total(deductions.map(([, amount]) => amount));
 export const paidTotal = billTotal - deductedTotal;
+
+/** The right stamp for each deduction, in the letter's order, decided by hand. */
+export const stamps = [
+  "backed", // ₹3,000 a day over the limit, for 4 days
+  "backed", // clause 1.1 names every one of these charges
+  "contradicted", // clause 1.1 leaves out pharmacy
+  "contradicted", // clause 1.1 leaves out implants
+  "contradicted", // clause 1.1 leaves out diagnostics
+  "unexplained", // no clause and no comparison of rates
+  "unexplained", // no clause and no list of items
+  "backed", // clause 5.4 names these charges
+  "unclear", // depends on an age the schedule does not give
+];

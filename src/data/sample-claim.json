@@ -1,1128 +1,2147 @@
 {
-  "letter": {
-    "insurer": "Suraksha General Insurance Co. Ltd.",
-    "claimNumber": "CLM-26-1177402",
-    "policyNumber": "SGI/FHP/2026/0048213",
-    "patient": "Savitri Deshmukh",
-    "letterDate": "2026-12-08",
-    "documentsReceivedDate": "2026-11-20",
-    "claimed": 31535000,
-    "totalDeducted": 15785000,
-    "paid": 15750000,
-    "deductions": [
-      {
-        "id": "deduction-1",
-        "description": "Room rent above eligibility",
-        "amount": 1200000,
-        "reason": "Room rent restricted to ₹5,000 per day for 4 days",
-        "citedClause": "3.1",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.5733302849992941, 0.8875777522910953, 0.5858626744076081]
-        }
-      },
-      {
-        "id": "deduction-2",
-        "description": "Surgeon, anaesthetist, visits, theatre, nursing, physiotherapy",
-        "amount": 5137500,
-        "reason": "Proportionate deduction at 37.5% due to higher room category",
-        "citedClause": "3.2",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.600054913912365, 0.8875777522910953, 0.6268404387789919]
-        }
-      },
-      {
-        "id": "deduction-3",
-        "description": "Pharmacy",
-        "amount": 1065000,
-        "reason": "Proportionate deduction at 37.5% due to higher room category",
-        "citedClause": "3.2",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.6410326782837484, 0.8875777522910953, 0.6678182031503754]
-        }
-      },
-      {
-        "id": "deduction-4",
-        "description": "Implants",
-        "amount": 3450000,
-        "reason": "Proportionate deduction at 37.5% due to higher room category",
-        "citedClause": "3.2",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.6820104426551321, 0.8875777522910953, 0.7096867885235364]
-        }
-      },
-      {
-        "id": "deduction-5",
-        "description": "Diagnostics",
-        "amount": 547500,
-        "reason": "Proportionate deduction at 37.5% due to higher room category",
-        "citedClause": "3.2",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.7238790280282932, 0.8875777522910953, 0.75066455289492]
-        }
-      },
-      {
-        "id": "deduction-6",
-        "description": "Surgeon fee",
-        "amount": 1500000,
-        "reason": "Exceeds reasonable and customary charges",
-        "citedClause": null,
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.7648567923996767, 0.769626503538154, 0.7773891818079908]
-        }
-      },
-      {
-        "id": "deduction-7",
-        "description": "Non-medical items",
-        "amount": 985000,
-        "reason": "Not payable as per policy terms",
-        "citedClause": null,
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.7915814213127476, 0.6915069178100656, 0.8041138107210616]
-        }
-      },
-      {
-        "id": "deduction-8",
-        "description": "Registration and admission charges",
-        "amount": 150000,
-        "reason": "Administrative charges not payable",
-        "citedClause": "5.4",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.8183060502258184, 0.8875777522910953, 0.8450915750924453]
-        }
-      },
-      {
-        "id": "deduction-9",
-        "description": "Co-payment at 10% of admissible amount",
-        "amount": 1750000,
-        "reason": "Co-payment applicable as per policy schedule",
-        "citedClause": "3.4",
-        "anchor": {
-          "document": "letter",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.1292497638328468, 0.8592838145972019, 0.8875777522910953, 0.8860693394638288]
-        }
-      }
-    ]
-  },
-  "bill": {
-    "hospital": "NIRMALA MULTISPECIALITY HOSPITAL",
-    "billNumber": "NMH/IP/26-27/08114",
-    "patient": "Savitri Deshmukh",
-    "admissionDate": "2026-11-10",
-    "dischargeDate": "2026-11-14",
-    "total": 31535000,
-    "lines": [
-      {
-        "id": "line-1",
-        "section": "Room and nursing",
-        "description": "Single private room, 10 to 14 Nov 2026",
-        "quantity": 4,
-        "rate": 800000,
-        "amount": 3200000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.2834028587847505, 0.9141756806626111, 0.2953454271984376]
-        }
-      },
-      {
-        "id": "line-2",
-        "section": "Room and nursing",
-        "description": "Nursing charges",
-        "quantity": 4,
-        "rate": 120000,
-        "amount": 480000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.3065642036907118, 0.9141732248334826, 0.3185067723894615]
-        }
-      },
-      {
-        "id": "line-3",
-        "section": "Professional fees",
-        "description": "Surgeon fee, total knee replacement (right)",
-        "quantity": 1,
-        "rate": 6000000,
-        "amount": 6000000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.376048238978721, 0.9141756806626111, 0.38799080767747074]
-        }
-      },
-      {
-        "id": "line-4",
-        "section": "Professional fees",
-        "description": "Assistant surgeon fee",
-        "quantity": 1,
-        "rate": 1200000,
-        "amount": 1200000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.39920958416974495, 0.9141756806626111, 0.41115215258343196]
-        }
-      },
-      {
-        "id": "line-5",
-        "section": "Professional fees",
-        "description": "Anaesthetist fee",
-        "quantity": 1,
-        "rate": 1800000,
-        "amount": 1800000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.42237092907570617, 0.9141756806626111, 0.43431349777445594]
-        }
-      },
-      {
-        "id": "line-6",
-        "section": "Professional fees",
-        "description": "Physician visit",
-        "quantity": 4,
-        "rate": 100000,
-        "amount": 400000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.4455322742667302, 0.9141732248334826, 0.4574748426804172]
-        }
-      },
-      {
-        "id": "line-7",
-        "section": "Operation theatre",
-        "description": "Operation theatre charges, major",
-        "quantity": 1,
-        "rate": 3500000,
-        "amount": 3500000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.5159071305565168, 0.9141756806626111, 0.5278496989702037]
-        }
-      },
-      {
-        "id": "line-8",
-        "section": "Implants",
-        "description": "Total knee implant, cobalt-chromium",
-        "quantity": 1,
-        "rate": 8400000,
-        "amount": 8400000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.5853911655594632, 0.9141756806626111, 0.597333734258213]
-        }
-      },
-      {
-        "id": "line-9",
-        "section": "Implants",
-        "description": "Bone cement with antibiotic, 40 g",
-        "quantity": 2,
-        "rate": 400000,
-        "amount": 800000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.6085525107504872, 0.9141732248334826, 0.620495079449237]
-        }
-      },
-      {
-        "id": "line-10",
-        "section": "Pharmacy",
-        "description": "Inj. Cefuroxime 1.5 g",
-        "quantity": 6,
-        "rate": 41000,
-        "amount": 246000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.6780365460384964, 0.9141732248334826, 0.6899791144521835]
-        }
-      },
-      {
-        "id": "line-11",
-        "section": "Pharmacy",
-        "description": "Inj. Paracetamol 1 g",
-        "quantity": 12,
-        "rate": 38500,
-        "amount": 462000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.7011978912295204, 0.9141732248334826, 0.7131404596432074]
-        }
-      },
-      {
-        "id": "line-12",
-        "section": "Pharmacy",
-        "description": "Inj. Enoxaparin 40 mg",
-        "quantity": 5,
-        "rate": 62000,
-        "amount": 310000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.7252500571372589, 0.9141732248334826, 0.737192625550946]
-        }
-      },
-      {
-        "id": "line-13",
-        "section": "Pharmacy",
-        "description": "Inj. Tranexamic acid 500 mg",
-        "quantity": 4,
-        "rate": 19000,
-        "amount": 76000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.7484114023282831, 0.9141830667058668, 0.7603539707419699]
-        }
-      },
-      {
-        "id": "line-14",
-        "section": "Pharmacy",
-        "description": "Ringer lactate 500 ml",
-        "quantity": 10,
-        "rate": 9600,
-        "amount": 96000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.7715727472342443, 0.9141830667058668, 0.7835153159329941]
-        }
-      },
-      {
-        "id": "line-15",
-        "section": "Pharmacy",
-        "description": "Inj. Bupivacaine heavy 0.5%",
-        "quantity": 2,
-        "rate": 15500,
-        "amount": 31000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.7947340924252682, 0.9141830667058668, 0.8066766608389553]
-        }
-      },
-      {
-        "id": "line-16",
-        "section": "Pharmacy",
-        "description": "Inj. Pantoprazole 40 mg",
-        "quantity": 8,
-        "rate": 14500,
-        "amount": 116000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.8178954373312295, 0.9141732248334826, 0.8298380060299793]
-        }
-      },
-      {
-        "id": "line-17",
-        "section": "Pharmacy",
-        "description": "Epidural infusion, ropivacaine 0.2%",
-        "quantity": 4,
-        "rate": 148000,
-        "amount": 592000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.8410567825222535, 0.9141732248334826, 0.8529993512210032]
-        }
-      },
-      {
-        "id": "line-18",
-        "section": "Pharmacy",
-        "description": "Discharge medicines, 15 days",
-        "quantity": 1,
-        "rate": 911000,
-        "amount": 911000,
-        "anchor": {
-          "document": "bill",
-          "page": 1,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.8642181277132773, 0.9141732183792669, 0.8761606961269643]
-        }
-      },
-      {
-        "id": "line-19",
-        "section": "diagnostics",
-        "description": "Pre-operative blood profile",
-        "quantity": 1,
-        "rate": 385000,
-        "amount": 385000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.09401988934862905]
-        }
-      },
-      {
-        "id": "line-20",
-        "section": "diagnostics",
-        "description": "ECG",
-        "quantity": 1,
-        "rate": 65000,
-        "amount": 65000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.11718123425459032]
-        }
-      },
-      {
-        "id": "line-21",
-        "section": "diagnostics",
-        "description": "2D echocardiogram",
-        "quantity": 1,
-        "rate": 320000,
-        "amount": 320000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.1403425794456143]
-        }
-      },
-      {
-        "id": "line-22",
-        "section": "diagnostics",
-        "description": "X-ray knee, pre-operative",
-        "quantity": 2,
-        "rate": 70000,
-        "amount": 140000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.16439474535335294]
-        }
-      },
-      {
-        "id": "line-23",
-        "section": "diagnostics",
-        "description": "X-ray knee, post-operative",
-        "quantity": 2,
-        "rate": 70000,
-        "amount": 140000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.18755609054437689]
-        }
-      },
-      {
-        "id": "line-24",
-        "section": "diagnostics",
-        "description": "Complete blood count",
-        "quantity": 3,
-        "rate": 45000,
-        "amount": 135000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.19877486703665115, 0.9141732248334826, 0.21071743545033814]
-        }
-      },
-      {
-        "id": "line-25",
-        "section": "diagnostics",
-        "description": "Renal function test",
-        "quantity": 2,
-        "rate": 90000,
-        "amount": 180000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.22193621222767515, 0.9141732248334826, 0.23387878064136214]
-        }
-      },
-      {
-        "id": "line-26",
-        "section": "diagnostics",
-        "description": "HbA1c",
-        "quantity": 1,
-        "rate": 95000,
-        "amount": 95000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.25704012583238606]
-        }
-      },
-      {
-        "id": "line-27",
-        "section": "Physiotherapy",
-        "description": "Physiotherapy session",
-        "quantity": 4,
-        "rate": 80000,
-        "amount": 320000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.31458159242164563, 0.9141732248334826, 0.32652416112039523]
-        }
-      },
-      {
-        "id": "line-28",
-        "section": "Consumables",
-        "description": "Sterile gloves, pair",
-        "quantity": 24,
-        "rate": 4500,
-        "amount": 108000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.3849564487114322, 0.9141732248334826, 0.39689901712511916]
-        }
-      },
-      {
-        "id": "line-29",
-        "section": "Consumables",
-        "description": "Disposable drape and gown kit",
-        "quantity": 1,
-        "rate": 390000,
-        "amount": 390000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.40811779361739337, 0.9141732248334826, 0.42006036231614313]
-        }
-      },
-      {
-        "id": "line-30",
-        "section": "Consumables",
-        "description": "Surgical mask and cap",
-        "quantity": 20,
-        "rate": 2000,
-        "amount": 40000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.4312791388084174, 0.9141830667058668, 0.44322170722210436]
-        }
-      },
-      {
-        "id": "line-31",
-        "section": "Consumables",
-        "description": "Suction tubing",
-        "quantity": 2,
-        "rate": 28500,
-        "amount": 57000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.4544404839994413, 0.9141830667058668, 0.4663830524131284]
-        }
-      },
-      {
-        "id": "line-32",
-        "section": "Consumables",
-        "description": "Crepe bandage",
-        "quantity": 4,
-        "rate": 22500,
-        "amount": 90000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.4776018289054026, 0.9141830667058668, 0.48954439760415236]
-        }
-      },
-      {
-        "id": "line-33",
-        "section": "Consumables",
-        "description": "Underpad",
-        "quantity": 10,
-        "rate": 9000,
-        "amount": 90000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.5007631740964266, 0.9141830667058668, 0.5127057425101136]
-        }
-      },
-      {
-        "id": "line-34",
-        "section": "Consumables",
-        "description": "Thermometer and toiletry kit",
-        "quantity": 1,
-        "rate": 85000,
-        "amount": 85000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.5239245190023879, 0.9141830667058668, 0.5358670877011376]
-        }
-      },
-      {
-        "id": "line-35",
-        "section": "Consumables",
-        "description": "Syringe and cannula set",
-        "quantity": 1,
-        "rate": 125000,
-        "amount": 125000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.5470858641934118, 0.9141732248334826, 0.5590284328921615]
-        }
-      },
-      {
-        "id": "line-36",
-        "section": "Administration",
-        "description": "Registration and admission charges",
-        "quantity": 1,
-        "rate": 150000,
-        "amount": 150000,
-        "anchor": {
-          "document": "bill",
-          "page": 2,
-          "precision": "exact",
-          "box": [0.08546399364421094, 0.6174607204831983, 0.9141732248334826, 0.6294032888968853]
-        }
-      }
-    ]
-  },
-  "policy": {
-    "schedule": {
+  "claim": {
+    "letter": {
       "insurer": "Suraksha General Insurance Co. Ltd.",
-      "product": "Family Health Policy",
+      "claimNumber": "CLM-26-1177402",
       "policyNumber": "SGI/FHP/2026/0048213",
-      "sumInsured": 50000000,
-      "roomRentLimitPerDay": 500000,
-      "copayPercent": 10,
-      "copayCondition": "10%, if aged 61 or above on the date of first continuous cover (clause 3.4)",
-      "firstInceptionDate": null
+      "patient": "Savitri Deshmukh",
+      "letterDate": "2026-12-08",
+      "documentsReceivedDate": "2026-11-20",
+      "claimed": 31535000,
+      "totalDeducted": 15785000,
+      "paid": 15750000,
+      "deductions": [
+        {
+          "id": "deduction-1",
+          "description": "Room rent above eligibility",
+          "amount": 1200000,
+          "reason": "Room rent restricted to ₹5,000 per day for 4 days",
+          "citedClause": "3.1",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.5733302849992941, 0.8875777522910953, 0.5858626744076081]
+          }
+        },
+        {
+          "id": "deduction-2",
+          "description": "Surgeon, anaesthetist, visits, theatre, nursing, physiotherapy",
+          "amount": 5137500,
+          "reason": "Proportionate deduction at 37.5% due to higher room category",
+          "citedClause": "3.2",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.600054913912365, 0.8875777522910953, 0.6268404387789919]
+          }
+        },
+        {
+          "id": "deduction-3",
+          "description": "Pharmacy",
+          "amount": 1065000,
+          "reason": "Proportionate deduction at 37.5% due to higher room category",
+          "citedClause": "3.2",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.6410326782837484, 0.8875777522910953, 0.6678182031503754]
+          }
+        },
+        {
+          "id": "deduction-4",
+          "description": "Implants",
+          "amount": 3450000,
+          "reason": "Proportionate deduction at 37.5% due to higher room category",
+          "citedClause": "3.2",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.6820104426551321, 0.8875777522910953, 0.7096867885235364]
+          }
+        },
+        {
+          "id": "deduction-5",
+          "description": "Diagnostics",
+          "amount": 547500,
+          "reason": "Proportionate deduction at 37.5% due to higher room category",
+          "citedClause": "3.2",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.7238790280282932, 0.8875777522910953, 0.75066455289492]
+          }
+        },
+        {
+          "id": "deduction-6",
+          "description": "Surgeon fee",
+          "amount": 1500000,
+          "reason": "Exceeds reasonable and customary charges",
+          "citedClause": null,
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.7648567923996767, 0.769626503538154, 0.7773891818079908]
+          }
+        },
+        {
+          "id": "deduction-7",
+          "description": "Non-medical items",
+          "amount": 985000,
+          "reason": "Not payable as per policy terms",
+          "citedClause": null,
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.7915814213127476, 0.6915069178100656, 0.8041138107210616]
+          }
+        },
+        {
+          "id": "deduction-8",
+          "description": "Registration and admission charges",
+          "amount": 150000,
+          "reason": "Administrative charges not payable",
+          "citedClause": "5.4",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.8183060502258184, 0.8875777522910953, 0.8450915750924453]
+          }
+        },
+        {
+          "id": "deduction-9",
+          "description": "Co-payment at 10% of admissible amount",
+          "amount": 1750000,
+          "reason": "Co-payment applicable as per policy schedule",
+          "citedClause": "3.4",
+          "anchor": {
+            "document": "letter",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.1292497638328468, 0.8592838145972019, 0.8875777522910953, 0.8860693394638288]
+          }
+        }
+      ]
     },
-    "passages": [
-      {
-        "id": "p1-1",
-        "text": "Suraksha General Insurance Co. Ltd.",
-        "anchor": {
-          "document": "policy",
-          "page": 1,
-          "box": [0.07139975796692215, 0.05530216647662486, 0.336022589753933, 0.0709806157354618],
-          "precision": "exact"
+    "bill": {
+      "hospital": "NIRMALA MULTISPECIALITY HOSPITAL",
+      "billNumber": "NMH/IP/26-27/08114",
+      "patient": "Savitri Deshmukh",
+      "admissionDate": "2026-11-10",
+      "dischargeDate": "2026-11-14",
+      "total": 31535000,
+      "lines": [
+        {
+          "id": "line-1",
+          "section": "Room and nursing",
+          "description": "Single private room, 10 to 14 Nov 2026",
+          "quantity": 4,
+          "rate": 800000,
+          "amount": 3200000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.2834028587847505, 0.9141756806626111, 0.2953454271984376]
+          }
+        },
+        {
+          "id": "line-2",
+          "section": "Room and nursing",
+          "description": "Nursing charges",
+          "quantity": 4,
+          "rate": 120000,
+          "amount": 480000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.3065642036907118, 0.9141732248334826, 0.3185067723894615]
+          }
+        },
+        {
+          "id": "line-3",
+          "section": "Professional fees",
+          "description": "Surgeon fee, total knee replacement (right)",
+          "quantity": 1,
+          "rate": 6000000,
+          "amount": 6000000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.376048238978721, 0.9141756806626111, 0.38799080767747074]
+          }
+        },
+        {
+          "id": "line-4",
+          "section": "Professional fees",
+          "description": "Assistant surgeon fee",
+          "quantity": 1,
+          "rate": 1200000,
+          "amount": 1200000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.39920958416974495, 0.9141756806626111, 0.41115215258343196
+            ]
+          }
+        },
+        {
+          "id": "line-5",
+          "section": "Professional fees",
+          "description": "Anaesthetist fee",
+          "quantity": 1,
+          "rate": 1800000,
+          "amount": 1800000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.42237092907570617, 0.9141756806626111, 0.43431349777445594
+            ]
+          }
+        },
+        {
+          "id": "line-6",
+          "section": "Professional fees",
+          "description": "Physician visit",
+          "quantity": 4,
+          "rate": 100000,
+          "amount": 400000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.4455322742667302, 0.9141732248334826, 0.4574748426804172]
+          }
+        },
+        {
+          "id": "line-7",
+          "section": "Operation theatre",
+          "description": "Operation theatre charges, major",
+          "quantity": 1,
+          "rate": 3500000,
+          "amount": 3500000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.5159071305565168, 0.9141756806626111, 0.5278496989702037]
+          }
+        },
+        {
+          "id": "line-8",
+          "section": "Implants",
+          "description": "Total knee implant, cobalt-chromium",
+          "quantity": 1,
+          "rate": 8400000,
+          "amount": 8400000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.5853911655594632, 0.9141756806626111, 0.597333734258213]
+          }
+        },
+        {
+          "id": "line-9",
+          "section": "Implants",
+          "description": "Bone cement with antibiotic, 40 g",
+          "quantity": 2,
+          "rate": 400000,
+          "amount": 800000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.6085525107504872, 0.9141732248334826, 0.620495079449237]
+          }
+        },
+        {
+          "id": "line-10",
+          "section": "Pharmacy",
+          "description": "Inj. Cefuroxime 1.5 g",
+          "quantity": 6,
+          "rate": 41000,
+          "amount": 246000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.6780365460384964, 0.9141732248334826, 0.6899791144521835]
+          }
+        },
+        {
+          "id": "line-11",
+          "section": "Pharmacy",
+          "description": "Inj. Paracetamol 1 g",
+          "quantity": 12,
+          "rate": 38500,
+          "amount": 462000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.7011978912295204, 0.9141732248334826, 0.7131404596432074]
+          }
+        },
+        {
+          "id": "line-12",
+          "section": "Pharmacy",
+          "description": "Inj. Enoxaparin 40 mg",
+          "quantity": 5,
+          "rate": 62000,
+          "amount": 310000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.7252500571372589, 0.9141732248334826, 0.737192625550946]
+          }
+        },
+        {
+          "id": "line-13",
+          "section": "Pharmacy",
+          "description": "Inj. Tranexamic acid 500 mg",
+          "quantity": 4,
+          "rate": 19000,
+          "amount": 76000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.7484114023282831, 0.9141830667058668, 0.7603539707419699]
+          }
+        },
+        {
+          "id": "line-14",
+          "section": "Pharmacy",
+          "description": "Ringer lactate 500 ml",
+          "quantity": 10,
+          "rate": 9600,
+          "amount": 96000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.7715727472342443, 0.9141830667058668, 0.7835153159329941]
+          }
+        },
+        {
+          "id": "line-15",
+          "section": "Pharmacy",
+          "description": "Inj. Bupivacaine heavy 0.5%",
+          "quantity": 2,
+          "rate": 15500,
+          "amount": 31000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.7947340924252682, 0.9141830667058668, 0.8066766608389553]
+          }
+        },
+        {
+          "id": "line-16",
+          "section": "Pharmacy",
+          "description": "Inj. Pantoprazole 40 mg",
+          "quantity": 8,
+          "rate": 14500,
+          "amount": 116000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.8178954373312295, 0.9141732248334826, 0.8298380060299793]
+          }
+        },
+        {
+          "id": "line-17",
+          "section": "Pharmacy",
+          "description": "Epidural infusion, ropivacaine 0.2%",
+          "quantity": 4,
+          "rate": 148000,
+          "amount": 592000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.8410567825222535, 0.9141732248334826, 0.8529993512210032]
+          }
+        },
+        {
+          "id": "line-18",
+          "section": "Pharmacy",
+          "description": "Discharge medicines, 15 days",
+          "quantity": 1,
+          "rate": 911000,
+          "amount": 911000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.8642181277132773, 0.9141732183792669, 0.8761606961269643]
+          }
+        },
+        {
+          "id": "line-19",
+          "section": "diagnostics",
+          "description": "Pre-operative blood profile",
+          "quantity": 1,
+          "rate": 385000,
+          "amount": 385000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.09401988934862905
+            ]
+          }
+        },
+        {
+          "id": "line-20",
+          "section": "diagnostics",
+          "description": "ECG",
+          "quantity": 1,
+          "rate": 65000,
+          "amount": 65000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.11718123425459032
+            ]
+          }
+        },
+        {
+          "id": "line-21",
+          "section": "diagnostics",
+          "description": "2D echocardiogram",
+          "quantity": 1,
+          "rate": 320000,
+          "amount": 320000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.1403425794456143
+            ]
+          }
+        },
+        {
+          "id": "line-22",
+          "section": "diagnostics",
+          "description": "X-ray knee, pre-operative",
+          "quantity": 2,
+          "rate": 70000,
+          "amount": 140000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.16439474535335294
+            ]
+          }
+        },
+        {
+          "id": "line-23",
+          "section": "diagnostics",
+          "description": "X-ray knee, post-operative",
+          "quantity": 2,
+          "rate": 70000,
+          "amount": 140000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.18755609054437689
+            ]
+          }
+        },
+        {
+          "id": "line-24",
+          "section": "diagnostics",
+          "description": "Complete blood count",
+          "quantity": 3,
+          "rate": 45000,
+          "amount": 135000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.19877486703665115, 0.9141732248334826, 0.21071743545033814
+            ]
+          }
+        },
+        {
+          "id": "line-25",
+          "section": "diagnostics",
+          "description": "Renal function test",
+          "quantity": 2,
+          "rate": 90000,
+          "amount": 180000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.22193621222767515, 0.9141732248334826, 0.23387878064136214
+            ]
+          }
+        },
+        {
+          "id": "line-26",
+          "section": "diagnostics",
+          "description": "HbA1c",
+          "quantity": 1,
+          "rate": 95000,
+          "amount": 95000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.25704012583238606
+            ]
+          }
+        },
+        {
+          "id": "line-27",
+          "section": "Physiotherapy",
+          "description": "Physiotherapy session",
+          "quantity": 4,
+          "rate": 80000,
+          "amount": 320000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.31458159242164563, 0.9141732248334826, 0.32652416112039523
+            ]
+          }
+        },
+        {
+          "id": "line-28",
+          "section": "Consumables",
+          "description": "Sterile gloves, pair",
+          "quantity": 24,
+          "rate": 4500,
+          "amount": 108000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.3849564487114322, 0.9141732248334826, 0.39689901712511916
+            ]
+          }
+        },
+        {
+          "id": "line-29",
+          "section": "Consumables",
+          "description": "Disposable drape and gown kit",
+          "quantity": 1,
+          "rate": 390000,
+          "amount": 390000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.40811779361739337, 0.9141732248334826, 0.42006036231614313
+            ]
+          }
+        },
+        {
+          "id": "line-30",
+          "section": "Consumables",
+          "description": "Surgical mask and cap",
+          "quantity": 20,
+          "rate": 2000,
+          "amount": 40000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.4312791388084174, 0.9141830667058668, 0.44322170722210436
+            ]
+          }
+        },
+        {
+          "id": "line-31",
+          "section": "Consumables",
+          "description": "Suction tubing",
+          "quantity": 2,
+          "rate": 28500,
+          "amount": 57000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.4544404839994413, 0.9141830667058668, 0.4663830524131284]
+          }
+        },
+        {
+          "id": "line-32",
+          "section": "Consumables",
+          "description": "Crepe bandage",
+          "quantity": 4,
+          "rate": 22500,
+          "amount": 90000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [
+              0.08546399364421094, 0.4776018289054026, 0.9141830667058668, 0.48954439760415236
+            ]
+          }
+        },
+        {
+          "id": "line-33",
+          "section": "Consumables",
+          "description": "Underpad",
+          "quantity": 10,
+          "rate": 9000,
+          "amount": 90000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.5007631740964266, 0.9141830667058668, 0.5127057425101136]
+          }
+        },
+        {
+          "id": "line-34",
+          "section": "Consumables",
+          "description": "Thermometer and toiletry kit",
+          "quantity": 1,
+          "rate": 85000,
+          "amount": 85000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.5239245190023879, 0.9141830667058668, 0.5358670877011376]
+          }
+        },
+        {
+          "id": "line-35",
+          "section": "Consumables",
+          "description": "Syringe and cannula set",
+          "quantity": 1,
+          "rate": 125000,
+          "amount": 125000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.5470858641934118, 0.9141732248334826, 0.5590284328921615]
+          }
+        },
+        {
+          "id": "line-36",
+          "section": "Administration",
+          "description": "Registration and admission charges",
+          "quantity": 1,
+          "rate": 150000,
+          "amount": 150000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "precision": "exact",
+            "box": [0.08546399364421094, 0.6174607204831983, 0.9141732248334826, 0.6294032888968853]
+          }
         }
+      ]
+    },
+    "policy": {
+      "schedule": {
+        "insurer": "Suraksha General Insurance Co. Ltd.",
+        "product": "Family Health Policy",
+        "policyNumber": "SGI/FHP/2026/0048213",
+        "sumInsured": 50000000,
+        "roomRentLimitPerDay": 500000,
+        "copayPercent": 10,
+        "copayCondition": "10%, if aged 61 or above on the date of first continuous cover (clause 3.4)",
+        "firstInceptionDate": null
       },
-      {
-        "id": "p1-2",
-        "text": "Family Health Policy",
-        "anchor": {
-          "document": "policy",
-          "page": 1,
-          "box": [
-            0.07220653489310205, 0.07782212086659065, 0.36708350141185964, 0.10262257696693272
-          ],
-          "precision": "exact"
+      "passages": [
+        {
+          "id": "p1-1",
+          "text": "Suraksha General Insurance Co. Ltd.",
+          "anchor": {
+            "document": "policy",
+            "page": 1,
+            "box": [
+              0.07139975796692215, 0.05530216647662486, 0.336022589753933, 0.0709806157354618
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p1-2",
+          "text": "Family Health Policy",
+          "anchor": {
+            "document": "policy",
+            "page": 1,
+            "box": [
+              0.07220653489310205, 0.07782212086659065, 0.36708350141185964, 0.10262257696693272
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p1-3",
+          "text": "Policy Schedule",
+          "anchor": {
+            "document": "policy",
+            "page": 1,
+            "box": [
+              0.07220653489310205, 0.12998859749144812, 0.2254941508672852, 0.14823261117445838
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p1-4",
+          "text": "Policy number: SGI/FHP/2026/0048213\nPolicy period: 01/06/2026 to 31/05/2027\nInsured person: Savitri Deshmukh\nDate of birth: 14/03/1962\nSum Insured: ₹5,00,000\nRoom Rent limit: ₹5,000 per day\nCo-payment: 10%, if aged 61 or above on the date of first continuous cover (clause 3.4)\nInsured with us since: 01/06/2024, ported from a previous insurer\nFirst continuous cover: As per the previous insurer's records",
+          "anchor": {
+            "document": "policy",
+            "page": 1,
+            "box": [
+              0.07462686567164178, 0.15535917901938426, 0.9229528035498185, 0.43814139110604333
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p1-5",
+          "text": "This schedule must be read together with the policy wording that follows.",
+          "anchor": {
+            "document": "policy",
+            "page": 1,
+            "box": [
+              0.07139975796692215, 0.4532497149372862, 0.5945945945945946, 0.46864310148232613
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-1",
+          "text": "1. Definitions",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07341670028237192, 0.08010262257696693, 0.20492133924969747, 0.09606613454960092
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-2",
+          "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-3",
+          "text": "1.2 Room Rent means the amount charged by a hospital for room and boarding, per day of hospitalisation.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [0.07220653489310205, 0.1966932725199544, 0.835820895522388, 0.2120866590649943],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-4",
+          "text": "1.3 Reasonable and Customary Charges means charges that are standard for the hospital concerned and consistent with the prevailing charges in the same geographical area for identical or similar services, taking into account the nature of the illness or injury.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07220653489310205, 0.22491448118586088, 0.9205324727712787, 0.2765108323831243
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-5",
+          "text": "1.4 Admissible Amount means the amount payable under this Policy after applying every limit and exclusion and before applying any co-payment.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.2881984036488027, 0.8793868495361032, 0.3209806157354618
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-6",
+          "text": "2. What we cover",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07220653489310205, 0.34777651083238315, 0.24162968939088342, 0.36316989737742306
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-7",
+          "text": "2.1 Inpatient care We will pay the medical expenses of an Insured Person who is hospitalised for at least 24 consecutive hours during the Policy Period, up to the Sum Insured.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07099636950383219, 0.3828392246294185, 0.9221460266236385, 0.41647662485746867
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-8",
+          "text": "2.2 Joint replacement Joint replacement surgery is covered up to the Sum Insured after the waiting period in clause 4.2, including the cost of the implant.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.42930444697833525, 0.8987494957644211, 0.4618015963511973
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-9",
+          "text": "2.3 Before and after hospitalisation We will pay related medical expenses for 60 days before admission and 90 days after discharge.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [0.07099636950383219, 0.4749144811858609, 0.9043969342476805, 0.50769669327252],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-10",
+          "text": "3. Limits that apply to a claim",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07260992335619201, 0.5342075256556442, 0.3578055667607906, 0.5518814139110604
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-11",
+          "text": "3.1 Room Rent limit We will pay Room Rent up to the limit per day shown in the Policy Schedule. Any Room Rent above the limit will be borne by the Insured Person.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.5704104903078677, 0.8793868495361032, 0.6026225769669328
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-12",
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-13",
+          "text": "3.3 Cataract Our liability for cataract surgery is limited to ₹40,000 for each eye in a Policy Year.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.6784492588369442, 0.7418313836224284, 0.6944127708095781
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-14",
+          "text": "3.4 Co-payment If the Insured Person was aged 61 years or above on the date of first continuous cover under a health insurance policy with us or with any previous insurer, the Insured Person will bear 10% of the Admissible Amount of each claim. This co-payment does not apply if the Insured Person was below 61 years on that date.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [0.07139975796692215, 0.7080957810718358, 0.9253731343283582, 0.75769669327252],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-15",
+          "text": "4. Waiting periods",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07260992335619201, 0.7839224629418472, 0.25131101250504234, 0.8010262257696693
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-16",
+          "text": "4.1 First 30 days Expenses for any illness within 30 days of the first policy start date are not covered, except claims arising from an accident.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07139975796692215, 0.8198403648802737, 0.8842275110931828, 0.8529076396807298
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p2-17",
+          "text": "4.2 Specified procedures Joint replacement surgery is covered after 24 months of continuous cover. Continuous cover with a previous insurer is counted if the policy was ported to us.",
+          "anchor": {
+            "document": "policy",
+            "page": 2,
+            "box": [
+              0.07099636950383219, 0.8654503990877993, 0.9148850342880194, 0.8979475484606614
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-1",
+          "text": "5. What we do not cover",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07301331181928197, 0.05758266818700114, 0.3098023396530859, 0.07297605473204105
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-2",
+          "text": "5.1 Cosmetic treatment Expenses for cosmetic or plastic surgery, unless needed after an accident, burn or cancer.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07139975796692215, 0.09321550741163055, 0.881807180314643, 0.10775370581527936
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-3",
+          "text": "5.2 Unproven treatment Expenses for treatment that lacks significant medical documentation to support its effectiveness.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07139975796692215, 0.12200684150513112, 0.8414683340056475, 0.153363740022805
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-4",
+          "text": "5.3 Items not payable The cost of the items listed in Annexure A. An item that is not listed in Annexure A will not be deducted under this clause.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07220653489310205, 0.16704675028506272, 0.8987494957644211, 0.19897377423033066
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-5",
+          "text": "5.4 Administrative charges Registration, admission, record-keeping and other administrative charges of the hospital.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07139975796692215, 0.2120866590649943, 0.9052037111738604, 0.2266248574686431
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-6",
+          "text": "6. How claims are settled",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07180314643001211, 0.2542759407069555, 0.31464300121016536, 0.2693842645381984
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-7",
+          "text": "6.1 Submitting a claim Send the claim form, final bill, discharge summary and reports to us within 30 days of discharge.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07099636950383219, 0.2896237172177879, 0.9237595804759984, 0.30444697833523376
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-8",
+          "text": "6.2 Time for settlement We will settle or reject a reimbursement claim within 15 days of receiving the claim. If we are late, we will pay interest at 2% above the bank rate for the period of delay.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07099636950383219, 0.3181299885974915, 0.9068172650262203, 0.3517673888255416
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-9",
+          "text": "6.3 Reasons for a deduction If any part of a claim is not paid, we will tell the Insured Person in writing the reason for each amount and the specific clause of this Policy that it is based on.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07139975796692215, 0.3637400228050171, 0.9035901573215006, 0.3959521094640821
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-10",
+          "text": "7. If you have a complaint",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07220653489310205, 0.42331812998859747, 0.3227107704719645, 0.43985176738882553
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-11",
+          "text": "7.1 Grievance Cell Write to our Grievance Cell. We will resolve the complaint within 14 days of receiving it.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07220653489310205, 0.45923603192702395, 0.8257361839451391, 0.47434435575826683
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p3-12",
+          "text": "7.2 Insurance Ombudsman If you are not satisfied with our reply, or do not receive one in time, you may approach the Insurance Ombudsman for your area.",
+          "anchor": {
+            "document": "policy",
+            "page": 3,
+            "box": [
+              0.07220653489310205, 0.48774230330672746, 0.9173053650665591, 0.5190992018244014
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-1",
+          "text": "Annexure A: Items not payable",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.07260992335619201, 0.08010262257696693, 0.3699072206534893, 0.09692132269099202
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-2",
+          "text": "1. Surgical masks and caps",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.11801596351197263, 0.299717628075837, 0.13255416191562144
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-3",
+          "text": "2. Crepe bandage",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.1379703534777651, 0.23678902783380396, 0.15222348916761688
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-4",
+          "text": "3. Underpads and diapers",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.15792474344355759, 0.2928600242033078, 0.17189281641961232
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-5",
+          "text": "4. Thermometer",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.17930444697833522, 0.22428398547801534, 0.19156214367160776
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-6",
+          "text": "5. Toiletries and toiletry kits",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10689794271883823, 0.19783352337514254, 0.3053650665590964, 0.21151653363740022
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-7",
+          "text": "6. Food and beverages for attendants",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.21892816419612315, 0.3755546591367487, 0.2323261117445838
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-8",
+          "text": "7. Telephone, television and laundry charges",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10649455425574829, 0.23916761687571267, 0.4227511093182735, 0.2534207525655644
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-9",
+          "text": "8. Slings, belts and braces not needed during hospitalisation",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.10689794271883823, 0.2588369441277081, 0.5348931020572811, 0.2728050171037628
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "p4-10",
+          "text": "Sample document for CutCheck. The insurer, hospital and people named here are fictional.",
+          "anchor": {
+            "document": "policy",
+            "page": 4,
+            "box": [
+              0.07180314643001211, 0.3050171037628278, 0.5796692214602662, 0.31727480045610035
+            ],
+            "precision": "exact"
+          }
         }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "deductionId": "deduction-1",
+      "kind": "room_rent",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-12",
+            "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses."
+        },
+        {
+          "passage": {
+            "id": "p2-2",
+            "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation. Associated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics."
+        },
+        {
+          "passage": {
+            "id": "p2-3",
+            "text": "1.2 Room Rent means the amount charged by a hospital for room and boarding, per day of hospitalisation.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07220653489310205, 0.1966932725199544, 0.835820895522388, 0.2120866590649943
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.2 Room Rent means the amount charged by a hospital for room and boarding, per day of hospitalisation."
+        }
+      ],
+      "billLines": [
+        {
+          "id": "line-1",
+          "section": "Room and nursing",
+          "description": "Single private room, 10 to 14 Nov 2026",
+          "quantity": 4,
+          "rate": 800000,
+          "amount": 3200000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.2834028587847505, 0.9141756806626111, 0.2953454271984376
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "backed",
+      "reason": {
+        "code": "room-rent-matches-limit",
+        "limit": 500000,
+        "rate": 800000,
+        "days": 4
       },
-      {
-        "id": "p1-3",
-        "text": "Policy Schedule",
-        "anchor": {
-          "document": "policy",
-          "page": 1,
-          "box": [
-            0.07220653489310205, 0.12998859749144812, 0.2254941508672852, 0.14823261117445838
-          ],
-          "precision": "exact"
+      "contestable": 0
+    },
+    {
+      "deductionId": "deduction-2",
+      "kind": "proportionate",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-12",
+            "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-2",
+          "section": "Room and nursing",
+          "description": "Nursing charges",
+          "quantity": 4,
+          "rate": 120000,
+          "amount": 480000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.3065642036907118, 0.9141732248334826, 0.3185067723894615
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-3",
+          "section": "Professional fees",
+          "description": "Surgeon fee, total knee replacement (right)",
+          "quantity": 1,
+          "rate": 6000000,
+          "amount": 6000000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.376048238978721, 0.9141756806626111, 0.38799080767747074
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-4",
+          "section": "Professional fees",
+          "description": "Assistant surgeon fee",
+          "quantity": 1,
+          "rate": 1200000,
+          "amount": 1200000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.39920958416974495, 0.9141756806626111, 0.41115215258343196
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-5",
+          "section": "Professional fees",
+          "description": "Anaesthetist fee",
+          "quantity": 1,
+          "rate": 1800000,
+          "amount": 1800000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.42237092907570617, 0.9141756806626111, 0.43431349777445594
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-6",
+          "section": "Professional fees",
+          "description": "Physician visit",
+          "quantity": 4,
+          "rate": 100000,
+          "amount": 400000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.4455322742667302, 0.9141732248334826, 0.4574748426804172
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-7",
+          "section": "Operation theatre",
+          "description": "Operation theatre charges, major",
+          "quantity": 1,
+          "rate": 3500000,
+          "amount": 3500000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.5159071305565168, 0.9141756806626111, 0.5278496989702037
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-27",
+          "section": "Physiotherapy",
+          "description": "Physiotherapy session",
+          "quantity": 4,
+          "rate": 80000,
+          "amount": 320000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.31458159242164563, 0.9141732248334826, 0.32652416112039523
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "backed",
+      "reason": {
+        "code": "proportion-matches",
+        "percent": 37.5,
+        "base": 13700000
       },
-      {
-        "id": "p1-4",
-        "text": "<table><tr><td>Policy number</td><td>SGI/FHP/2026/0048213</td></tr><tr><td>Policy period</td><td>01/06/2026 to 31/05/2027</td></tr><tr><td>Insured person</td><td>Savitri Deshmukh</td></tr><tr><td>Date of birth</td><td>14/03/1962</td></tr><tr><td>Sum Insured</td><td>₹5,00,000</td></tr><tr><td>Room Rent limit</td><td>₹5,000 per day</td></tr><tr><td>Co-payment</td><td>10%, if aged 61 or above on the date of first continuous cover (clause 3.4)</td></tr><tr><td>Insured with us since</td><td>01/06/2024, ported from a previous insurer</td></tr><tr><td>First continuous cover</td><td>As per the previous insurer's records</td></tr></table>",
-        "anchor": {
-          "document": "policy",
-          "page": 1,
-          "box": [
-            0.07462686567164178, 0.15535917901938426, 0.9229528035498185, 0.43814139110604333
-          ],
-          "precision": "exact"
+      "contestable": 0
+    },
+    {
+      "deductionId": "deduction-3",
+      "kind": "proportionate",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-12",
+            "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses."
+        },
+        {
+          "passage": {
+            "id": "p2-2",
+            "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation. Associated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-10",
+          "section": "Pharmacy",
+          "description": "Inj. Cefuroxime 1.5 g",
+          "quantity": 6,
+          "rate": 41000,
+          "amount": 246000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.6780365460384964, 0.9141732248334826, 0.6899791144521835
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-11",
+          "section": "Pharmacy",
+          "description": "Inj. Paracetamol 1 g",
+          "quantity": 12,
+          "rate": 38500,
+          "amount": 462000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.7011978912295204, 0.9141732248334826, 0.7131404596432074
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-12",
+          "section": "Pharmacy",
+          "description": "Inj. Enoxaparin 40 mg",
+          "quantity": 5,
+          "rate": 62000,
+          "amount": 310000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [0.08546399364421094, 0.7252500571372589, 0.9141732248334826, 0.737192625550946],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-13",
+          "section": "Pharmacy",
+          "description": "Inj. Tranexamic acid 500 mg",
+          "quantity": 4,
+          "rate": 19000,
+          "amount": 76000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.7484114023282831, 0.9141830667058668, 0.7603539707419699
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-14",
+          "section": "Pharmacy",
+          "description": "Ringer lactate 500 ml",
+          "quantity": 10,
+          "rate": 9600,
+          "amount": 96000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.7715727472342443, 0.9141830667058668, 0.7835153159329941
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-15",
+          "section": "Pharmacy",
+          "description": "Inj. Bupivacaine heavy 0.5%",
+          "quantity": 2,
+          "rate": 15500,
+          "amount": 31000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.7947340924252682, 0.9141830667058668, 0.8066766608389553
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-16",
+          "section": "Pharmacy",
+          "description": "Inj. Pantoprazole 40 mg",
+          "quantity": 8,
+          "rate": 14500,
+          "amount": 116000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.8178954373312295, 0.9141732248334826, 0.8298380060299793
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-17",
+          "section": "Pharmacy",
+          "description": "Epidural infusion, ropivacaine 0.2%",
+          "quantity": 4,
+          "rate": 148000,
+          "amount": 592000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.8410567825222535, 0.9141732248334826, 0.8529993512210032
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-18",
+          "section": "Pharmacy",
+          "description": "Discharge medicines, 15 days",
+          "quantity": 1,
+          "rate": 911000,
+          "amount": 911000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.8642181277132773, 0.9141732183792669, 0.8761606961269643
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "contradicted",
+      "reason": {
+        "code": "proportion-not-allowed-here"
       },
-      {
-        "id": "p1-5",
-        "text": "This schedule must be read together with the policy wording that follows.",
-        "anchor": {
-          "document": "policy",
-          "page": 1,
-          "box": [0.07139975796692215, 0.4532497149372862, 0.5945945945945946, 0.46864310148232613],
-          "precision": "exact"
+      "contestable": 1065000
+    },
+    {
+      "deductionId": "deduction-4",
+      "kind": "proportionate",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-2",
+            "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation. Associated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics."
+        },
+        {
+          "passage": {
+            "id": "p2-12",
+            "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-8",
+          "section": "Implants",
+          "description": "Total knee implant, cobalt-chromium",
+          "quantity": 1,
+          "rate": 8400000,
+          "amount": 8400000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [0.08546399364421094, 0.5853911655594632, 0.9141756806626111, 0.597333734258213],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-9",
+          "section": "Implants",
+          "description": "Bone cement with antibiotic, 40 g",
+          "quantity": 2,
+          "rate": 400000,
+          "amount": 800000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [0.08546399364421094, 0.6085525107504872, 0.9141732248334826, 0.620495079449237],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "contradicted",
+      "reason": {
+        "code": "proportion-not-allowed-here"
       },
-      {
-        "id": "p2-1",
-        "text": "1. Definitions",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [
-            0.07341670028237192, 0.08010262257696693, 0.20492133924969747, 0.09606613454960092
-          ],
-          "precision": "exact"
+      "contestable": 3450000
+    },
+    {
+      "deductionId": "deduction-5",
+      "kind": "proportionate",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-12",
+            "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.2 Proportionate deduction If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses."
+        },
+        {
+          "passage": {
+            "id": "p2-2",
+            "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation. Associated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-19",
+          "section": "diagnostics",
+          "description": "Pre-operative blood profile",
+          "quantity": 1,
+          "rate": 385000,
+          "amount": 385000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.09401988934862905
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-20",
+          "section": "diagnostics",
+          "description": "ECG",
+          "quantity": 1,
+          "rate": 65000,
+          "amount": 65000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.11718123425459032
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-21",
+          "section": "diagnostics",
+          "description": "2D echocardiogram",
+          "quantity": 1,
+          "rate": 320000,
+          "amount": 320000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412361740779999, 0.1403425794456143
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-22",
+          "section": "diagnostics",
+          "description": "X-ray knee, pre-operative",
+          "quantity": 2,
+          "rate": 70000,
+          "amount": 140000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.16439474535335294
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-23",
+          "section": "diagnostics",
+          "description": "X-ray knee, post-operative",
+          "quantity": 2,
+          "rate": 70000,
+          "amount": 140000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.12840001074686455, 0.9141732248334826, 0.18755609054437689
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-24",
+          "section": "diagnostics",
+          "description": "Complete blood count",
+          "quantity": 3,
+          "rate": 45000,
+          "amount": 135000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.19877486703665115, 0.9141732248334826, 0.21071743545033814
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-25",
+          "section": "diagnostics",
+          "description": "Renal function test",
+          "quantity": 2,
+          "rate": 90000,
+          "amount": 180000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.22193621222767515, 0.9141732248334826, 0.23387878064136214
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-26",
+          "section": "diagnostics",
+          "description": "HbA1c",
+          "quantity": 1,
+          "rate": 95000,
+          "amount": 95000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.08207732064987933, 0.7412460163537727, 0.25704012583238606
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "contradicted",
+      "reason": {
+        "code": "proportion-not-allowed-here"
       },
-      {
-        "id": "p2-2",
-        "text": "1.1 Associated Medical Expenses means nursing charges, operation theatre charges, fees of the surgeon, assistant surgeon, anaesthetist, physician and specialist, and physiotherapy charges incurred during the hospitalisation.\nAssociated Medical Expenses do not include the cost of pharmacy, the cost of implants and medical devices, or the cost of diagnostics.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.11630558722919042, 0.918112141992739, 0.18443557582668188],
-          "precision": "exact"
+      "contestable": 547500
+    },
+    {
+      "deductionId": "deduction-6",
+      "kind": "reasonable_customary",
+      "quotes": [],
+      "billLines": [
+        {
+          "id": "line-3",
+          "section": "Professional fees",
+          "description": "Surgeon fee, total knee replacement (right)",
+          "quantity": 1,
+          "rate": 6000000,
+          "amount": 6000000,
+          "anchor": {
+            "document": "bill",
+            "page": 1,
+            "box": [
+              0.08546399364421094, 0.376048238978721, 0.9141756806626111, 0.38799080767747074
+            ],
+            "precision": "exact"
+          }
         }
+      ],
+      "stamp": "unexplained",
+      "reason": {
+        "code": "no-rate-comparison"
       },
-      {
-        "id": "p2-3",
-        "text": "1.2 Room Rent means the amount charged by a hospital for room and boarding, per day of hospitalisation.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07220653489310205, 0.1966932725199544, 0.835820895522388, 0.2120866590649943],
-          "precision": "exact"
+      "contestable": 1500000
+    },
+    {
+      "deductionId": "deduction-7",
+      "kind": "exclusion",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p3-4",
+            "text": "5.3 Items not payable The cost of the items listed in Annexure A. An item that is not listed in Annexure A will not be deducted under this clause.",
+            "anchor": {
+              "document": "policy",
+              "page": 3,
+              "box": [
+                0.07220653489310205, 0.16704675028506272, 0.8987494957644211, 0.19897377423033066
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "5.3 Items not payable The cost of the items listed in Annexure A. An item that is not listed in Annexure A will not be deducted under this clause."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-28",
+          "section": "Consumables",
+          "description": "Sterile gloves, pair",
+          "quantity": 24,
+          "rate": 4500,
+          "amount": 108000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.3849564487114322, 0.9141732248334826, 0.39689901712511916
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-29",
+          "section": "Consumables",
+          "description": "Disposable drape and gown kit",
+          "quantity": 1,
+          "rate": 390000,
+          "amount": 390000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.40811779361739337, 0.9141732248334826, 0.42006036231614313
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-30",
+          "section": "Consumables",
+          "description": "Surgical mask and cap",
+          "quantity": 20,
+          "rate": 2000,
+          "amount": 40000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.4312791388084174, 0.9141830667058668, 0.44322170722210436
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-31",
+          "section": "Consumables",
+          "description": "Suction tubing",
+          "quantity": 2,
+          "rate": 28500,
+          "amount": 57000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.4544404839994413, 0.9141830667058668, 0.4663830524131284
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-32",
+          "section": "Consumables",
+          "description": "Crepe bandage",
+          "quantity": 4,
+          "rate": 22500,
+          "amount": 90000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.4776018289054026, 0.9141830667058668, 0.48954439760415236
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-33",
+          "section": "Consumables",
+          "description": "Underpad",
+          "quantity": 10,
+          "rate": 9000,
+          "amount": 90000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.5007631740964266, 0.9141830667058668, 0.5127057425101136
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-34",
+          "section": "Consumables",
+          "description": "Thermometer and toiletry kit",
+          "quantity": 1,
+          "rate": 85000,
+          "amount": 85000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.5239245190023879, 0.9141830667058668, 0.5358670877011376
+            ],
+            "precision": "exact"
+          }
+        },
+        {
+          "id": "line-35",
+          "section": "Consumables",
+          "description": "Syringe and cannula set",
+          "quantity": 1,
+          "rate": 125000,
+          "amount": 125000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.5470858641934118, 0.9141732248334826, 0.5590284328921615
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "unexplained",
+      "reason": {
+        "code": "no-clause-given"
       },
-      {
-        "id": "p2-4",
-        "text": "1.3 Reasonable and Customary Charges means charges that are standard for the hospital concerned and consistent with the prevailing charges in the same geographical area for identical or similar services, taking into account the nature of the illness or injury.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07220653489310205, 0.22491448118586088, 0.9205324727712787, 0.2765108323831243],
-          "precision": "exact"
+      "contestable": 985000
+    },
+    {
+      "deductionId": "deduction-8",
+      "kind": "exclusion",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p3-1",
+            "text": "5. What we do not cover",
+            "anchor": {
+              "document": "policy",
+              "page": 3,
+              "box": [
+                0.07301331181928197, 0.05758266818700114, 0.3098023396530859, 0.07297605473204105
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "5. What we do not cover"
+        },
+        {
+          "passage": {
+            "id": "p3-5",
+            "text": "5.4 Administrative charges Registration, admission, record-keeping and other administrative charges of the hospital.",
+            "anchor": {
+              "document": "policy",
+              "page": 3,
+              "box": [
+                0.07139975796692215, 0.2120866590649943, 0.9052037111738604, 0.2266248574686431
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "5.4 Administrative charges Registration, admission, record-keeping and other administrative charges of the hospital."
         }
+      ],
+      "billLines": [
+        {
+          "id": "line-36",
+          "section": "Administration",
+          "description": "Registration and admission charges",
+          "quantity": 1,
+          "rate": 150000,
+          "amount": 150000,
+          "anchor": {
+            "document": "bill",
+            "page": 2,
+            "box": [
+              0.08546399364421094, 0.6174607204831983, 0.9141732248334826, 0.6294032888968853
+            ],
+            "precision": "exact"
+          }
+        }
+      ],
+      "stamp": "backed",
+      "reason": {
+        "code": "clause-permits"
       },
-      {
-        "id": "p2-5",
-        "text": "1.4 Admissible Amount means the amount payable under this Policy after applying every limit and exclusion and before applying any co-payment.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.2881984036488027, 0.8793868495361032, 0.3209806157354618],
-          "precision": "exact"
+      "contestable": 0
+    },
+    {
+      "deductionId": "deduction-9",
+      "kind": "copay",
+      "quotes": [
+        {
+          "passage": {
+            "id": "p2-14",
+            "text": "3.4 Co-payment If the Insured Person was aged 61 years or above on the date of first continuous cover under a health insurance policy with us or with any previous insurer, the Insured Person will bear 10% of the Admissible Amount of each claim. This co-payment does not apply if the Insured Person was below 61 years on that date.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.7080957810718358, 0.9253731343283582, 0.75769669327252
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "3.4 Co-payment If the Insured Person was aged 61 years or above on the date of first continuous cover under a health insurance policy with us or with any previous insurer, the Insured Person will bear 10% of the Admissible Amount of each claim. This co-payment does not apply if the Insured Person was below 61 years on that date."
+        },
+        {
+          "passage": {
+            "id": "p2-5",
+            "text": "1.4 Admissible Amount means the amount payable under this Policy after applying every limit and exclusion and before applying any co-payment.",
+            "anchor": {
+              "document": "policy",
+              "page": 2,
+              "box": [
+                0.07139975796692215, 0.2881984036488027, 0.8793868495361032, 0.3209806157354618
+              ],
+              "precision": "exact"
+            }
+          },
+          "text": "1.4 Admissible Amount means the amount payable under this Policy after applying every limit and exclusion and before applying any co-payment."
         }
+      ],
+      "billLines": [],
+      "stamp": "unclear",
+      "reason": {
+        "code": "condition-not-in-documents"
       },
-      {
-        "id": "p2-6",
-        "text": "2. What we cover",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [
-            0.07220653489310205, 0.34777651083238315, 0.24162968939088342, 0.36316989737742306
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-7",
-        "text": "2.1 Inpatient care We will pay the medical expenses of an Insured Person who is hospitalised for at least 24 consecutive hours during the Policy Period, up to the Sum Insured.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07099636950383219, 0.3828392246294185, 0.9221460266236385, 0.41647662485746867],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-8",
-        "text": "2.2 Joint replacement Joint replacement surgery is covered up to the Sum Insured after the waiting period in clause 4.2, including the cost of the implant.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.42930444697833525, 0.8987494957644211, 0.4618015963511973],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-9",
-        "text": "2.3 Before and after hospitalisation We will pay related medical expenses for 60 days before admission and 90 days after discharge.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07099636950383219, 0.4749144811858609, 0.9043969342476805, 0.50769669327252],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-10",
-        "text": "3. Limits that apply to a claim",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07260992335619201, 0.5342075256556442, 0.3578055667607906, 0.5518814139110604],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-11",
-        "text": "**3.1 Room Rent limit** We will pay Room Rent up to the limit per day shown in the Policy Schedule. Any Room Rent above the limit will be borne by the Insured Person.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.5704104903078677, 0.8793868495361032, 0.6026225769669328],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-12",
-        "text": "**3.2 Proportionate deduction** If the Insured Person occupies a room whose Room Rent is above the limit in the Policy Schedule, we will pay the Associated Medical Expenses in the same proportion as the Room Rent limit bears to the actual Room Rent. This proportionate deduction applies only to Associated Medical Expenses.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.6151653363740023, 0.9076240419524002, 0.6659064994298746],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-13",
-        "text": "3.3 Cataract Our liability for cataract surgery is limited to ₹40,000 for each eye in a Policy Year.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.6784492588369442, 0.7418313836224284, 0.6944127708095781],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-14",
-        "text": "3.4 Co-payment If the Insured Person was aged 61 years or above on the date of first continuous cover under a health insurance policy with us or with any previous insurer, the Insured Person will bear 10% of the Admissible Amount of each claim. This co-payment does not apply if the Insured Person was below 61 years on that date.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.7080957810718358, 0.9253731343283582, 0.75769669327252],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-15",
-        "text": "4. Waiting periods",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07260992335619201, 0.7839224629418472, 0.25131101250504234, 0.8010262257696693],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-16",
-        "text": "4.1 First 30 days Expenses for any illness within 30 days of the first policy start date are not covered, except claims arising from an accident.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07139975796692215, 0.8198403648802737, 0.8842275110931828, 0.8529076396807298],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p2-17",
-        "text": "4.2 Specified procedures Joint replacement surgery is covered after 24 months of continuous cover. Continuous cover with a previous insurer is counted if the policy was ported to us.",
-        "anchor": {
-          "document": "policy",
-          "page": 2,
-          "box": [0.07099636950383219, 0.8654503990877993, 0.9148850342880194, 0.8979475484606614],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-1",
-        "text": "5. What we do not cover",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [
-            0.07301331181928197, 0.05758266818700114, 0.3098023396530859, 0.07297605473204105
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-2",
-        "text": "5.1 Cosmetic treatment Expenses for cosmetic or plastic surgery, unless needed after an accident, burn or cancer.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07139975796692215, 0.09321550741163055, 0.881807180314643, 0.10775370581527936],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-3",
-        "text": "5.2 Unproven treatment Expenses for treatment that lacks significant medical documentation to support its effectiveness.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07139975796692215, 0.12200684150513112, 0.8414683340056475, 0.153363740022805],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-4",
-        "text": "5.3 Items not payable The cost of the items listed in Annexure A. An item that is not listed in Annexure A will not be deducted under this clause.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [
-            0.07220653489310205, 0.16704675028506272, 0.8987494957644211, 0.19897377423033066
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-5",
-        "text": "5.4 Administrative charges Registration, admission, record-keeping and other administrative charges of the hospital.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07139975796692215, 0.2120866590649943, 0.9052037111738604, 0.2266248574686431],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-6",
-        "text": "6. How claims are settled",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07180314643001211, 0.2542759407069555, 0.31464300121016536, 0.2693842645381984],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-7",
-        "text": "6.1 Submitting a claim Send the claim form, final bill, discharge summary and reports to us within 30 days of discharge.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07099636950383219, 0.2896237172177879, 0.9237595804759984, 0.30444697833523376],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-8",
-        "text": "**6.2 Time for settlement** We will settle or reject a reimbursement claim within 15 days of receiving the claim. If we are late, we will pay interest at 2% above the bank rate for the period of delay.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07099636950383219, 0.3181299885974915, 0.9068172650262203, 0.3517673888255416],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-9",
-        "text": "6.3 Reasons for a deduction If any part of a claim is not paid, we will tell the Insured Person in writing the reason for each amount and the specific clause of this Policy that it is based on.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07139975796692215, 0.3637400228050171, 0.9035901573215006, 0.3959521094640821],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-10",
-        "text": "7. If you have a complaint",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [
-            0.07220653489310205, 0.42331812998859747, 0.3227107704719645, 0.43985176738882553
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-11",
-        "text": "7.1 Grievance Cell Write to our Grievance Cell. We will resolve the complaint within 14 days of receiving it.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [
-            0.07220653489310205, 0.45923603192702395, 0.8257361839451391, 0.47434435575826683
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p3-12",
-        "text": "7.2 Insurance Ombudsman If you are not satisfied with our reply, or do not receive one in time, you may approach the Insurance Ombudsman for your area.",
-        "anchor": {
-          "document": "policy",
-          "page": 3,
-          "box": [0.07220653489310205, 0.48774230330672746, 0.9173053650665591, 0.5190992018244014],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-1",
-        "text": "Annexure A: Items not payable",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [
-            0.07260992335619201, 0.08010262257696693, 0.3699072206534893, 0.09692132269099202
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-2",
-        "text": "1. Surgical masks and caps",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [0.10649455425574829, 0.11801596351197263, 0.299717628075837, 0.13255416191562144],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-3",
-        "text": "2. Crepe bandage",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [
-            0.10649455425574829, 0.1379703534777651, 0.23678902783380396, 0.15222348916761688
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-4",
-        "text": "3. Underpads and diapers",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [
-            0.10649455425574829, 0.15792474344355759, 0.2928600242033078, 0.17189281641961232
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-5",
-        "text": "4. Thermometer",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [
-            0.10649455425574829, 0.17930444697833522, 0.22428398547801534, 0.19156214367160776
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-6",
-        "text": "5. Toiletries and toiletry kits",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [
-            0.10689794271883823, 0.19783352337514254, 0.3053650665590964, 0.21151653363740022
-          ],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-7",
-        "text": "6. Food and beverages for attendants",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [0.10649455425574829, 0.21892816419612315, 0.3755546591367487, 0.2323261117445838],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-8",
-        "text": "7. Telephone, television and laundry charges",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [0.10649455425574829, 0.23916761687571267, 0.4227511093182735, 0.2534207525655644],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-9",
-        "text": "8. Slings, belts and braces not needed during hospitalisation",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [0.10689794271883823, 0.2588369441277081, 0.5348931020572811, 0.2728050171037628],
-          "precision": "exact"
-        }
-      },
-      {
-        "id": "p4-10",
-        "text": "Sample document for CutCheck. The insurer, hospital and people named here are fictional.",
-        "anchor": {
-          "document": "policy",
-          "page": 4,
-          "box": [0.07180314643001211, 0.3050171037628278, 0.5796692214602662, 0.31727480045610035],
-          "precision": "exact"
-        }
-      }
-    ]
-  }
+      "contestable": 0
+    }
+  ]
 }
