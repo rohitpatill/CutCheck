@@ -191,6 +191,16 @@ const parseResult = z.object({
   ),
 });
 
+/** Parse returns bold as Markdown and tables as HTML. Passages hold plain text. */
+function plain(text: string): string {
+  return text
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/g, ": ")
+    .replace(/<\/tr>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("**", "")
+    .trim();
+}
+
 export function toPassages(results: unknown): PolicyPassage[] {
   const pages = parseResult.parse(results).documents.flatMap((document) => document.pages ?? []);
   return pages.flatMap((page) =>
@@ -201,7 +211,7 @@ export function toPassages(results: unknown): PolicyPassage[] {
           ? [
               {
                 id: `p${page.page_num}-${index + 1}`,
-                text: block.text.trim(),
+                text: plain(block.text),
                 anchor: {
                   document: "policy" as const,
                   page: page.page_num,

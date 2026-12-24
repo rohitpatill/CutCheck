@@ -1,0 +1,46 @@
+import "server-only";
+import { z } from "zod";
+import { Problem } from "../problem";
+import { sarvam } from "../sarvam";
+
+/** Replies can wrap the JSON in a Markdown fence. */
+function parseJson(content: string): unknown {
+  return JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1));
+}
+
+/**
+ * Asks Sarvam 105B for JSON of a fixed shape and validates the reply.
+ *
+ * The shape is described in the prompt instead of `response_format`: enforcing a
+ * schema stops the model from reasoning first, which made its answers much worse.
+ */
+export async function askForJson<T extends z.ZodType>(
+  name: string,
+  schema: T,
+  { system, data }: { system: string; data: unknown },
+): Promise<z.infer<T>> {
+  const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const response = await sarvam().chat.completions({
+      model: "sarvam-105b",
+      messages: [
+        {
+          role: "system",
+          content: `${system}\n\nReply with only a JSON object that matches this JSON Schema:\n${shape}`,
+        },
+        { role: "user", content: JSON.stringify(data) },
+      ],
+      temperature: 0.1,
+      reasoning_effort: "low",
+      max_tokens: 12_000,
+    });
+    const choice = response.choices[0];
+    try {
+      return schema.parse(parseJson(choice?.message.content ?? ""));
+    } catch {
+      console.warn("chat_reply_invalid", { name, attempt, finish: choice?.finish_reason });
+    }
+  }
+  throw new Problem("reader_unavailable", 502, "The policy check did not finish. Try again.");
+}
