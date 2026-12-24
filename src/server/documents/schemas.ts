@@ -86,6 +86,11 @@ const policy: ObjectField = {
     room_rent_limit_per_day: rupees(
       "Maximum room rent per day in the policy schedule. Null if there is no rupee limit.",
     ),
+    room_rent_limit_percent: {
+      type: "number",
+      description:
+        "Maximum room rent per day in the policy schedule when it is printed as a percentage of the sum insured, such as 1. Null otherwise.",
+    },
     copay_percent: {
       type: "number",
       description: "Co-payment percentage in the policy schedule. Null if none.",

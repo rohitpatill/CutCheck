@@ -23,7 +23,8 @@ Kinds:
 - room_rent: room charge above the limit per day
 - proportionate: a percentage cut on other charges because the room was above the limit
 - copay: the insured person's percentage share of the claim
-- reasonable_customary: a charge said to be higher than the usual or customary rate
+- sublimit: a charge paid only up to a fixed amount the policy sets for that item or treatment
+- reasonable_customary: a charge said to be higher than what other hospitals usually charge
 - exclusion: an item, service or charge the insurer says is not payable
 - other: anything else
 

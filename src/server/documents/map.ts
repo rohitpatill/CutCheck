@@ -77,6 +77,7 @@ const policyResult = z.object({
   policy_number: text,
   sum_insured: rupees,
   room_rent_limit_per_day: rupees,
+  room_rent_limit_percent: number,
   copay_percent: number,
   copay_condition: text,
   first_inception_date: date,
@@ -154,6 +155,10 @@ export function toBill(result: unknown, annotations: Record<string, unknown>): H
   };
 }
 
+function percentOf(amount: Paise | null, percent: number | null): Paise | null {
+  return amount === null || !percent ? null : (Math.round((amount * percent) / 100) as Paise);
+}
+
 export function toSchedule(result: unknown): PolicySchedule {
   const data = policyResult.parse(result);
   return {
@@ -161,7 +166,8 @@ export function toSchedule(result: unknown): PolicySchedule {
     product: data.product,
     policyNumber: data.policy_number,
     sumInsured: data.sum_insured,
-    roomRentLimitPerDay: data.room_rent_limit_per_day,
+    roomRentLimitPerDay:
+      data.room_rent_limit_per_day ?? percentOf(data.sum_insured, data.room_rent_limit_percent),
     copayPercent: data.copay_percent,
     copayCondition: data.copay_condition,
     firstInceptionDate: data.first_inception_date,

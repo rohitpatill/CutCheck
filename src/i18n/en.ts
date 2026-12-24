@@ -40,6 +40,10 @@ function reason(reason: Reason): string {
       return `Your policy asks you to pay ${percent.format(reason.percent)}% of the admissible amount, ${formatRupees(reason.base)}. The figure matches.`;
     case "copay-over-deducted":
       return `Your co-payment comes to ${formatRupees(reason.allowed)}. The insurer took more.`;
+    case "limit-matches":
+      return `Your policy pays up to ${formatRupees(reason.limit)} for this. The bill was ${formatRupees(reason.billed)}, so this cut is the difference.`;
+    case "limit-differs":
+      return "Your policy limits this charge, but the amount taken does not match the limit we found. Ask the insurer to show its calculation.";
     case "condition-not-in-documents":
       return "This cut applies only if a condition is met, and your documents do not say whether it is. Ask the insurer what it relied on.";
     case "clause-permits":

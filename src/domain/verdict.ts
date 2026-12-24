@@ -1,10 +1,11 @@
 import type { BillLine, Claim, Deduction, PolicyPassage } from "./claim";
-import { type Paise, subtract, sum, ZERO } from "./money";
+import { type Paise, rupeeAmounts, subtract, sum, ZERO } from "./money";
 
 export const DEDUCTION_KINDS = [
   "room_rent",
   "proportionate",
   "copay",
+  "sublimit",
   "reasonable_customary",
   "exclusion",
   "other",
@@ -29,6 +30,8 @@ export type Reason =
   | { code: "proportion-not-allowed-here" }
   | { code: "copay-matches"; percent: number; base: Paise }
   | { code: "copay-over-deducted"; allowed: Paise }
+  | { code: "limit-matches"; limit: Paise; billed: Paise }
+  | { code: "limit-differs" }
   | { code: "condition-not-in-documents" }
   | { code: "clause-permits" }
   | { code: "clause-forbids" }
@@ -65,8 +68,9 @@ export interface Evidence {
 
 type Outcome = Pick<Finding, "stamp" | "reason" | "contestable">;
 
-const unclear = (code: "figures-missing" | "wording-uncertain" | "condition-not-in-documents") =>
-  ({ stamp: "unclear", reason: { code }, contestable: ZERO }) satisfies Outcome;
+const unclear = (
+  code: "figures-missing" | "wording-uncertain" | "condition-not-in-documents" | "limit-differs",
+) => ({ stamp: "unclear", reason: { code }, contestable: ZERO }) satisfies Outcome;
 
 /** Allows for insurers rounding a line to the nearest rupee. */
 const ROUNDING = 100;
@@ -89,13 +93,32 @@ function against(
 const share = (base: Paise, part: number, whole: number) =>
   Math.round((base * part) / whole) as Paise;
 
-/** The room charge, as a rate above the policy's limit. */
+/** Whether a number of billed days fits the stay. Hospitals count the last day or not. */
+function fitsStay({ bill }: Claim, days: number): boolean {
+  if (!bill.admissionDate || !bill.dischargeDate) return false;
+  const nights = (Date.parse(bill.dischargeDate) - Date.parse(bill.admissionDate)) / 86_400_000;
+  return days === Math.max(nights, 1) || days === nights + 1;
+}
+
+/** The room charge above the policy's daily limit, or null if it cannot be worked out. */
 function roomExcess(claim: Claim, evidence: readonly Evidence[]) {
   const limit = claim.policy.schedule.roomRentLimitPerDay;
-  const line = evidence.find(({ kind }) => kind === "room_rent")?.billLines[0];
-  if (limit === null || !line?.rate || !line.quantity) return null;
-  if (line.rate <= limit) return null;
-  return { limit, rate: line.rate, days: line.quantity };
+  const lines = evidence.find(({ kind }) => kind === "room_rent")?.billLines ?? [];
+  if (limit === null || lines.length === 0) return null;
+
+  // Some bills print one line a day with no quantity. The dates of the stay tell
+  // that apart from a single lump sum for the whole room charge.
+  const charges = lines.map((line) => ({
+    rate: line.rate ?? line.amount,
+    days: line.quantity ?? 1,
+  }));
+  const days = charges.reduce((total, charge) => total + charge.days, 0);
+  const isInferred = lines.some((line) => line.quantity === null || line.rate === null);
+  if (isInferred && !fitsStay(claim, days)) return null;
+
+  const rate = charges[0]!.rate;
+  if (rate <= limit || charges.some((charge) => charge.rate !== rate)) return null;
+  return { limit, rate, days };
 }
 
 function decide(
@@ -165,6 +188,20 @@ function decide(
         { code: "copay-matches", percent, base },
         (allowed) => ({ code: "copay-over-deducted", allowed }),
       );
+    }
+    case "sublimit": {
+      if (billLines.length === 0) return unclear("figures-missing");
+      const billed = sum(billLines.map((line) => line.amount));
+      const limit = quotes
+        .flatMap(({ text }) => rupeeAmounts(text))
+        .find((candidate) => Math.abs(billed - candidate - amount) <= ROUNDING);
+      return limit === undefined
+        ? unclear("limit-differs")
+        : {
+            stamp: "backed",
+            reason: { code: "limit-matches", limit, billed },
+            contestable: ZERO,
+          };
     }
     default:
       return { stamp: "backed", reason: { code: "clause-permits" }, contestable: ZERO };

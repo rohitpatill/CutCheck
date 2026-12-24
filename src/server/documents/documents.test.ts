@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fromRupees } from "@/domain/money";
 import { rowAnchor } from "./annotations";
-import { toLetter, toPassages } from "./map";
+import { toLetter, toPassages, toSchedule } from "./map";
 import { identify } from "./upload";
 
 const cell = (bbox: number[] | null, region: number[], page = 1) => ({
@@ -72,6 +72,14 @@ describe("toLetter", () => {
       reason: null,
       citedClause: null,
     });
+  });
+});
+
+describe("toSchedule", () => {
+  it("works out a room limit given as a share of the sum insured", () => {
+    const schedule = toSchedule({ sum_insured: 500_000, room_rent_limit_percent: 1 });
+    expect(schedule.roomRentLimitPerDay).toBe(fromRupees(5000));
+    expect(toSchedule({ sum_insured: 500_000 }).roomRentLimitPerDay).toBeNull();
   });
 });
 

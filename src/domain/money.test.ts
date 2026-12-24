@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatRupees, fromRupees, subtract, sum } from "./money";
+import { formatRupees, fromRupees, rupeeAmounts, subtract, sum } from "./money";
 
 describe("money", () => {
   it("adds amounts exactly where floating point rupees would not", () => {
@@ -19,6 +19,11 @@ describe("money", () => {
 
   it("shows a minus sign for negative differences", () => {
     expect(formatRupees(subtract(fromRupees(100), fromRupees(250)))).toBe("−₹150");
+  });
+
+  it("finds rupee amounts in policy wording, however they are written", () => {
+    const wording = "up to Rs. 2,000 or ₹1,50,000.50, or INR 300, within 24 hours (clause 3.4)";
+    expect(rupeeAmounts(wording)).toEqual([2000, 150_000.5, 300].map(fromRupees));
   });
 
   it("rejects values that are not numbers", () => {

@@ -173,6 +173,59 @@ describe("judge", () => {
   });
 });
 
+describe("room rent billed one line a day", () => {
+  const daily = (count: number) =>
+    evidence({
+      kind: "room_rent",
+      billLines: Array.from({ length: count }, (_, day) => ({
+        ...line(`day ${day}`, 6500),
+        quantity: null,
+        rate: null,
+      })),
+    });
+  const stay = (deducted: number) => {
+    const input = claim([deduction("room", deducted)]);
+    input.bill.admissionDate = "2026-09-03";
+    input.bill.dischargeDate = "2026-09-05";
+    return input;
+  };
+
+  it("counts the lines as days when they fit the dates of the stay", () => {
+    const [finding] = judge(stay(6000), new Map([["room", daily(3)]]));
+    expect(finding).toMatchObject({
+      stamp: "contradicted",
+      reason: { code: "room-rent-over-deducted", allowed: fromRupees(4500) },
+      contestable: fromRupees(1500),
+    });
+  });
+
+  it("does not read a lump sum as the rate for one day", () => {
+    const [finding] = judge(stay(1500), new Map([["room", daily(1)]]));
+    expect(finding).toMatchObject({ stamp: "unclear", reason: { code: "figures-missing" } });
+  });
+});
+
+describe("limits on one item", () => {
+  const ambulance = evidence({
+    kind: "sublimit",
+    billLines: [line("ambulance", 3500)],
+    quotes: [{ passage: clause, text: "We pay up to Rs. 2,000 for a road ambulance." }],
+  });
+
+  it("backs a cut that brings the charge down to the limit in the quote", () => {
+    const [finding] = judge(claim([deduction("x", 1500)]), new Map([["x", ambulance]]));
+    expect(finding).toMatchObject({
+      stamp: "backed",
+      reason: { code: "limit-matches", limit: fromRupees(2000), billed: fromRupees(3500) },
+    });
+  });
+
+  it("does not vouch for a cut that leaves a different amount", () => {
+    const [finding] = judge(claim([deduction("x", 2500)]), new Map([["x", ambulance]]));
+    expect(finding).toMatchObject({ stamp: "unclear", reason: { code: "limit-differs" } });
+  });
+});
+
 describe("rank", () => {
   it("puts contradicted cuts first and larger ones before smaller", () => {
     const deductions = [deduction("a", 900), deduction("b", 10), deduction("c", 20)];

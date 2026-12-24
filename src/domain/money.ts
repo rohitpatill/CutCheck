@@ -33,3 +33,10 @@ export function formatRupees(amount: Paise): string {
   const digits = (absolute % 100 === 0 ? whole : withPaise).format(absolute / 100);
   return `${amount < 0 ? "−" : ""}₹${digits}`;
 }
+
+/** Finds rupee amounts written in running text: ₹2,000, Rs. 2,000 or INR 2000. */
+export function rupeeAmounts(text: string): Paise[] {
+  return [...text.matchAll(/(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d+)?)/gi)].map((match) =>
+    fromRupees(Number(match[1]!.replaceAll(",", ""))),
+  );
+}
