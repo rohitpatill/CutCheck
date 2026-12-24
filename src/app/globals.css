@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * The palette comes from the desk, not the screen: cool paper, dark ink, a
+ * yellow marker for "look here", and rubber-stamp colours for findings.
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #eef0ec;
+  --color-sheet: #ffffff;
+  --color-ink: #14201c;
+  --color-ink-soft: #4b5853;
+  --color-line: #cdd3cd;
+  --color-line-strong: #87918b;
+  --color-marker: #ffe04a;
+  --color-marker-soft: #fff4b8;
+  --color-red: #b3261e;
+  --color-green: #17633f;
+  --color-ochre: #7f5200;
+
+  --font-sans: var(--font-anek-latin), var(--font-anek-devanagari), system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --shadow-sheet: 0 1px 2px rgb(20 32 28 / 0.08), 0 8px 24px -12px rgb(20 32 28 / 0.25);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  label:has(input[type="file"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility amount {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+@utility marked {
+  background: linear-gradient(transparent 8%, var(--color-marker) 8% 92%, transparent 92%);
+  box-decoration-break: clone;
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+}
+
+@utility reading-bar {
+  background: linear-gradient(90deg, var(--color-marker), var(--color-marker)) no-repeat;
+  background-size: 35% 100%;
+  animation: reading 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes reading {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
