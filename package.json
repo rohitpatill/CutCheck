@@ -11,6 +11,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "eval": "node evals/run.mjs",
     "samples:build": "node samples/build.mjs",
     "samples:record": "node samples/record.mjs"
   },
