@@ -1,23 +1,8 @@
 import type { DocumentKind, ReadDocument, ReadStatus } from "@/domain/claim";
+import { ApiError, callApi } from "./api";
 
 const POLL_INTERVAL_MS = 2_000;
 const GIVE_UP_AFTER_MS = 3 * 60 * 1000;
-
-/** An error whose message is written for the user. */
-export class ReadError extends Error {}
-
-async function request<T>(init: RequestInit): Promise<T> {
-  const response = await fetch("/api/documents", init).catch((error: unknown) => {
-    if (init.signal?.aborted) throw error;
-    throw new ReadError("You appear to be offline. Check your connection and try again.");
-  });
-  const body = (await response.json().catch(() => null)) as
-    (T & { error?: { message: string } }) | null;
-  if (!response.ok || body === null) {
-    throw new ReadError(body?.error?.message ?? "Something went wrong. Try again.");
-  }
-  return body;
-}
 
 function wait(milliseconds: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -42,17 +27,21 @@ export async function readDocument(
   const form = new FormData();
   form.set("kind", kind);
   form.set("file", file);
-  const { token } = await request<{ token: string }>({ method: "POST", body: form, signal });
+  const { token } = await callApi<{ token: string }>("/api/documents", {
+    method: "POST",
+    body: form,
+    signal,
+  });
   onUploaded();
 
   const startedAt = Date.now();
   while (Date.now() - startedAt < GIVE_UP_AFTER_MS) {
     await wait(POLL_INTERVAL_MS, signal);
-    const status = await request<ReadStatus>({
+    const status = await callApi<ReadStatus>("/api/documents", {
       headers: { Authorization: `Bearer ${token}` },
       signal,
     });
     if (status.status === "done") return status.document;
   }
-  throw new ReadError("Reading is taking too long. Try again, or use a smaller file.");
+  throw new ApiError("Reading is taking too long. Try again, or use a smaller file.");
 }
