@@ -35,12 +35,13 @@ cp .env.example .env.local   # add your key
 npm run dev
 ```
 
-| Command                                | What it does                                                                                              |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `npm test`                             | Unit tests                                                                                                |
-| `npm run typecheck` and `npm run lint` | Static checks                                                                                             |
-| `npm run samples:build`                | Rebuilds the sample PDFs with a local Chrome or Edge                                                      |
-| `npm run samples:record`               | Reads the samples through a running server and fails if any figure or stamp differs from the ground truth |
+| Command                                | What it does                                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm test`                             | Unit tests                                                                                                                           |
+| `npm run typecheck` and `npm run lint` | Static checks                                                                                                                        |
+| `npm run samples:build`                | Rebuilds the sample PDFs with a local Chrome or Edge                                                                                 |
+| `npm run eval -- dengue`               | Runs a second, very different claim live and compares it with answers fixed in advance. Add `--reuse` to skip reading the PDFs again |
+| `npm run samples:record`               | Reads the samples through a running server and fails if any figure or stamp differs from the ground truth                            |
 
 ## How it is built
 
@@ -51,13 +52,14 @@ src/app         Pages and two API routes.
 src/i18n        Every sentence the verdict screens show.
 src/components  Upload, case and document viewer.
 samples         The sample claim, its PDFs and the script that checks them.
+evals           Claims used to test the engine, with their expected answers.
 ```
 
 Four rules shape the code:
 
 1. **Models read, code calculates.** Sarvam Document AI turns pages into fields. Sums and comparisons use whole paise in `src/domain`.
 2. **Model output is untrusted input.** Every field is validated. A value that cannot be read becomes "not known", never zero.
-3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree on what a clause means, or the stamp is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
+3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree before a stamp says the policy allows or forbids a cut; otherwise it is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
 4. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
 
 ### Sarvam products
