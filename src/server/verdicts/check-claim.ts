@@ -10,7 +10,12 @@ export async function checkClaim(claim: Claim): Promise<Finding[]> {
   const evidence = await Promise.all(
     claim.letter.deductions.map(async (deduction): Promise<[string, Evidence]> => {
       const link = links.get(deduction.id) ?? { kind: "other" as const, billLines: [] };
-      return [deduction.id, { ...link, ...(await checkWording(claim, deduction, link)) }];
+      // One deduction that cannot be checked should not lose the user the others.
+      const wording = await checkWording(claim, deduction, link).catch((error: unknown) => {
+        console.error("wording_check_failed", { name: error instanceof Error ? error.name : "?" });
+        return { quotes: [], stance: null };
+      });
+      return [deduction.id, { ...link, ...wording }];
     }),
   );
   return judge(claim, new Map(evidence));

@@ -1,0 +1,41 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+import { askForJson } from "./chat";
+
+const completions = vi.hoisted(() => vi.fn());
+vi.mock("../sarvam", () => ({ sarvam: () => ({ chat: { completions } }) }));
+
+const reply = (content: string | null, finish_reason = "stop") => ({
+  choices: [{ message: { content }, finish_reason }],
+});
+const ask = () => askForJson("test", z.object({ ok: z.boolean() }), { system: "", data: {} });
+
+beforeEach(() => {
+  completions.mockReset();
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+});
+
+describe("askForJson", () => {
+  it("reads JSON inside a Markdown fence", async () => {
+    completions.mockResolvedValueOnce(reply('```json\n{"ok": true}\n```'));
+    await expect(ask()).resolves.toEqual({ ok: true });
+    expect(completions).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries again without reasoning when the tokens ran out", async () => {
+    completions
+      .mockResolvedValueOnce(reply(null, "length"))
+      .mockResolvedValueOnce(reply('{"ok": false}'));
+    await expect(ask()).resolves.toEqual({ ok: false });
+    expect(completions.mock.calls.map(([request]) => request.reasoning_effort)).toEqual([
+      "low",
+      null,
+    ]);
+  });
+
+  it("gives up after a second reply of the wrong shape", async () => {
+    completions.mockResolvedValue(reply('{"ok": "maybe"}'));
+    await expect(ask()).rejects.toThrow(/did not finish/);
+    expect(completions).toHaveBeenCalledTimes(2);
+  });
+});

@@ -9,7 +9,8 @@ function parseJson(content: string): unknown {
 }
 
 /**
- * Asks Sarvam 105B for JSON of a fixed shape and validates the reply.
+ * Asks Sarvam 105B for JSON of a fixed shape and validates the reply. The model
+ * sometimes reasons until its tokens run out, so the second try goes without.
  *
  * The shape is described in the prompt instead of `response_format`: enforcing a
  * schema stops the model from reasoning first, which made its answers much worse.
@@ -21,7 +22,7 @@ export async function askForJson<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
 
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  for (const reasoning of ["low", null] as const) {
     const response = await sarvam().chat.completions({
       model: "sarvam-105b",
       messages: [
@@ -31,15 +32,16 @@ export async function askForJson<T extends z.ZodType>(
         },
         { role: "user", content: JSON.stringify(data) },
       ],
-      temperature: 0.1,
-      reasoning_effort: "low",
-      max_tokens: 12_000,
+      temperature: 0.3,
+      // The API turns reasoning off with null and rejects the SDK's own "none".
+      reasoning_effort: reasoning as "low",
+      max_tokens: 8000,
     });
     const choice = response.choices[0];
     try {
       return schema.parse(parseJson(choice?.message.content ?? ""));
     } catch {
-      console.warn("chat_reply_invalid", { name, attempt, finish: choice?.finish_reason });
+      console.warn("chat_reply_invalid", { name, reasoning, finish: choice?.finish_reason });
     }
   }
   throw new Problem("reader_unavailable", 502, "The policy check did not finish. Try again.");
