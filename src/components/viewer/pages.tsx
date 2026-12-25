@@ -44,6 +44,11 @@ export function Pages({
     });
   }, [target, isTargetShown]);
 
+  function turnTo(next: number) {
+    setTurned({ from: target, page: next });
+    scroller.current?.scrollTo({ top: 0 });
+  }
+
   if (document.type === "loading") {
     return <p className="p-6 text-sm text-ink-soft">{en.viewer.opening}</p>;
   }
@@ -71,7 +76,7 @@ export function Pages({
           <button
             type="button"
             disabled={page <= 1}
-            onClick={() => setTurned({ from: target, page: page - 1 })}
+            onClick={() => turnTo(page - 1)}
             className="px-2 py-1 font-semibold disabled:text-line-strong"
           >
             {en.viewer.previous}
@@ -80,7 +85,7 @@ export function Pages({
           <button
             type="button"
             disabled={page >= pageCount}
-            onClick={() => setTurned({ from: target, page: page + 1 })}
+            onClick={() => turnTo(page + 1)}
             className="px-2 py-1 font-semibold disabled:text-line-strong"
           >
             {en.viewer.next}
