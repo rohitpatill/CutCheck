@@ -9,6 +9,14 @@ export type LoadedDocument =
   | { type: "pdf"; pdf: PDFDocumentProxy }
   | { type: "image"; url: string };
 
+/** Decoders and fonts copied from the package by scripts/copy-pdfjs.mjs. */
+const ASSETS = {
+  wasmUrl: "/pdfjs/wasm/",
+  standardFontDataUrl: "/pdfjs/standard_fonts/",
+  cMapUrl: "/pdfjs/cmaps/",
+  iccUrl: "/pdfjs/iccs/",
+};
+
 let worker: Promise<typeof import("pdfjs-dist")> | undefined;
 
 /** pdf.js is large, so it is fetched only when a document is first shown. */
@@ -43,9 +51,10 @@ export function useDocument(source: string | File): LoadedDocument {
         }
       }
       const pdfjs = await loadPdfJs();
-      const task = pdfjs.getDocument(
-        source instanceof File ? { data: await source.arrayBuffer() } : { url: source },
-      );
+      const task = pdfjs.getDocument({
+        ...ASSETS,
+        ...(source instanceof File ? { data: await source.arrayBuffer() } : { url: source }),
+      });
       cleanups.push(() => void task.destroy());
       if (!isCurrent) return void task.destroy();
       settle({ type: "pdf", pdf: await task.promise });
