@@ -13,6 +13,8 @@ CutCheck reads three documents together: the insurer's settlement letter, the ho
 
 Each stamp comes with the letter row, the policy clause and the bill lines, cropped from the original pages.
 
+**Try it: [cutcheck-seven.vercel.app](https://cutcheck-seven.vercel.app)**. The [sample claim](https://cutcheck-seven.vercel.app/sample) needs no files.
+
 Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 
 ## What works today
