@@ -26,21 +26,27 @@ export async function askForJson<T extends z.ZodType>(
   const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
 
   for (const reasoning of ATTEMPTS) {
-    const response = await sarvam().chat.completions({
-      model: "sarvam-105b",
-      messages: [
-        {
-          role: "system",
-          content: `${system}\n\nReply with only a JSON object that matches this JSON Schema:\n${shape}`,
-        },
-        { role: "user", content: JSON.stringify(data) },
-      ],
-      temperature: 0.3,
-      // The API turns reasoning off with null and rejects the SDK's own "none".
-      reasoning_effort: reasoning as "low",
-      max_tokens: 10_000,
-    });
-    const choice = response.choices[0];
+    const response = await sarvam()
+      .chat.completions({
+        model: "sarvam-105b",
+        messages: [
+          {
+            role: "system",
+            content: `${system}\n\nReply with only a JSON object that matches this JSON Schema:\n${shape}`,
+          },
+          { role: "user", content: JSON.stringify(data) },
+        ],
+        temperature: 0.3,
+        // The API turns reasoning off with null and rejects the SDK's own "none".
+        reasoning_effort: reasoning as "low",
+        max_tokens: 10_000,
+      })
+      .catch((error: unknown) => {
+        // The SDK retries failed requests, but not a reply that breaks off half way.
+        if (error instanceof TypeError) return null;
+        throw error;
+      });
+    const choice = response?.choices[0];
     try {
       return schema.parse(parseJson(choice?.message.content ?? ""));
     } catch {
