@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { BillLine, Claim, Deduction, PolicyPassage } from "./claim";
 import { fromRupees, ZERO } from "./money";
 import { findClause, verifyQuote } from "./quote";
-import { type Evidence, judge, rank, summarise } from "./verdict";
+import { type Evidence, judge, judgeSoFar, rank, summarise } from "./verdict";
 
 const passage = (id: string, text: string): PolicyPassage => ({
   id,
@@ -223,6 +223,25 @@ describe("limits on one item", () => {
   it("does not vouch for a cut that leaves a different amount", () => {
     const [finding] = judge(claim([deduction("x", 2500)]), new Map([["x", ambulance]]));
     expect(finding).toMatchObject({ stamp: "unclear", reason: { code: "limit-differs" } });
+  });
+});
+
+describe("judgeSoFar", () => {
+  it("holds a proportionate cut back until the room charge is known", () => {
+    const input = claim([deduction("room", 12_000), deduction("fees", 51_375)]);
+    const fees = evidence({ kind: "proportionate", billLines: [line("fees", 137_000)] });
+    const ids = (found: ReturnType<typeof judge>) => found.map(({ deductionId }) => deductionId);
+
+    expect(ids(judgeSoFar(input, new Map([["fees", fees]]), false))).toEqual([]);
+    const both = new Map([
+      ["fees", fees],
+      ["room", room],
+    ]);
+    expect(ids(judgeSoFar(input, both, false))).toEqual(["room", "fees"]);
+    // Nothing more is coming, so it says that a figure is missing.
+    expect(judgeSoFar(input, new Map([["fees", fees]]), true)).toMatchObject([
+      { deductionId: "fees", stamp: "unclear" },
+    ]);
   });
 });
 

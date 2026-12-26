@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { checkClaim } from "./check-claim.mjs";
 import { bill, billTotal, deductedTotal, deductions, paidTotal, stamps } from "./claim.mjs";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
@@ -52,12 +53,7 @@ assert.deepEqual(
 );
 
 const claim = { letter: letterData, bill: billData, policy: policyData };
-const checked = await fetch(`${base}/api/verdicts`, {
-  method: "POST",
-  body: JSON.stringify(claim),
-});
-const { findings, error } = await checked.json();
-if (!findings) throw new Error(`verdicts: ${error?.message}`);
+const findings = await checkClaim(base, claim);
 assert.deepEqual(
   findings.map(({ stamp }) => stamp),
   stamps,

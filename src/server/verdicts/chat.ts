@@ -35,7 +35,7 @@ export async function askForJson<T extends z.ZodType>(
       temperature: 0.3,
       // The API turns reasoning off with null and rejects the SDK's own "none".
       reasoning_effort: reasoning as "low",
-      max_tokens: 8000,
+      max_tokens: 10_000,
     });
     const choice = response.choices[0];
     try {

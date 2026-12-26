@@ -19,9 +19,10 @@ import { Checks } from "./checks";
 import { DeductionList } from "./deduction-list";
 
 export type Verdicts =
-  | { state: "checking" }
+  /** Findings arrive one by one while the rest are being checked. */
+  | { state: "checking"; findings: Finding[] }
   | { state: "done"; findings: Finding[] }
-  | { state: "failed"; error: MessageKey; retry: () => void };
+  | { state: "failed"; findings: Finding[]; error: MessageKey; retry: () => void };
 
 function anchorsFor(deduction?: Deduction, finding?: Finding): AnchorsByDocument {
   const present = (anchors: (Anchor | null)[]) => anchors.filter((anchor) => anchor !== null);
@@ -46,22 +47,24 @@ export function CaseView({
 }) {
   const t = useTranslate();
   const { letter, bill } = claim;
-  const findings = verdicts.state === "done" ? verdicts.findings : null;
+  const { findings } = verdicts;
+  // Totals and order wait for the last finding, so nothing moves while reading.
+  const settled = verdicts.state === "done" ? findings : null;
   const [chosenId, setChosenId] = useState<string>();
   const [view, setView] = useState<View>({ tab: "proof" });
 
   // Opens on the first in rank, which is the largest cut the user can question.
-  const deductions = findings ? rank(letter.deductions, findings) : letter.deductions;
+  const deductions = settled ? rank(letter.deductions, settled) : letter.deductions;
   const selectedId = chosenId ?? deductions[0]?.id ?? null;
   const deduction = letter.deductions.find(({ id }) => id === selectedId);
-  const finding = findings?.find(({ deductionId }) => deductionId === selectedId);
+  const finding = findings.find(({ deductionId }) => deductionId === selectedId);
   const anchors = useMemo(() => anchorsFor(deduction, finding), [deduction, finding]);
 
   return (
     <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-x-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pb-10">
       <div className="pt-4 pb-10 lg:pb-16">
         {note && <p className="mb-3 text-sm text-ink-soft">{note}</p>}
-        <Headline claim={claim} findings={findings} />
+        <Headline claim={claim} findings={settled} />
         {verdicts.state === "checking" && (
           <p className="mt-4 text-sm" role="status">
             {t("case.checking")}
@@ -79,10 +82,11 @@ export function CaseView({
             </button>
           </p>
         )}
-        {findings && <Breakdown claim={claim} findings={findings} />}
+        {settled && <Breakdown claim={claim} findings={settled} />}
         <DeductionList
           deductions={deductions}
-          findings={verdicts.state === "failed" ? [] : findings}
+          findings={findings}
+          isChecking={verdicts.state === "checking"}
           selectedId={selectedId}
           onSelect={(id) => {
             setChosenId(id);
@@ -98,7 +102,7 @@ export function CaseView({
         view={view}
         onView={setView}
         anchors={anchors}
-        isChecked={findings !== null}
+        isChecked={finding !== undefined}
       />
     </div>
   );

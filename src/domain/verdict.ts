@@ -228,6 +228,22 @@ export function judge(claim: Claim, evidence: ReadonlyMap<string, Evidence>): Fi
   });
 }
 
+/**
+ * Findings for the deductions whose evidence has arrived. A proportionate cut
+ * needs the room charge as well, so it waits until that is known.
+ */
+export function judgeSoFar(
+  claim: Claim,
+  evidence: ReadonlyMap<string, Evidence>,
+  isComplete: boolean,
+): Finding[] {
+  return judge(claim, evidence).filter(
+    ({ deductionId, kind, reason }) =>
+      evidence.has(deductionId) &&
+      (isComplete || !(kind === "proportionate" && reason.code === "figures-missing")),
+  );
+}
+
 /** Most useful to the user first. */
 export const STAMP_ORDER: readonly Stamp[] = ["contradicted", "unexplained", "unclear", "backed"];
 

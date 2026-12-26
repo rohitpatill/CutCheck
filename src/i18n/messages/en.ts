@@ -55,7 +55,9 @@ export const en = {
   "case.paid": "Claimed {claimed}, cut {deducted}, paid {paid}",
   "case.copay":
     "If your {percent}% co-payment applies, it will also come off any amount you recover.",
-  "case.checking": "Checking each deduction against your policy. This takes about half a minute.",
+  "case.checking":
+    "Checking each deduction against your policy. Each stamp appears as soon as it is ready.",
+  "case.incomplete": "Some deductions could not be checked. The others are ready.",
   "case.disclaimer": "This shows what your documents say. It is not legal advice.",
   "case.noReason": "No reason given",
   "case.clause": "clause {number}",

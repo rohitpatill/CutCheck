@@ -5,10 +5,11 @@ import { errorKey } from "@/client/api";
 import { checkClaim } from "@/client/check-claim";
 import type { Verdicts } from "@/components/case/case-view";
 import type { Claim } from "@/domain/claim";
+import type { Finding } from "@/domain/verdict";
 
 /** Holds the verdicts for one claim, and asks again only when the claim changes. */
 export function useVerdicts() {
-  const [verdicts, setVerdicts] = useState<Verdicts>({ state: "checking" });
+  const [verdicts, setVerdicts] = useState<Verdicts>({ state: "checking", findings: [] });
   const checked = useRef<string>(undefined);
   const controller = useRef<AbortController>(undefined);
 
@@ -22,14 +23,28 @@ export function useVerdicts() {
     const current = new AbortController();
     controller.current = current;
 
-    setVerdicts({ state: "checking" });
-    try {
-      const findings = await checkClaim(claim, current.signal);
-      if (!current.signal.aborted) setVerdicts({ state: "done", findings });
-    } catch (error) {
-      if (current.signal.aborted) return;
+    const findings: Finding[] = [];
+    const update = (next: Verdicts) => {
+      if (!current.signal.aborted) setVerdicts(next);
+    };
+    const retry = () => {
       checked.current = undefined;
-      setVerdicts({ state: "failed", error: errorKey(error), retry: () => void run(claim) });
+      void run(claim);
+    };
+
+    update({ state: "checking", findings: [] });
+    try {
+      const failed = await checkClaim(claim, {
+        signal: current.signal,
+        onFindings: (arrived) => {
+          findings.push(...arrived);
+          update({ state: "checking", findings: [...findings] });
+        },
+      });
+      if (failed === 0) update({ state: "done", findings });
+      else update({ state: "failed", findings, error: "case.incomplete", retry });
+    } catch (error) {
+      update({ state: "failed", findings, error: errorKey(error), retry });
     }
   }, []);
 

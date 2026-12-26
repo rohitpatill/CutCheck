@@ -14,17 +14,24 @@ export function errorKey(error: unknown): ErrorKey {
   return error instanceof ApiError ? error.key : "error.internal";
 }
 
-/** Calls our own API and turns every failure into an ApiError. */
-export async function callApi<T>(path: string, init: RequestInit): Promise<T> {
+/** Calls our own API. Resolves only with a successful response. */
+export async function requestApi(path: string, init: RequestInit): Promise<Response> {
   const response = await fetch(path, init).catch((error: unknown) => {
     if (init.signal?.aborted) throw error;
     throw new ApiError("error.offline");
   });
-  const body = (await response.json().catch(() => null)) as
-    (T & { error?: { code: string } }) | null;
-  if (!response.ok || body === null) {
-    const key = `error.${body?.error?.code}`;
-    throw new ApiError(key in en ? (key as ErrorKey) : "error.internal");
+  if (response.ok) return response;
+  const body = (await response.json().catch(() => null)) as { error?: { code: string } } | null;
+  const key = `error.${body?.error?.code}`;
+  throw new ApiError(key in en ? (key as ErrorKey) : "error.internal");
+}
+
+/** Calls our own API and reads the JSON it returns. */
+export async function callApi<T>(path: string, init: RequestInit): Promise<T> {
+  const response = await requestApi(path, init);
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new ApiError("error.internal");
   }
-  return body;
 }

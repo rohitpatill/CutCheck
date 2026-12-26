@@ -8,12 +8,14 @@ import { Stamp } from "./stamp";
 export function DeductionList({
   deductions,
   findings,
+  isChecking,
   selectedId,
   onSelect,
   onOpen,
 }: {
   deductions: readonly Deduction[];
-  findings: readonly Finding[] | null;
+  findings: readonly Finding[];
+  isChecking: boolean;
   selectedId: string | null;
   onSelect: (id: string) => void;
   onOpen: (anchor: Anchor) => void;
@@ -26,7 +28,7 @@ export function DeductionList({
     <ul className="mt-8 border-t border-line-strong">
       {deductions.map((deduction) => {
         const isSelected = deduction.id === selectedId;
-        const finding = findings?.find(({ deductionId }) => deductionId === deduction.id);
+        const finding = findings.find(({ deductionId }) => deductionId === deduction.id);
         const clause = deduction.citedClause
           ? t("case.clause", { number: deduction.citedClause })
           : t("case.noClause");
@@ -53,7 +55,7 @@ export function DeductionList({
                 {finding ? (
                   <Stamp stamp={finding.stamp} />
                 ) : (
-                  !findings && (
+                  isChecking && (
                     <span aria-hidden className="reading-bar h-1 w-40 [--bar:var(--color-ink)]" />
                   )
                 )}

@@ -10,6 +10,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
+import { checkClaim } from "../samples/check-claim.mjs";
 import { printPdfs } from "../samples/print.mjs";
 
 const name = process.argv[2];
@@ -59,10 +60,7 @@ const kinds = ["letter", "bill", "policy"];
 const claim = Object.fromEntries(
   await Promise.all(kinds.map(async (kind) => [kind, await read(kind)])),
 );
-const { findings } = await call(`${base}/api/verdicts`, {
-  method: "POST",
-  body: JSON.stringify(claim),
-});
+const findings = await checkClaim(base, claim);
 await writeFile(path.join(output, "findings.json"), JSON.stringify(findings, null, 2));
 
 let passed = 0;
