@@ -6,6 +6,7 @@ import {
   DocumentViewer,
   type View,
 } from "@/components/viewer/document-viewer";
+import { AskPanel } from "@/components/ask/ask-panel";
 import { ListenButton } from "@/components/speech/listen-button";
 import { useSpeech } from "@/components/speech/use-speech";
 import type { AnchorsByDocument } from "@/components/viewer/proof";
@@ -15,7 +16,7 @@ import { formatRupees, type Paise } from "@/domain/money";
 import { reconcile } from "@/domain/reconcile";
 import { type Finding, rank, summarise } from "@/domain/verdict";
 import type { MessageKey } from "@/i18n/messages/en";
-import { useTranslate } from "@/i18n/provider";
+import { useLanguage, useTranslate } from "@/i18n/provider";
 import { formatPercent } from "@/i18n/reason";
 import { Breakdown } from "./breakdown";
 import { Checks } from "./checks";
@@ -48,7 +49,7 @@ export function CaseView({
   sources: DocumentSources;
   note?: string;
 }) {
-  const t = useTranslate();
+  const { locale, t } = useLanguage();
   const { letter, bill } = claim;
   const { findings } = verdicts;
   // Totals and order wait for the last finding, so nothing moves while reading.
@@ -56,6 +57,10 @@ export function CaseView({
   const [chosenId, setChosenId] = useState<string>();
   const [view, setView] = useState<View>({ tab: "proof" });
   const speech = useSpeech();
+  const select = (id: string) => {
+    setChosenId(id);
+    setView({ tab: "proof" });
+  };
   const digest = useMemo(() => settled && toDigest(claim, settled), [claim, settled]);
 
   // Opens on the first in rank, which is the largest cut the user can question.
@@ -73,6 +78,7 @@ export function CaseView({
         {digest && (
           <div className="mt-5">
             <ListenButton id="result" spoken={{ digest }} speech={speech} />
+            <AskPanel key={locale} digest={digest} speech={speech} onProof={select} />
           </div>
         )}
         {verdicts.state === "checking" && (
@@ -99,10 +105,7 @@ export function CaseView({
           isChecking={verdicts.state === "checking"}
           selectedId={selectedId}
           speech={speech}
-          onSelect={(id) => {
-            setChosenId(id);
-            setView({ tab: "proof" });
-          }}
+          onSelect={select}
           onOpen={(anchor) => setView({ tab: anchor.document, focus: anchor })}
         />
         <Checks checks={reconcile(letter, bill)} />

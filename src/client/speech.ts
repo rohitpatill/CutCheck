@@ -2,7 +2,8 @@ import type { Cut, Digest } from "@/domain/digest";
 import type { Locale } from "@/i18n/locales";
 import { ApiError, requestApi } from "./api";
 
-export type Spoken = { digest: Digest } | { cut: Cut };
+export type Spoken =
+  { digest: Digest } | { cut: Cut } | { answer: { text: string; signature: string } };
 
 const MP3 = "audio/mpeg";
 const GIVE_UP_AFTER_MS = 12_000;
@@ -30,7 +31,7 @@ const once = (target: EventTarget, event: string, signal: AbortSignal) =>
   });
 
 /**
- * Reads findings aloud. Playback starts with the first bytes where the browser
+ * Reads findings or an answer aloud. Playback starts with the first bytes where the browser
  * allows it, and otherwise when the whole clip is here. Resolves once it has
  * all been loaded; the audio element reports the rest.
  */

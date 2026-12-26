@@ -1,17 +1,26 @@
 import { en, type MessageKey } from "@/i18n/messages/en";
 
-type ErrorKey = Extract<MessageKey, `error.${string}` | "speech.failed">;
-
 /** Carries the key of a message, so that it can be shown in any language. */
 export class ApiError extends Error {
-  constructor(readonly key: ErrorKey) {
+  constructor(readonly key: MessageKey) {
     super(en[key]);
     this.name = "ApiError";
   }
 }
 
-export function errorKey(error: unknown): ErrorKey {
+export function errorKey(error: unknown): MessageKey {
   return error instanceof ApiError ? error.key : "error.internal";
+}
+
+const SHOWN_AS_IS: readonly MessageKey[] = [
+  "error.daily_limit",
+  "error.rate_limited",
+  "error.offline",
+];
+
+/** Keeps the errors a user can act on, and says the rest in words that fit the feature. */
+export function errorKeyOr(error: unknown, fallback: MessageKey): MessageKey {
+  return error instanceof ApiError && SHOWN_AS_IS.includes(error.key) ? error.key : fallback;
 }
 
 /** Calls our own API. Resolves only with a successful response. */
@@ -23,7 +32,7 @@ export async function requestApi(path: string, init: RequestInit): Promise<Respo
   if (response.ok) return response;
   const body = (await response.json().catch(() => null)) as { error?: { code: string } } | null;
   const key = `error.${body?.error?.code}`;
-  throw new ApiError(key in en ? (key as ErrorKey) : "error.internal");
+  throw new ApiError(key in en ? (key as MessageKey) : "error.internal");
 }
 
 /** Calls our own API and reads the JSON it returns. */

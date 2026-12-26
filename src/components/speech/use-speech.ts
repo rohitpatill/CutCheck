@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError } from "@/client/api";
+import { errorKeyOr } from "@/client/api";
 import { speak, type Spoken } from "@/client/speech";
 import type { MessageKey } from "@/i18n/messages/en";
 import { useLanguage } from "@/i18n/provider";
@@ -17,14 +17,6 @@ export interface Speech {
   toggle: (id: string, spoken: Spoken) => void;
   stop: () => void;
 }
-
-const SHOWN_AS_IS: readonly MessageKey[] = [
-  "error.daily_limit",
-  "error.rate_limited",
-  "error.offline",
-];
-const explain = (error: unknown): MessageKey =>
-  error instanceof ApiError && SHOWN_AS_IS.includes(error.key) ? error.key : "speech.failed";
 
 /** One voice for the whole page: starting a clip stops the one before it. */
 export function useSpeech(): Speech {
@@ -59,7 +51,9 @@ export function useSpeech(): Speech {
       const fail = (error: unknown) => {
         if (signal.aborted) return;
         stop();
-        setPlayback({ state: "failed", id, error: explain(error) });
+        // The browser wants a click before it plays sound. The button is still there.
+        if (error instanceof DOMException && error.name === "NotAllowedError") return;
+        setPlayback({ state: "failed", id, error: errorKeyOr(error, "speech.failed") });
       };
       const showProgress = () => {
         const { currentTime, duration } = audio;
