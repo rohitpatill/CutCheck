@@ -16,6 +16,7 @@ export function DeductionList({
   speech,
   onSelect,
   onOpen,
+  onProof,
 }: {
   deductions: readonly Deduction[];
   findings: readonly Finding[];
@@ -24,6 +25,8 @@ export function DeductionList({
   speech: Speech;
   onSelect: (id: string) => void;
   onOpen: (anchor: Anchor) => void;
+  /** Shows the marked pages for the selected deduction. */
+  onProof: () => void;
 }) {
   const t = useTranslate();
   if (deductions.length === 0) {
@@ -72,6 +75,7 @@ export function DeductionList({
                 finding={finding}
                 speech={speech}
                 onOpen={onOpen}
+                onProof={onProof}
               />
             )}
           </li>
@@ -86,16 +90,37 @@ function Explanation({
   finding,
   speech,
   onOpen,
+  onProof,
 }: {
   deduction: Deduction;
   finding: Finding;
   speech: Speech;
   onOpen: (anchor: Anchor) => void;
+  onProof: () => void;
 }) {
   const t = useTranslate();
   return (
     <div className="bg-sheet px-3 pt-3 pb-5">
       <p className="max-w-[60ch]">{describeReason(t, finding.reason)}</p>
+      <div className="mt-4 flex flex-wrap items-start gap-3">
+        <ListenButton
+          id={deduction.id}
+          spoken={{ cut: toCut(deduction, finding) }}
+          speech={speech}
+          about={deduction.description}
+        />
+        {/* A laptop shows the pages beside the list all the time. */}
+        <button
+          type="button"
+          onClick={onProof}
+          className="inline-flex h-11 items-center gap-2 rounded-md border border-ink bg-marker px-4 text-sm font-semibold transition-colors hover:bg-marker-soft lg:hidden"
+        >
+          <svg viewBox="0 0 20 20" className="size-4.5 fill-current" aria-hidden>
+            <path d="M5 2h7l4 4v12H5zm6.5 1.5V7H15zM7 10v1.5h7V10zm0 3.5V15h7v-1.5z" />
+          </svg>
+          {t("ask.proof")}
+        </button>
+      </div>
       {finding.quotes.map(({ passage, text }) => (
         <figure key={passage.id + text} className="mt-4 border-l-4 border-marker pl-3">
           <figcaption className="text-sm text-ink-soft">
@@ -112,14 +137,6 @@ function Explanation({
           </blockquote>
         </figure>
       ))}
-      <div className="mt-4">
-        <ListenButton
-          id={deduction.id}
-          spoken={{ cut: toCut(deduction, finding) }}
-          speech={speech}
-          about={deduction.description}
-        />
-      </div>
     </div>
   );
 }

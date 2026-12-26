@@ -58,11 +58,25 @@ const KEYTERMS = [
   "CutCheck",
 ];
 
-/** Writes down a spoken question of up to 30 seconds. Empty when nothing was said. */
-export async function transcribe({ locale, bytes }: Recording): Promise<string> {
+export interface Heard {
+  text: string;
+  /** The language that was spoken, or the page's when it is not one of ours. */
+  locale: Locale;
+}
+
+const LOCALE_OF = new Map<string, Locale>(
+  (Object.entries(SARVAM_LANGUAGES) as [Locale, string][]).map(([locale, code]) => [code, locale]),
+);
+
+/**
+ * Writes down a spoken question of up to 30 seconds. Empty when nothing was
+ * said. Sarvam works out the language, because people often speak another one
+ * than the page is set to and expect the answer in it.
+ */
+export async function transcribe({ locale, bytes }: Recording): Promise<Heard> {
   const type = identifyAudio(bytes);
   if (!type) throw new Problem("unsupported_file", 415, "This recording could not be read.");
-  const { transcript } = await sarvam().speechToText.transcribe({
+  const { transcript, language_code } = await sarvam().speechToText.transcribe({
     file: {
       data: bytes,
       filename: `question.${type.extension}`,
@@ -70,9 +84,8 @@ export async function transcribe({ locale, bytes }: Recording): Promise<string> 
     },
     model: "saaras:v4",
     mode: "transcribe",
-    // Many people read English and speak another language, so English is not assumed.
-    language_code: locale === "en" ? "unknown" : SARVAM_LANGUAGES[locale],
+    language_code: "unknown",
     keyterms: KEYTERMS,
   });
-  return transcript.trim();
+  return { text: transcript.trim(), locale: LOCALE_OF.get(language_code ?? "") ?? locale };
 }

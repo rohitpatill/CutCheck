@@ -12,7 +12,10 @@ import { useAsk } from "./use-ask";
 const EXAMPLES = ["ask.example.first", "ask.example.next"] as const;
 const ANSWER_ID = "answer";
 
-const spokenAnswer = ({ text, signature }: Answer) => ({ answer: { text, signature } });
+const spokenAnswer = ({ text, signature, locale }: Answer) => ({
+  answer: { text, signature },
+  locale,
+});
 
 /** One question about the claim, spoken or typed, answered from the findings. */
 export function AskPanel({
@@ -22,6 +25,7 @@ export function AskPanel({
 }: {
   digest: Digest;
   speech: Speech;
+  /** Shows where a deduction stands in the documents. */
   onProof: (deductionId: string) => void;
 }) {
   const t = useTranslate();
@@ -57,7 +61,7 @@ export function AskPanel({
     <div ref={panel} className="mt-3 scroll-mt-3">
       <form
         onSubmit={onSubmit}
-        className="flex h-12 items-stretch overflow-hidden rounded-md border border-ink bg-sheet focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink"
+        className="relative flex h-12 items-stretch overflow-hidden rounded-md border border-ink bg-sheet focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink"
       >
         <button
           type="button"
@@ -99,6 +103,14 @@ export function AskPanel({
         >
           {t("ask.submit")}
         </button>
+        {isListening && (
+          // Moves with the voice, so the person can see they are being heard.
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-1.5 origin-left bg-red transition-transform duration-100 ease-linear"
+            style={{ transform: `scaleX(${Math.max(0.04, asking.level)})` }}
+          />
+        )}
       </form>
 
       {asking.state === "idle" && (
@@ -138,7 +150,9 @@ export function AskPanel({
         {asking.state === "answered" && (
           <section className="mt-3 rounded-md bg-sheet p-4">
             <h2 className="font-semibold">{asking.question}</h2>
-            <p className="mt-2 max-w-[60ch]">{asking.answer.text}</p>
+            <p lang={asking.answer.locale} className="mt-2 max-w-[60ch]">
+              {asking.answer.text}
+            </p>
             {asking.answer.cutIds.length > 0 && (
               <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
                 <span className="text-ink-soft">{t("ask.proof")}:</span>

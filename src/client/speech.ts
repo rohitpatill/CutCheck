@@ -3,7 +3,10 @@ import type { Locale } from "@/i18n/locales";
 import { ApiError, requestApi } from "./api";
 
 export type Spoken =
-  { digest: Digest } | { cut: Cut } | { answer: { text: string; signature: string } };
+  | { digest: Digest }
+  | { cut: Cut }
+  /** An answer is read in its own language, which may not be the page's. */
+  | { answer: { text: string; signature: string }; locale: Locale };
 
 const MP3 = "audio/mpeg";
 const GIVE_UP_AFTER_MS = 12_000;

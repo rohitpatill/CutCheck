@@ -10,7 +10,7 @@ import { useLanguage } from "@/i18n/provider";
 
 export type Asking =
   | { state: "idle" }
-  | { state: "listening"; finish: () => void }
+  | { state: "listening"; finish: () => void; level: number }
   | { state: "hearing" }
   | { state: "thinking"; question: string }
   | { state: "answered"; question: string; answer: Answer }
@@ -21,7 +21,10 @@ function explain(error: unknown): MessageKey {
   return errorKeyOr(error, "ask.failed");
 }
 
-/** One question at a time. A new one replaces the last. */
+/**
+ * One question at a time. A new one replaces the last. A spoken question ends
+ * when the person stops talking and is answered in the language they spoke.
+ */
 export function useAsk(digest: Digest, onSpokenAnswer: (answer: Answer) => void) {
   const { locale } = useLanguage();
   const [asking, setAsking] = useState<Asking>({ state: "idle" });
@@ -55,13 +58,16 @@ export function useAsk(digest: Digest, onSpokenAnswer: (answer: Answer) => void)
 
   const askAloud = () =>
     run(async (update, signal) => {
-      const { audio, finish } = await startRecording(signal);
-      update({ state: "listening", finish });
-      const recording = await audio;
+      const listening = (level: number) =>
+        update({ state: "listening", finish: () => microphone.finish(), level });
+      const microphone = await startRecording(signal, listening);
+      listening(0);
+      const recording = await microphone.audio;
       update({ state: "hearing" });
-      const question = await writeDown(recording, locale, signal);
+      const heard = await writeDown(recording, locale, signal);
+      const question = heard.text;
       update({ state: "thinking", question });
-      const answer = await askQuestion(digest, question, locale, signal);
+      const answer = await askQuestion(digest, question, heard.locale, signal);
       update({ state: "answered", question, answer });
       if (!signal.aborted) onSpokenAnswer(answer);
     });

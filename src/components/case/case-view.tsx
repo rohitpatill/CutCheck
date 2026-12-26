@@ -56,6 +56,12 @@ export function CaseView({
   const settled = verdicts.state === "done" ? findings : null;
   const [chosenId, setChosenId] = useState<string>();
   const [view, setView] = useState<View>({ tab: "proof" });
+  // On a phone the documents stay out of the way until the person asks for them.
+  const [isViewerOpen, setIsViewerOpen] = useState(false);
+  const show = (next: View) => {
+    setView(next);
+    setIsViewerOpen(true);
+  };
   const speech = useSpeech();
   const select = (id: string) => {
     setChosenId(id);
@@ -78,7 +84,15 @@ export function CaseView({
         {digest && (
           <div className="mt-5">
             <ListenButton id="result" spoken={{ digest }} speech={speech} />
-            <AskPanel key={locale} digest={digest} speech={speech} onProof={select} />
+            <AskPanel
+              key={locale}
+              digest={digest}
+              speech={speech}
+              onProof={(id) => {
+                select(id);
+                setIsViewerOpen(true);
+              }}
+            />
           </div>
         )}
         {verdicts.state === "checking" && (
@@ -106,7 +120,8 @@ export function CaseView({
           selectedId={selectedId}
           speech={speech}
           onSelect={select}
-          onOpen={(anchor) => setView({ tab: anchor.document, focus: anchor })}
+          onOpen={(anchor) => show({ tab: anchor.document, focus: anchor })}
+          onProof={() => show({ tab: "proof" })}
         />
         <Checks checks={reconcile(letter, bill)} />
         <p className="mt-6 text-sm text-ink-soft">{t("case.disclaimer")}</p>
@@ -114,9 +129,11 @@ export function CaseView({
       <DocumentViewer
         sources={sources}
         view={view}
-        onView={setView}
+        onView={show}
         anchors={anchors}
         isChecked={finding !== undefined}
+        isOpen={isViewerOpen}
+        onClose={() => setIsViewerOpen(false)}
       />
     </div>
   );

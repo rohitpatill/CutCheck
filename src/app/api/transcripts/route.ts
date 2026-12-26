@@ -12,10 +12,7 @@ export async function POST(request: Request) {
     assertWithinRate(request, "transcripts", 20, 10 * 60);
     const recording = await readRecording(request);
     await spendBudget("transcript");
-    return Response.json(
-      { text: await transcribe(recording) },
-      { headers: { "Cache-Control": "no-store" } },
-    );
+    return Response.json(await transcribe(recording), { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return toErrorResponse(error, "POST /api/transcripts");
   }

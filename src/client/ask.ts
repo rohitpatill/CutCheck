@@ -4,6 +4,8 @@ import { ApiError, callApi } from "./api";
 
 export interface Answer {
   text: string;
+  /** The language of the answer: the one the question was asked in. */
+  locale: Locale;
   /** False when the claim does not hold the answer. The text then says so. */
   isAnswered: boolean;
   cutIds: string[];
@@ -24,16 +26,22 @@ export function askQuestion(
   });
 }
 
+export interface Heard {
+  text: string;
+  /** The language that was spoken. */
+  locale: Locale;
+}
+
 /** Turns a recording into text. Fails when no words were heard. */
-export async function writeDown(audio: Blob, locale: Locale, signal: AbortSignal): Promise<string> {
+export async function writeDown(audio: Blob, locale: Locale, signal: AbortSignal): Promise<Heard> {
   const form = new FormData();
   form.set("locale", locale);
   form.set("audio", audio, "question");
-  const { text } = await callApi<{ text: string }>("/api/transcripts", {
+  const heard = await callApi<Heard>("/api/transcripts", {
     method: "POST",
     body: form,
     signal,
   });
-  if (text.length < 2) throw new ApiError("ask.unheard");
-  return text.slice(0, 300);
+  if (heard.text.length < 2) throw new ApiError("ask.unheard");
+  return { ...heard, text: heard.text.slice(0, 300) };
 }
