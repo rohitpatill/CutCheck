@@ -25,8 +25,10 @@ Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 - The total that can be questioned, and a note when a co-payment would reduce it
 - Proof from all three documents side by side, or marked on the full page
 - Four checks that the letter and the bill agree to the paisa
+- The result, or any single cut, read aloud in all 11 languages
+- Questions about the claim, spoken or typed, answered from the findings with links to the proof
 
-Next: a spoken explanation, and a dispute letter.
+Next: a dispute letter.
 
 ## Run it
 
@@ -44,6 +46,8 @@ npm run dev
 | `npm run typecheck` and `npm run lint` | Static checks                                                                                                                        |
 | `npm run samples:build`                | Rebuilds the sample PDFs with a local Chrome or Edge                                                                                 |
 | `npm run eval -- dengue`               | Runs a second, very different claim live and compares it with answers fixed in advance. Add `--reuse` to skip reading the PDFs again |
+| `npm run eval:questions`               | Asks the sample claim questions with known answers, and some it must decline                                                         |
+| `npm run samples:speech`               | Stores the sample claim's audio, so that it starts at once and costs nothing                                                         |
 | `npm run samples:record`               | Reads the samples through a running server and fails if any figure or stamp differs from the ground truth                            |
 
 ## Deploy it
@@ -58,30 +62,33 @@ Import the repository in Vercel and set `SARVAM_API_KEY`. For a public link, als
 
 ```
 src/domain      Claim model, money, reconciliation and the verdict rules. Pure functions, no framework or network.
-src/server      Sarvam client, document reading, policy checks, request guards.
-src/app         Pages and two API routes.
+src/server      Sarvam client, document reading, policy checks, voice, request guards.
+src/app         Pages and five API routes.
 src/i18n        Every sentence of the interface in 11 languages. A missing one fails the build.
-src/components  Upload, case and document viewer.
+src/components  Upload, case, voice and document viewer.
 samples         The sample claim, its PDFs and the script that checks them.
 evals           Claims used to test the engine, with their expected answers.
 ```
 
-Five rules shape the code:
+Six rules shape the code:
 
 1. **Models read, code calculates.** Sarvam Document AI turns pages into fields. Sums and comparisons use whole paise in `src/domain`.
 2. **Model output is untrusted input.** Every field is validated. A value that cannot be read becomes "not known", never zero.
 3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree before a stamp says the policy allows or forbids a cut; otherwise it is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
 4. **Quotes stay as printed.** The interface follows the reader's language. Words from the documents do not, because they are the proof.
-5. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
+5. **The voice says only what the screen shows.** Results are read from the same messages as the screen, never written by a model. An answer to a question is written by a model, so it has to pass two checks: every number must be in the claim, and a second model must agree that the findings support it. Otherwise CutCheck says that it does not know.
+6. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
 
 ### Sarvam products
 
-| Product              | Used for                                                           |
-| -------------------- | ------------------------------------------------------------------ |
-| Document AI, Extract | Letter, bill and policy schedule into fixed fields, with positions |
-| Document AI, Parse   | Policy wording into passages that can be quoted and marked         |
-| Sarvam 105B          | Links deductions to bill lines and finds the deciding clauses      |
-| Sarvam Prism         | Second opinion on what each clause says, with a probability        |
+| Product              | Used for                                                                      |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Document AI, Extract | Letter, bill and policy schedule into fixed fields, with positions            |
+| Document AI, Parse   | Policy wording into passages that can be quoted and marked                    |
+| Sarvam 105B          | Links deductions to bill lines, finds the deciding clauses, answers questions |
+| Sarvam Prism         | Second opinion on each clause, each answer and each translated answer         |
+| Bulbul               | Reads results and answers aloud, streamed so that it starts at once           |
+| Saaras               | Writes down spoken questions                                                  |
 
 ### Security and privacy
 
@@ -90,6 +97,7 @@ Five rules shape the code:
 - Files are checked by content and size, renamed before they are sent, and never logged.
 - Sarvam processes the files and may keep them for up to 45 days.
 - A shared daily budget caps live checks, so a public link cannot run up the API bill. The database stores one number a day and no personal data.
+- The speech route takes findings, or an answer the server has signed, so nobody can use it to read out other text. Recordings are sent to Sarvam to be written down and are not stored by CutCheck.
 - Per-visitor rate limits are held in memory on each server instance, so they slow abuse down but are not a hard quota.
 
 ## Sample data
