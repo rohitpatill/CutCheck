@@ -9,6 +9,7 @@ export type ProblemCode =
   | "unsupported_file"
   | "unreadable_document"
   | "rate_limited"
+  | "daily_limit"
   | "reader_unavailable"
   | "internal";
 

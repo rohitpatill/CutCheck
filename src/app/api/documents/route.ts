@@ -1,3 +1,4 @@
+import { spendBudget } from "@/server/budget";
 import { checkReading, startReading } from "@/server/documents/reader";
 import { readUpload } from "@/server/documents/upload";
 import { assertSameOrigin, assertWithinRate } from "@/server/guard";
@@ -13,7 +14,9 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     assertWithinRate(request, "upload", 30, 10 * 60);
-    const job = await startReading(await readUpload(request));
+    const upload = await readUpload(request);
+    await spendBudget(upload.kind);
+    const job = await startReading(upload);
     return Response.json({ token: issueJobToken(job) }, { status: 202, headers: noStore });
   } catch (error) {
     return toErrorResponse(error, "POST /api/documents");
