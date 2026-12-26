@@ -111,6 +111,24 @@ export const en = {
   "speech.stop": "Stop",
   "speech.failed": "The voice is not responding. Try again.",
 
+  "ask.label": "Ask about this claim",
+  "ask.submit": "Ask",
+  "ask.speak": "Ask by speaking",
+  "ask.finish": "Finish speaking",
+  "ask.listening": "Listening",
+  "ask.hearing": "Writing down your question",
+  "ask.thinking": "Looking for the answer in your claim",
+  "ask.example.first": "Which cut should I question first?",
+  "ask.example.next": "What should I do next?",
+  "ask.proof": "See the proof",
+  "ask.note": "Written by AI from this check. Look at the proof before you rely on it.",
+  "ask.noAnswer":
+    "Your documents and this check do not answer that. Ask about a cut, an amount or your next step.",
+  "ask.unheard": "No words were heard. Try again.",
+  "ask.noMicrophone":
+    "The microphone is not available. Allow it in your browser, or type your question.",
+  "ask.failed": "The answer did not arrive. Try again.",
+
   "viewer.label": "Your documents",
   "viewer.choose": "Choose a view",
   "viewer.proof": "Proof",
