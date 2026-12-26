@@ -17,13 +17,14 @@ Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 
 ## What works today
 
+- The whole app in English and ten Indian languages: Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi. Add `?lang=ta` to a link to share it in a language
 - Upload a letter, bill and policy as PDF, JPG or PNG, or open the sample claim at `/sample`
 - A stamp for every deduction, with the reason and the policy's exact words
 - The total that can be questioned, and a note when a co-payment would reduce it
 - Proof from all three documents side by side, or marked on the full page
 - Four checks that the letter and the bill agree to the paisa
 
-Next: the whole app in eight Indian languages, a spoken explanation, and a dispute letter.
+Next: a spoken explanation, and a dispute letter.
 
 ## Run it
 
@@ -57,18 +58,19 @@ Import the repository in Vercel and set `SARVAM_API_KEY`. For a public link, als
 src/domain      Claim model, money, reconciliation and the verdict rules. Pure functions, no framework or network.
 src/server      Sarvam client, document reading, policy checks, request guards.
 src/app         Pages and two API routes.
-src/i18n        Every sentence the verdict screens show.
+src/i18n        Every sentence of the interface in 11 languages. A missing one fails the build.
 src/components  Upload, case and document viewer.
 samples         The sample claim, its PDFs and the script that checks them.
 evals           Claims used to test the engine, with their expected answers.
 ```
 
-Four rules shape the code:
+Five rules shape the code:
 
 1. **Models read, code calculates.** Sarvam Document AI turns pages into fields. Sums and comparisons use whole paise in `src/domain`.
 2. **Model output is untrusted input.** Every field is validated. A value that cannot be read becomes "not known", never zero.
 3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree before a stamp says the policy allows or forbids a cut; otherwise it is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
-4. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
+4. **Quotes stay as printed.** The interface follows the reader's language. Words from the documents do not, because they are the proof.
+5. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
 
 ### Sarvam products
 
