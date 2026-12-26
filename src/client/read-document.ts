@@ -43,5 +43,5 @@ export async function readDocument(
     });
     if (status.status === "done") return status.document;
   }
-  throw new ApiError("Reading is taking too long. Try again, or use a smaller file.");
+  throw new ApiError("error.timeout");
 }

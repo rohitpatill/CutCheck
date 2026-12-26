@@ -1,7 +1,8 @@
 import type { Anchor, Deduction } from "@/domain/claim";
 import { formatRupees } from "@/domain/money";
 import type { Finding } from "@/domain/verdict";
-import { en } from "@/i18n/en";
+import { useTranslate } from "@/i18n/provider";
+import { describeReason } from "@/i18n/reason";
 import { Stamp } from "./stamp";
 
 export function DeductionList({
@@ -17,8 +18,9 @@ export function DeductionList({
   onSelect: (id: string) => void;
   onOpen: (anchor: Anchor) => void;
 }) {
+  const t = useTranslate();
   if (deductions.length === 0) {
-    return <p className="mt-8 border-t border-line-strong pt-5">{en.case.empty}</p>;
+    return <p className="mt-8 border-t border-line-strong pt-5">{t("case.empty")}</p>;
   }
   return (
     <ul className="mt-8 border-t border-line-strong">
@@ -26,8 +28,8 @@ export function DeductionList({
         const isSelected = deduction.id === selectedId;
         const finding = findings?.find(({ deductionId }) => deductionId === deduction.id);
         const clause = deduction.citedClause
-          ? en.case.clause(deduction.citedClause)
-          : en.case.noClause;
+          ? t("case.clause", { number: deduction.citedClause })
+          : t("case.noClause");
         return (
           <li key={deduction.id} className="border-b border-line">
             <button
@@ -45,7 +47,7 @@ export function DeductionList({
               <span
                 className={`col-span-2 mt-0.5 text-sm ${isSelected ? "text-ink" : "text-ink-soft"}`}
               >
-                {deduction.reason ?? en.case.noReason} ({clause})
+                {deduction.reason ?? t("case.noReason")} ({clause})
               </span>
               <span className="col-span-2 mt-2 flex h-7 items-center">
                 {finding ? (
@@ -66,22 +68,22 @@ export function DeductionList({
 }
 
 function Explanation({ finding, onOpen }: { finding: Finding; onOpen: (anchor: Anchor) => void }) {
+  const t = useTranslate();
   return (
     <div className="bg-sheet px-3 pt-3 pb-5">
-      <p className="max-w-[60ch]">{en.reason(finding.reason)}</p>
+      <p className="max-w-[60ch]">{describeReason(t, finding.reason)}</p>
       {finding.quotes.map(({ passage, text }) => (
         <figure key={passage.id + text} className="mt-4 border-l-4 border-marker pl-3">
           <figcaption className="text-sm text-ink-soft">
-            {en.case.policySays},{" "}
             <button
               type="button"
               onClick={() => onOpen(passage.anchor)}
-              className="font-semibold text-ink underline underline-offset-4"
+              className="text-left underline underline-offset-4 hover:text-ink"
             >
-              {en.case.page(passage.anchor.page)}
+              {t("case.policySays", { page: passage.anchor.page })}
             </button>
           </figcaption>
-          <blockquote className="mt-1 max-w-[62ch] font-serif text-sm leading-relaxed">
+          <blockquote lang="en-IN" className="mt-1 max-w-[62ch] font-serif text-sm leading-relaxed">
             {text}
           </blockquote>
         </figure>

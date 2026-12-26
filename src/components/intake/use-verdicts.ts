@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { errorKey } from "@/client/api";
 import { checkClaim } from "@/client/check-claim";
 import type { Verdicts } from "@/components/case/case-view";
 import type { Claim } from "@/domain/claim";
@@ -28,8 +29,7 @@ export function useVerdicts() {
     } catch (error) {
       if (current.signal.aborted) return;
       checked.current = undefined;
-      const message = error instanceof Error ? error.message : "Something went wrong.";
-      setVerdicts({ state: "failed", message, retry: () => void run(claim) });
+      setVerdicts({ state: "failed", error: errorKey(error), retry: () => void run(claim) });
     }
   }, []);
 

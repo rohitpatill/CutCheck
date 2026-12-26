@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { errorKey } from "@/client/api";
 import { readDocument } from "@/client/read-document";
 import type { DocumentKind, ReadDocument } from "@/domain/claim";
+import type { MessageKey } from "@/i18n/messages/en";
 
 export type Reading =
   | { state: "empty" }
   | { state: "uploading" | "reading"; file: File }
   | { state: "done"; file: File; document: ReadDocument }
-  | { state: "failed"; file: File; message: string };
+  | { state: "failed"; file: File; error: MessageKey };
 
 export type Readings = Record<DocumentKind, Reading>;
 
@@ -45,8 +47,7 @@ export function useReadings() {
       });
       update({ state: "done", file, document });
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Something went wrong. Try again.";
-      update({ state: "failed", file, message });
+      update({ state: "failed", file, error: errorKey(error) });
     }
   }, []);
 

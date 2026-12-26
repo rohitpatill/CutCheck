@@ -6,6 +6,7 @@ import { CaseView } from "@/components/case/case-view";
 import { SiteHeader } from "@/components/site-header";
 import type { DocumentSources } from "@/components/viewer/document-viewer";
 import { type Claim, DOCUMENT_KINDS } from "@/domain/claim";
+import { useTranslate } from "@/i18n/provider";
 import { DocumentSlot } from "./document-slot";
 import { type Readings, useReadings } from "./use-readings";
 import { useVerdicts } from "./use-verdicts";
@@ -28,6 +29,7 @@ function toSources({ letter, bill, policy }: Readings): DocumentSources | null {
 
 /** Shows the landing page until all three documents are read, then the case. */
 export function Intake({ children }: { children: ReactNode }) {
+  const t = useTranslate();
   const { readings, start } = useReadings();
   const { verdicts, check } = useVerdicts();
   const [isOpen, setIsOpen] = useState(false);
@@ -44,10 +46,10 @@ export function Intake({ children }: { children: ReactNode }) {
         <SiteHeader>
           <button
             type="button"
-            className="text-sm font-semibold underline underline-offset-4"
+            className="text-right text-sm leading-snug font-semibold underline underline-offset-4"
             onClick={() => setIsOpen(false)}
           >
-            Change documents
+            {t("intake.change")}
           </button>
         </SiteHeader>
         <CaseView claim={claim} verdicts={verdicts} sources={sources} />
@@ -61,9 +63,9 @@ export function Intake({ children }: { children: ReactNode }) {
       {children}
       <section aria-labelledby="add" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <h2 id="add" className="text-2xl font-bold tracking-tight">
-          Add your three documents
+          {t("intake.title")}
         </h2>
-        <div className="mt-5 grid gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong md:grid-cols-3">
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong md:grid-cols-3">
           {DOCUMENT_KINDS.map((kind) => (
             <DocumentSlot
               key={kind}
@@ -74,10 +76,7 @@ export function Intake({ children }: { children: ReactNode }) {
           ))}
         </div>
         <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <p className="max-w-[62ch] text-sm text-ink-soft">
-            PDF, JPG or PNG, up to 4 MB each. Files are sent to Sarvam AI to be read as soon as you
-            choose them, and Sarvam may keep them for up to 45 days. CutCheck keeps no copy.
-          </p>
+          <p className="max-w-[62ch] text-sm text-ink-soft">{t("intake.privacy")}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <button
               type="button"
@@ -89,10 +88,10 @@ export function Intake({ children }: { children: ReactNode }) {
               }}
               className="h-12 rounded-md bg-ink px-6 font-semibold text-sheet transition-colors hover:bg-ink/85 disabled:bg-line disabled:text-ink-soft"
             >
-              Check the deductions
+              {t("intake.check")}
             </button>
             <Link href="/sample" className="font-semibold underline underline-offset-4">
-              Open a sample claim
+              {t("intake.sample")}
             </Link>
           </div>
         </div>

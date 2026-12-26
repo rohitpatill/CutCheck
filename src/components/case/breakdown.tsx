@@ -1,11 +1,12 @@
 import type { Claim } from "@/domain/claim";
 import { formatRupees, sum } from "@/domain/money";
 import { type Finding, STAMP_ORDER } from "@/domain/verdict";
-import { en } from "@/i18n/en";
+import { useTranslate } from "@/i18n/provider";
 import { STAMP_STYLES } from "./stamp";
 
 /** How the whole deducted amount divides between the four stamps. */
 export function Breakdown({ claim, findings }: { claim: Claim; findings: readonly Finding[] }) {
+  const t = useTranslate();
   const amounts = new Map(claim.letter.deductions.map(({ id, amount }) => [id, amount]));
   const parts = STAMP_ORDER.map((stamp) => ({
     stamp,
@@ -26,7 +27,7 @@ export function Breakdown({ claim, findings }: { claim: Claim; findings: readonl
           <div key={stamp}>
             <dt className="flex items-baseline gap-1.5 leading-snug">
               <span className={`size-2.5 shrink-0 ${STAMP_STYLES[stamp].fill}`} aria-hidden />
-              {en.stampsShort[stamp]}
+              {t(`stamp.${stamp}.short`)}
             </dt>
             <dd className="amount text-lg font-bold">{formatRupees(amount)}</dd>
           </div>

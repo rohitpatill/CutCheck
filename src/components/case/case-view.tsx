@@ -8,10 +8,12 @@ import {
 } from "@/components/viewer/document-viewer";
 import type { AnchorsByDocument } from "@/components/viewer/proof";
 import type { Anchor, Claim, Deduction } from "@/domain/claim";
-import { formatRupees } from "@/domain/money";
+import { formatRupees, type Paise } from "@/domain/money";
 import { reconcile } from "@/domain/reconcile";
 import { type Finding, rank, summarise } from "@/domain/verdict";
-import { en } from "@/i18n/en";
+import type { MessageKey } from "@/i18n/messages/en";
+import { useTranslate } from "@/i18n/provider";
+import { formatPercent } from "@/i18n/reason";
 import { Breakdown } from "./breakdown";
 import { Checks } from "./checks";
 import { DeductionList } from "./deduction-list";
@@ -19,7 +21,7 @@ import { DeductionList } from "./deduction-list";
 export type Verdicts =
   | { state: "checking" }
   | { state: "done"; findings: Finding[] }
-  | { state: "failed"; message: string; retry: () => void };
+  | { state: "failed"; error: MessageKey; retry: () => void };
 
 function anchorsFor(deduction?: Deduction, finding?: Finding): AnchorsByDocument {
   const present = (anchors: (Anchor | null)[]) => anchors.filter((anchor) => anchor !== null);
@@ -42,6 +44,7 @@ export function CaseView({
   sources: DocumentSources;
   note?: string;
 }) {
+  const t = useTranslate();
   const { letter, bill } = claim;
   const findings = verdicts.state === "done" ? verdicts.findings : null;
   const [chosenId, setChosenId] = useState<string>();
@@ -61,18 +64,18 @@ export function CaseView({
         <Headline claim={claim} findings={findings} />
         {verdicts.state === "checking" && (
           <p className="mt-4 text-sm" role="status">
-            {en.case.checking}
+            {t("case.checking")}
           </p>
         )}
         {verdicts.state === "failed" && (
           <p className="mt-4 text-sm text-red" role="alert">
-            {verdicts.message}{" "}
+            {t(verdicts.error)}{" "}
             <button
               type="button"
               onClick={verdicts.retry}
               className="font-semibold text-ink underline underline-offset-4"
             >
-              {en.case.retry}
+              {t("error.retry")}
             </button>
           </p>
         )}
@@ -88,7 +91,7 @@ export function CaseView({
           onOpen={(anchor) => setView({ tab: anchor.document, focus: anchor })}
         />
         <Checks checks={reconcile(letter, bill)} />
-        <p className="mt-6 text-sm text-ink-soft">{en.case.disclaimer}</p>
+        <p className="mt-6 text-sm text-ink-soft">{t("case.disclaimer")}</p>
       </div>
       <DocumentViewer
         sources={sources}
@@ -102,33 +105,38 @@ export function CaseView({
 }
 
 function Headline({ claim, findings }: { claim: Claim; findings: Finding[] | null }) {
+  const t = useTranslate();
   const { claimed, totalDeducted, paid } = claim.letter;
   const summary = findings && summarise(claim, findings);
-  const title =
-    summary && summary.contestable > 0
-      ? en.case.question(formatRupees(summary.contestable))
-      : !summary && totalDeducted !== null
-        ? en.case.cut(formatRupees(totalDeducted))
-        : null;
+  const marked = (amount: Paise) => ({
+    amount: <span className="marked amount">{formatRupees(amount)}</span>,
+  });
+
+  function title() {
+    if (summary) {
+      return summary.contestable > 0
+        ? t.rich("case.question", marked(summary.contestable))
+        : t("case.nothing");
+    }
+    return totalDeducted === null ? t("case.title") : t.rich("case.cut", marked(totalDeducted));
+  }
 
   return (
     <>
-      <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-        {title ? (
-          <>
-            <span className="marked amount">{title.amount}</span> {title.rest}
-          </>
-        ) : (
-          en.case.nothing
-        )}
-      </h1>
+      <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{title()}</h1>
       {claimed !== null && totalDeducted !== null && paid !== null && (
         <p className="mt-2 text-ink-soft">
-          {en.case.paid(formatRupees(claimed), formatRupees(totalDeducted), formatRupees(paid))}
+          {t("case.paid", {
+            claimed: formatRupees(claimed),
+            deducted: formatRupees(totalDeducted),
+            paid: formatRupees(paid),
+          })}
         </p>
       )}
       {summary && summary.contestable > 0 && summary.copayPercent !== null && (
-        <p className="mt-2 text-sm text-ink-soft">{en.case.copay(summary.copayPercent)}</p>
+        <p className="mt-2 text-sm text-ink-soft">
+          {t("case.copay", { percent: formatPercent(summary.copayPercent) })}
+        </p>
       )}
     </>
   );

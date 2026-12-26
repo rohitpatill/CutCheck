@@ -3,7 +3,10 @@ import type { Deduction, SettlementLetter } from "@/domain/claim";
 import { formatRupees, subtract, ZERO } from "@/domain/money";
 import type { Finding } from "@/domain/verdict";
 
-/** The hero picture is the sample claim's real figures and findings. */
+/**
+ * The hero picture is the sample claim's real figures and findings. The letter
+ * stays in English like any real one; only our stamps follow the language.
+ */
 export function LetterExcerpt({
   letter,
   findings,
@@ -19,7 +22,7 @@ export function LetterExcerpt({
   ] as const;
 
   return (
-    <figure className="bg-sheet p-5 font-serif shadow-sheet sm:rotate-1 sm:p-8">
+    <figure lang="en-IN" className="bg-sheet p-5 font-serif shadow-sheet sm:rotate-1 sm:p-8">
       <figcaption className="border-b-2 border-ink pb-3 text-sm">
         Settlement of your reimbursement claim
       </figcaption>

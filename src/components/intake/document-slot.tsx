@@ -2,41 +2,33 @@
 
 import { type DragEvent, useId, useState } from "react";
 import type { DocumentKind, ReadDocument } from "@/domain/claim";
+import { useTranslate } from "@/i18n/provider";
+import type { Translate } from "@/i18n/translate";
 import type { Reading } from "./use-readings";
 
-const COPY: Record<DocumentKind, { title: string; hint: string }> = {
-  letter: { title: "Settlement letter", hint: "From your insurer, showing what was deducted" },
-  bill: { title: "Hospital bill", hint: "The final bill with every charge listed" },
-  policy: { title: "Policy", hint: "The full document, including the schedule page" },
-};
-
-function count(quantity: number, noun: string): string {
-  return `${quantity} ${noun}${quantity === 1 ? "" : "s"}`;
-}
-
-function found(document: ReadDocument): string {
-  switch (document.kind) {
-    case "letter":
-      return `${count(document.data.deductions.length, "deduction")} found`;
-    case "bill":
-      return `${count(document.data.lines.length, "charge")} found`;
-    case "policy":
-      return `${count(document.data.passages.length, "passage")} read`;
+function status(t: Translate, reading: Reading): string {
+  switch (reading.state) {
+    case "empty":
+      return t("intake.choose");
+    case "uploading":
+      return t("intake.uploading");
+    case "reading":
+      return t("intake.reading");
+    case "done":
+      return t(`intake.${reading.document.kind}.found`, { count: size(reading.document) });
+    case "failed":
+      return t("intake.replace");
   }
 }
 
-function status(reading: Reading): string {
-  switch (reading.state) {
-    case "empty":
-      return "Choose file";
-    case "uploading":
-      return "Uploading";
-    case "reading":
-      return "Reading each line";
-    case "done":
-      return found(reading.document);
-    case "failed":
-      return "Choose another file";
+function size(document: ReadDocument): number {
+  switch (document.kind) {
+    case "letter":
+      return document.data.deductions.length;
+    case "bill":
+      return document.data.lines.length;
+    case "policy":
+      return document.data.passages.length;
   }
 }
 
@@ -51,7 +43,7 @@ export function DocumentSlot({
 }) {
   const id = useId();
   const [isOver, setIsOver] = useState(false);
-  const { title, hint } = COPY[kind];
+  const t = useTranslate();
   const isBusy = reading.state === "uploading" || reading.state === "reading";
 
   function drop(event: DragEvent) {
@@ -85,21 +77,21 @@ export function DocumentSlot({
           event.target.value = "";
         }}
       />
-      <span className="text-lg leading-snug font-semibold">{title}</span>
+      <span className="text-lg leading-snug font-semibold">{t(`intake.${kind}`)}</span>
       <span className="truncate text-sm text-ink-soft sm:whitespace-normal">
-        {reading.state === "empty" ? hint : reading.file.name}
+        {reading.state === "empty" ? t(`intake.${kind}.hint`) : reading.file.name}
       </span>
       {reading.state === "failed" && (
         <>
           <span className="mt-2 text-sm text-red" role="alert">
-            {reading.message}
+            {t(reading.error)}
           </span>
           <button
             type="button"
             onClick={() => onFile(reading.file)}
             className="mt-2 self-start text-sm font-semibold underline underline-offset-4"
           >
-            Try again
+            {t("error.retry")}
           </button>
         </>
       )}
@@ -109,7 +101,7 @@ export function DocumentSlot({
           reading.state === "done" ? "text-green" : "underline-offset-4"
         } ${reading.state === "empty" || reading.state === "failed" ? "underline" : ""}`}
       >
-        {status(reading)}
+        {status(t, reading)}
       </span>
       {isBusy && <span aria-hidden className="reading-bar absolute inset-x-0 bottom-0 h-1.5" />}
     </label>

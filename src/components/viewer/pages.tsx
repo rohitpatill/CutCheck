@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Anchor } from "@/domain/claim";
-import { en } from "@/i18n/en";
+import { useTranslate } from "@/i18n/provider";
 import { Marks } from "./marks";
 import { PageImage } from "./page-image";
 import { useDocument } from "./use-document";
@@ -19,6 +19,7 @@ export function Pages({
   anchors: Anchor[];
   focus: Anchor | null;
 }) {
+  const t = useTranslate();
   const document = useDocument(source);
   const target = focus ?? anchors[0] ?? null;
   // Follows the target, unless the user has turned the page since.
@@ -50,10 +51,10 @@ export function Pages({
   }
 
   if (document.type === "loading") {
-    return <p className="p-6 text-sm text-ink-soft">{en.viewer.opening}</p>;
+    return <p className="p-6 text-sm text-ink-soft">{t("viewer.opening")}</p>;
   }
   if (document.type === "failed") {
-    return <p className="p-6 text-sm text-red">{en.viewer.failed}</p>;
+    return <p className="p-6 text-sm text-red">{t("viewer.failed")}</p>;
   }
   return (
     <>
@@ -62,14 +63,14 @@ export function Pages({
           <PageImage
             document={document}
             page={page}
-            alt={`${name}, ${en.case.page(page)}`}
+            alt={t("viewer.place", { document: name, page })}
             onReady={onReady}
           />
           <Marks anchors={marks} />
         </div>
       </div>
       {marks.some(({ precision }) => precision === "area") && (
-        <p className="border-t border-line bg-marker-soft px-4 py-2 text-sm">{en.viewer.area}</p>
+        <p className="border-t border-line bg-marker-soft px-4 py-2 text-sm">{t("viewer.area")}</p>
       )}
       {pageCount > 1 && (
         <div className="flex items-center justify-between border-t border-line px-3 py-1.5 text-sm">
@@ -79,16 +80,16 @@ export function Pages({
             onClick={() => turnTo(page - 1)}
             className="px-2 py-1 font-semibold disabled:text-line-strong"
           >
-            {en.viewer.previous}
+            {t("viewer.previous")}
           </button>
-          <span className="amount">{en.viewer.pageOf(page, pageCount)}</span>
+          <span className="amount">{t("viewer.pageOf", { page, count: pageCount })}</span>
           <button
             type="button"
             disabled={page >= pageCount}
             onClick={() => turnTo(page + 1)}
             className="px-2 py-1 font-semibold disabled:text-line-strong"
           >
-            {en.viewer.next}
+            {t("viewer.next")}
           </button>
         </div>
       )}

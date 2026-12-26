@@ -2,7 +2,7 @@
 
 import type { Anchor, DocumentKind } from "@/domain/claim";
 import { toBands } from "@/domain/crop";
-import { en } from "@/i18n/en";
+import { useTranslate } from "@/i18n/provider";
 import { PageCrop } from "./page-crop";
 import { useDocument } from "./use-document";
 
@@ -21,8 +21,9 @@ export function Proof({
   isChecked: boolean;
   onOpen: (anchor: Anchor) => void;
 }) {
+  const t = useTranslate();
   if (anchors.letter.length + anchors.bill.length + anchors.policy.length === 0) {
-    return <p className="p-6 text-sm text-ink-soft">{en.viewer.noProof}</p>;
+    return <p className="p-6 text-sm text-ink-soft">{t("viewer.noProof")}</p>;
   }
   return (
     <div className="min-h-0 flex-1 overflow-auto bg-paper" tabIndex={0}>
@@ -40,7 +41,7 @@ export function Proof({
             kind === "policy" &&
             isChecked && (
               <p key={kind} className="px-4 text-sm text-ink-soft">
-                {en.viewer.noClauseFound}
+                {t("viewer.noClauseFound")}
               </p>
             )
           ),
@@ -62,29 +63,28 @@ function Source({
   onOpen: (anchor: Anchor) => void;
 }) {
   const document = useDocument(source);
-  const name = en.documents[kind];
+  const t = useTranslate();
+  const place = (page: number) => t("viewer.place", { document: t(`viewer.${kind}`), page });
 
   if (document.type === "failed") {
-    return <p className="px-4 text-sm text-red">{en.viewer.failed}</p>;
+    return <p className="px-4 text-sm text-red">{t("viewer.failed")}</p>;
   }
   return toBands(anchors).map((band) => (
     <section key={`${band.page}-${band.top}`}>
       <div className="flex items-baseline gap-4 px-4 pb-1.5 text-sm">
-        <h3 className="font-semibold">
-          {name}, {en.case.page(band.page)}
-        </h3>
+        <h3 className="font-semibold">{place(band.page)}</h3>
         <button
           type="button"
           onClick={() => band.anchors[0] && onOpen(band.anchors[0])}
           className="underline underline-offset-4"
         >
-          {en.viewer.openPage}
+          {t("viewer.openPage")}
         </button>
       </div>
       {document.type === "loading" ? (
         <div className="h-20 bg-sheet" />
       ) : (
-        <PageCrop document={document} band={band} alt={`${name}, ${en.case.page(band.page)}`} />
+        <PageCrop document={document} band={band} alt={place(band.page)} />
       )}
     </section>
   ));

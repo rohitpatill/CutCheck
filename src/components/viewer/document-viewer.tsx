@@ -1,7 +1,7 @@
 "use client";
 
 import { type Anchor, DOCUMENT_KINDS, type DocumentKind } from "@/domain/claim";
-import { en } from "@/i18n/en";
+import { useTranslate } from "@/i18n/provider";
 import { Pages } from "./pages";
 import { type AnchorsByDocument, Proof } from "./proof";
 
@@ -23,13 +23,18 @@ export function DocumentViewer({
   anchors: AnchorsByDocument;
   isChecked: boolean;
 }) {
+  const t = useTranslate();
   const open = (anchor: Anchor) => onView({ tab: anchor.document, focus: anchor });
   return (
     <section
-      aria-label={en.viewer.label}
+      aria-label={t("viewer.label")}
       className="sticky bottom-0 -mx-4 flex h-[46svh] flex-col border-t border-line-strong bg-sheet sm:-mx-6 lg:top-4 lg:bottom-auto lg:mx-0 lg:h-[calc(100svh-2rem)] lg:rounded-md lg:border"
     >
-      <div role="group" aria-label={en.viewer.choose} className="flex border-b border-line-strong">
+      <div
+        role="group"
+        aria-label={t("viewer.choose")}
+        className="flex border-b border-line-strong"
+      >
         {(["proof", ...DOCUMENT_KINDS] as const).map((tab) => (
           <button
             key={tab}
@@ -40,7 +45,7 @@ export function DocumentViewer({
               tab === view.tab ? "border-marker" : "border-transparent text-ink-soft hover:text-ink"
             }`}
           >
-            {tab === "proof" ? en.viewer.proof : en.documents[tab]}
+            {t(`viewer.${tab}`)}
           </button>
         ))}
       </div>
@@ -50,7 +55,7 @@ export function DocumentViewer({
         <Pages
           key={view.tab}
           source={sources[view.tab]}
-          name={en.documents[view.tab]}
+          name={t(`viewer.${view.tab}`)}
           anchors={anchors[view.tab]}
           focus={view.focus}
         />

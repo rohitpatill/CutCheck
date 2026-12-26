@@ -1,7 +1,24 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isLocale, LOCALE_COOKIE } from "./i18n/locales";
+
+/** A link such as /?lang=ta opens the page in that language and remembers it. */
+function withLanguage(request: NextRequest): NextResponse | null {
+  const wanted = request.nextUrl.searchParams.get("lang");
+  if (wanted === null) return null;
+  const url = request.nextUrl.clone();
+  url.searchParams.delete("lang");
+  const response = NextResponse.redirect(url);
+  if (isLocale(wanted)) {
+    response.cookies.set(LOCALE_COOKIE, wanted, { maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  }
+  return response;
+}
 
 /** Sets a per-request nonce so that only scripts we ship can run. */
 export function proxy(request: NextRequest) {
+  const redirect = withLanguage(request);
+  if (redirect) return redirect;
+
   const nonce = btoa(crypto.randomUUID());
   const isDev = process.env.NODE_ENV === "development";
 
