@@ -77,6 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t("site.title"), template: "%s | CutCheck" },
     description: t("site.description"),
+    twitter: { card: "summary_large_image" },
   };
 }
 
