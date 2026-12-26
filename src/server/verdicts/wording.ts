@@ -31,6 +31,12 @@ ${STANCES.map((stance) => `- ${stance}: ${MEANINGS[stance]}`).join("\n")}
 
 Judge only by the wording. Do not judge whether the amount is right. Do not assume facts that are not stated; a schedule entry that points to other records does not state the fact.`;
 
+interface Wording {
+  quotes: Quote[];
+  /** Null when the models disagree. */
+  stance: Stance | null;
+}
+
 /** How far the two opposite answers must be apart before we contradict an insurer. */
 const CLEAR_MARGIN = 0.4;
 
@@ -97,12 +103,22 @@ async function confirms(
   return stance === "forbids" ? margin >= CLEAR_MARGIN : margin < 0;
 }
 
-/** Finds the deciding clauses and what they say. Two models must agree to permit or forbid. */
+/**
+ * Checks the wording again when the models disagree, so that one odd answer does
+ * not change the stamp. Without a cited clause the stamp does not depend on it.
+ */
 export async function checkWording(
   claim: Claim,
   deduction: Deduction,
   link: Link,
-): Promise<{ quotes: Quote[]; stance: Stance | null }> {
+): Promise<Wording> {
+  const first = await readWording(claim, deduction, link);
+  if (first.stance !== null || deduction.citedClause === null) return first;
+  return readWording(claim, deduction, link);
+}
+
+/** Finds the deciding clauses and what they say. Two models must agree to permit or forbid. */
+async function readWording(claim: Claim, deduction: Deduction, link: Link): Promise<Wording> {
   const { passages } = claim.policy;
   const subject = describe(claim, deduction, link);
 

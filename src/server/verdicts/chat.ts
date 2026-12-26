@@ -8,9 +8,12 @@ function parseJson(content: string): unknown {
   return JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1));
 }
 
+const ATTEMPTS = ["low", "low", null] as const;
+
 /**
  * Asks Sarvam 105B for JSON of a fixed shape and validates the reply. The model
- * sometimes reasons until its tokens run out, so the second try goes without.
+ * sometimes reasons until its tokens run out. Another try usually works, and an
+ * answer without reasoning is much weaker, so that is only the last resort.
  *
  * The shape is described in the prompt instead of `response_format`: enforcing a
  * schema stops the model from reasoning first, which made its answers much worse.
@@ -22,7 +25,7 @@ export async function askForJson<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
 
-  for (const reasoning of ["low", null] as const) {
+  for (const reasoning of ATTEMPTS) {
     const response = await sarvam().chat.completions({
       model: "sarvam-105b",
       messages: [

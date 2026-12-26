@@ -22,20 +22,22 @@ describe("askForJson", () => {
     expect(completions).toHaveBeenCalledTimes(1);
   });
 
-  it("tries again without reasoning when the tokens ran out", async () => {
+  it("reasons again before it settles for an answer without", async () => {
     completions
+      .mockResolvedValueOnce(reply(null, "length"))
       .mockResolvedValueOnce(reply(null, "length"))
       .mockResolvedValueOnce(reply('{"ok": false}'));
     await expect(ask()).resolves.toEqual({ ok: false });
     expect(completions.mock.calls.map(([request]) => request.reasoning_effort)).toEqual([
       "low",
+      "low",
       null,
     ]);
   });
 
-  it("gives up after a second reply of the wrong shape", async () => {
+  it("gives up when every reply has the wrong shape", async () => {
     completions.mockResolvedValue(reply('{"ok": "maybe"}'));
     await expect(ask()).rejects.toThrow(/did not finish/);
-    expect(completions).toHaveBeenCalledTimes(2);
+    expect(completions).toHaveBeenCalledTimes(3);
   });
 });
