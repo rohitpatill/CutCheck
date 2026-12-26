@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { type Claim, DOCUMENT_KINDS } from "@/domain/claim";
 import type { Paise } from "@/domain/money";
-import { Problem } from "../problem";
+import { readJsonBody } from "../json-body";
 
 /** The claim comes back from the browser, so its shape and size are checked again. */
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
@@ -79,20 +79,4 @@ const claimSchema: z.ZodType<Claim> = z.object({
   }),
 });
 
-export async function readClaim(request: Request): Promise<Claim> {
-  const body = await request.text();
-  if (body.length > MAX_BODY_BYTES) {
-    throw new Problem("file_too_large", 413, "This claim is too large to check.");
-  }
-  let json: unknown;
-  try {
-    json = JSON.parse(body);
-  } catch {
-    throw new Problem("bad_request", 400, "The claim could not be read. Try again.");
-  }
-  const claim = claimSchema.safeParse(json);
-  if (!claim.success) {
-    throw new Problem("bad_request", 400, "The claim could not be read. Try again.");
-  }
-  return claim.data;
-}
+export const readClaim = (request: Request) => readJsonBody(request, claimSchema, MAX_BODY_BYTES);
