@@ -1,4 +1,7 @@
+import { ListenButton } from "@/components/speech/listen-button";
+import type { Speech } from "@/components/speech/use-speech";
 import type { Anchor, Deduction } from "@/domain/claim";
+import { toCut } from "@/domain/digest";
 import { formatRupees } from "@/domain/money";
 import type { Finding } from "@/domain/verdict";
 import { useTranslate } from "@/i18n/provider";
@@ -10,6 +13,7 @@ export function DeductionList({
   findings,
   isChecking,
   selectedId,
+  speech,
   onSelect,
   onOpen,
 }: {
@@ -17,6 +21,7 @@ export function DeductionList({
   findings: readonly Finding[];
   isChecking: boolean;
   selectedId: string | null;
+  speech: Speech;
   onSelect: (id: string) => void;
   onOpen: (anchor: Anchor) => void;
 }) {
@@ -61,7 +66,14 @@ export function DeductionList({
                 )}
               </span>
             </button>
-            {isSelected && finding && <Explanation finding={finding} onOpen={onOpen} />}
+            {isSelected && finding && (
+              <Explanation
+                deduction={deduction}
+                finding={finding}
+                speech={speech}
+                onOpen={onOpen}
+              />
+            )}
           </li>
         );
       })}
@@ -69,7 +81,17 @@ export function DeductionList({
   );
 }
 
-function Explanation({ finding, onOpen }: { finding: Finding; onOpen: (anchor: Anchor) => void }) {
+function Explanation({
+  deduction,
+  finding,
+  speech,
+  onOpen,
+}: {
+  deduction: Deduction;
+  finding: Finding;
+  speech: Speech;
+  onOpen: (anchor: Anchor) => void;
+}) {
   const t = useTranslate();
   return (
     <div className="bg-sheet px-3 pt-3 pb-5">
@@ -90,6 +112,14 @@ function Explanation({ finding, onOpen }: { finding: Finding; onOpen: (anchor: A
           </blockquote>
         </figure>
       ))}
+      <div className="mt-4">
+        <ListenButton
+          id={deduction.id}
+          spoken={{ cut: toCut(deduction, finding) }}
+          speech={speech}
+          about={deduction.description}
+        />
+      </div>
     </div>
   );
 }

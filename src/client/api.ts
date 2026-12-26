@@ -1,6 +1,6 @@
 import { en, type MessageKey } from "@/i18n/messages/en";
 
-type ErrorKey = Extract<MessageKey, `error.${string}`>;
+type ErrorKey = Extract<MessageKey, `error.${string}` | "speech.failed">;
 
 /** Carries the key of a message, so that it can be shown in any language. */
 export class ApiError extends Error {

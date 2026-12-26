@@ -107,6 +107,10 @@ export const en = {
   "checks.unread": "Could not be read",
   "checks.against": "{computed}, but {printed} is printed",
 
+  "speech.listen": "Listen",
+  "speech.stop": "Stop",
+  "speech.failed": "The voice is not responding. Try again.",
+
   "viewer.label": "Your documents",
   "viewer.choose": "Choose a view",
   "viewer.proof": "Proof",

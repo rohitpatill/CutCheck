@@ -6,8 +6,11 @@ import {
   DocumentViewer,
   type View,
 } from "@/components/viewer/document-viewer";
+import { ListenButton } from "@/components/speech/listen-button";
+import { useSpeech } from "@/components/speech/use-speech";
 import type { AnchorsByDocument } from "@/components/viewer/proof";
 import type { Anchor, Claim, Deduction } from "@/domain/claim";
+import { toDigest } from "@/domain/digest";
 import { formatRupees, type Paise } from "@/domain/money";
 import { reconcile } from "@/domain/reconcile";
 import { type Finding, rank, summarise } from "@/domain/verdict";
@@ -52,6 +55,8 @@ export function CaseView({
   const settled = verdicts.state === "done" ? findings : null;
   const [chosenId, setChosenId] = useState<string>();
   const [view, setView] = useState<View>({ tab: "proof" });
+  const speech = useSpeech();
+  const digest = useMemo(() => settled && toDigest(claim, settled), [claim, settled]);
 
   // Opens on the first in rank, which is the largest cut the user can question.
   const deductions = settled ? rank(letter.deductions, settled) : letter.deductions;
@@ -65,6 +70,11 @@ export function CaseView({
       <div className="pt-4 pb-10 lg:pb-16">
         {note && <p className="mb-3 text-sm text-ink-soft">{note}</p>}
         <Headline claim={claim} findings={settled} />
+        {digest && (
+          <div className="mt-5">
+            <ListenButton id="result" spoken={{ digest }} speech={speech} />
+          </div>
+        )}
         {verdicts.state === "checking" && (
           <p className="mt-4 text-sm" role="status">
             {t("case.checking")}
@@ -88,6 +98,7 @@ export function CaseView({
           findings={findings}
           isChecking={verdicts.state === "checking"}
           selectedId={selectedId}
+          speech={speech}
           onSelect={(id) => {
             setChosenId(id);
             setView({ tab: "proof" });
