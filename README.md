@@ -43,6 +43,14 @@ npm run dev
 | `npm run eval -- dengue`               | Runs a second, very different claim live and compares it with answers fixed in advance. Add `--reuse` to skip reading the PDFs again |
 | `npm run samples:record`               | Reads the samples through a running server and fails if any figure or stamp differs from the ground truth                            |
 
+## Deploy it
+
+Import the repository in Vercel and set `SARVAM_API_KEY`. For a public link, also turn on the daily budget:
+
+1. Run `supabase/migrations/0001_daily_budget.sql` in a Supabase project.
+2. Choose a long random token and store its hash: `insert into private.budget_token (hash) values (sha256('your-token'));`
+3. Set `SUPABASE_URL`, `SUPABASE_KEY` (the publishable key) and `BUDGET_TOKEN`.
+
 ## How it is built
 
 ```
@@ -77,7 +85,8 @@ Four rules shape the code:
 - CutCheck does not store documents. The browser holds a signed token for its own reading jobs, which expires after an hour.
 - Files are checked by content and size, renamed before they are sent, and never logged.
 - Sarvam processes the files and may keep them for up to 45 days.
-- Rate limits are held in memory per server instance, so they slow abuse down but are not a hard quota.
+- A shared daily budget caps live checks, so a public link cannot run up the API bill. The database stores one number a day and no personal data.
+- Per-visitor rate limits are held in memory on each server instance, so they slow abuse down but are not a hard quota.
 
 ## Sample data
 
