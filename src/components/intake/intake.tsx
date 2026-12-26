@@ -62,7 +62,7 @@ export function Intake({ children }: { children: ReactNode }) {
       <SiteHeader />
       {children}
       <section aria-labelledby="add" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <h2 id="add" className="text-2xl font-bold tracking-tight">
+        <h2 id="add" className="scroll-mt-6 text-2xl font-bold tracking-tight">
           {t("intake.title")}
         </h2>
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-md border border-line-strong bg-line-strong md:grid-cols-3">

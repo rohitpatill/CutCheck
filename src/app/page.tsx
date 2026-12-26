@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Intake } from "@/components/intake/intake";
 import { LetterExcerpt } from "@/components/letter-excerpt";
 import { sampleClaim, sampleFindings } from "@/data/sample";
@@ -21,6 +22,17 @@ export default async function HomePage() {
             <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
               {t("home.intro")}
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                href="/sample"
+                className="inline-flex h-12 items-center rounded-md bg-ink px-6 font-semibold text-sheet transition-colors hover:bg-ink/85"
+              >
+                {t("intake.sample")}
+              </Link>
+              <a href="#add" className="font-semibold underline underline-offset-4">
+                {t("sample.own")}
+              </a>
+            </div>
           </div>
           <LetterExcerpt
             letter={letter}
