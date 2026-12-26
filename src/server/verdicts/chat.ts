@@ -8,7 +8,18 @@ function parseJson(content: string): unknown {
   return JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1));
 }
 
-const ATTEMPTS = ["low", "low", null] as const;
+/** How hard the model thinks on each try. Null is not at all. */
+type Attempts = readonly ("low" | null)[];
+
+interface Request {
+  system: string;
+  data: unknown;
+  /** Earlier turns of the chat, as examples to follow. */
+  turns?: readonly { data: unknown; reply: unknown }[];
+  attempts?: Attempts;
+}
+
+const CAREFUL: Attempts = ["low", "low", null];
 
 /**
  * Asks Sarvam 105B for JSON of a fixed shape and validates the reply. The model
@@ -21,11 +32,11 @@ const ATTEMPTS = ["low", "low", null] as const;
 export async function askForJson<T extends z.ZodType>(
   name: string,
   schema: T,
-  { system, data }: { system: string; data: unknown },
+  { system, data, turns = [], attempts = CAREFUL }: Request,
 ): Promise<z.infer<T>> {
   const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
 
-  for (const reasoning of ATTEMPTS) {
+  for (const reasoning of attempts) {
     const response = await sarvam()
       .chat.completions({
         model: "sarvam-105b",
@@ -34,6 +45,10 @@ export async function askForJson<T extends z.ZodType>(
             role: "system",
             content: `${system}\n\nReply with only a JSON object that matches this JSON Schema:\n${shape}`,
           },
+          ...turns.flatMap((turn) => [
+            { role: "user" as const, content: JSON.stringify(turn.data) },
+            { role: "assistant" as const, content: JSON.stringify(turn.reply) },
+          ]),
           { role: "user", content: JSON.stringify(data) },
         ],
         temperature: 0.3,

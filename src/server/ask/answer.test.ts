@@ -42,6 +42,28 @@ describe("answerQuestion", () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it("writes an answer again, with reasoning, when the quick one does not pass", async () => {
+    completions
+      .mockResolvedValueOnce(written("Question deduction-4 first."))
+      .mockResolvedValueOnce(written("Question the implants cut first.", ["deduction-4"]));
+    await expect(answerQuestion(digest, "Which?", "en")).resolves.toEqual({
+      text: "Question the implants cut first.",
+      cutIds: ["deduction-4"],
+    });
+    expect(completions.mock.calls.map(([request]) => request.reasoning_effort)).toEqual([
+      null,
+      "low",
+    ]);
+  });
+
+  it("declines only after a second look", async () => {
+    completions.mockResolvedValue(
+      reply(JSON.stringify({ can_answer: false, answer: "", cut_ids: [] })),
+    );
+    await expect(answerQuestion(digest, "Will I win?", "en")).resolves.toBeNull();
+    expect(completions).toHaveBeenCalledTimes(2);
+  });
+
   it.each([
     ["the facts do not support", { ...SOUND, supported: 0.1, unsupported: 0.9 }],
     ["does not fit the question", { ...SOUND, on_topic: 0.4, off_topic: 0.9 }],
