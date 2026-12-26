@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import type { Answer } from "@/client/ask";
 import { ListenButton } from "@/components/speech/listen-button";
 import type { Speech } from "@/components/speech/use-speech";
@@ -30,12 +30,20 @@ export function AskPanel({
   const { asking, ask, askAloud } = useAsk(digest, (answer) =>
     speech.toggle(ANSWER_ID, spokenAnswer(answer)),
   );
+  // On a phone the documents cover the lower half, so the answer needs the upper one.
+  const panel = useRef<HTMLDivElement>(null);
+  const makeRoom = () => {
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
+    const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panel.current?.scrollIntoView({ behavior: isCalm ? "auto" : "smooth" });
+  };
   const isListening = asking.state === "listening";
   const isBusy = asking.state === "hearing" || asking.state === "thinking";
 
   function submit(question: string) {
     speech.stop();
     setText("");
+    makeRoom();
     void ask(question);
   }
 
@@ -46,7 +54,7 @@ export function AskPanel({
   }
 
   return (
-    <div className="mt-3">
+    <div ref={panel} className="mt-3 scroll-mt-3">
       <form
         onSubmit={onSubmit}
         className="flex h-12 items-stretch overflow-hidden rounded-md border border-ink bg-sheet focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink"
@@ -59,6 +67,7 @@ export function AskPanel({
           onClick={() => {
             if (isListening) return asking.finish();
             speech.stop();
+            makeRoom();
             void askAloud();
           }}
           className={`grid w-13 shrink-0 place-items-center transition-colors disabled:opacity-40 ${
