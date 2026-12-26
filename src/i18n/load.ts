@@ -19,6 +19,8 @@ const LOADERS: Record<Locale, () => Promise<Messages>> = {
   pa: async () => (await import("./messages/pa.json")).default,
 };
 
+export const getTranslate = async (locale: Locale) => createTranslate(await LOADERS[locale]());
+
 /** The visitor's choice, or else the language their browser asks for. */
 export const getLanguage = cache(async () => {
   const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
