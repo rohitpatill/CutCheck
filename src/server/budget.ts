@@ -4,12 +4,14 @@ import { env } from "./env";
 import { Problem } from "./problem";
 
 /** Rough cost of each step in Sarvam credits. The policy is read twice. */
-const COST: Record<DocumentKind | "verdicts" | "speech", number> = {
+const COST: Record<DocumentKind | "verdicts" | "speech" | "question" | "transcript", number> = {
   letter: 3,
   bill: 3,
   policy: 5,
   verdicts: 2,
   speech: 1,
+  question: 1,
+  transcript: 1,
 };
 const DEFAULT_DAILY_BUDGET = 150;
 

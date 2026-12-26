@@ -2,22 +2,8 @@ import "server-only";
 import { createHash } from "node:crypto";
 import type { Locale } from "@/i18n/locales";
 import { sarvam } from "../sarvam";
+import { SARVAM_LANGUAGES } from "./languages";
 import { forVoice } from "./pronounce";
-
-/** Sarvam's code for each language. Odia is the one that differs from ours. */
-export const SARVAM_LANGUAGES = {
-  en: "en-IN",
-  hi: "hi-IN",
-  bn: "bn-IN",
-  mr: "mr-IN",
-  te: "te-IN",
-  ta: "ta-IN",
-  gu: "gu-IN",
-  kn: "kn-IN",
-  ml: "ml-IN",
-  or: "od-IN",
-  pa: "pa-IN",
-} as const satisfies Record<Locale, string>;
 
 /** A native voice for every language, in an insurance or customer-care style if there is one. */
 const VOICES: Record<Locale, string> = {
