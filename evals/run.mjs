@@ -23,8 +23,13 @@ const load = (file) => import(pathToFileURL(path.join(folder, file)).href);
 const expected = await load("claim.mjs");
 const { letter, bill, policy } = await load("documents.mjs");
 
-async function call(url, init) {
-  const body = await (await fetch(url, init)).json();
+async function call(url, init, attempts = 1) {
+  const response = await fetch(url, init).catch((error) => {
+    if (attempts <= 1) throw error;
+    return null;
+  });
+  if (!response) return call(url, init, attempts - 1);
+  const body = await response.json();
   if (body.error) throw new Error(body.error.message);
   return body;
 }
@@ -40,7 +45,7 @@ async function read(kind) {
   for (;;) {
     await sleep(1500);
     const headers = { Authorization: `Bearer ${token}` };
-    const status = await call(`${base}/api/documents`, { headers });
+    const status = await call(`${base}/api/documents`, { headers }, 4);
     if (status.status === "done") {
       await writeFile(saved, JSON.stringify(status.document.data, null, 2));
       return status.document.data;
