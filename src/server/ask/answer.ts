@@ -99,7 +99,8 @@ async function draftAnswer(digest: Digest, question: string): Promise<Draft | nu
     turns,
     data: { question },
   };
-  const quick = await askForJson("answer", schema, { ...request, attempts: [null] }).catch(
+  // Without reasoning about one reply in six is not JSON, so it gets two tries.
+  const quick = await askForJson("answer", schema, { ...request, attempts: [null, null] }).catch(
     () => null,
   );
   if (quick && (await isUsable(facts, question, quick))) return quick;
