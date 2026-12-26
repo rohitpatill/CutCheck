@@ -13,11 +13,13 @@ const rupees = (amount: Paise | null) => (amount === null ? "not known" : format
  * circulars and the Insurance Ombudsman Rules. Nothing else is common knowledge
  * that an answer may lean on.
  */
-const NEXT_STEPS = [
-  "First write to the insurer's grievance officer. Ask for the policy clause behind each cut that is contradicted or not explained, and for the items or rates it was based on.",
-  "The insurer has 14 days to resolve a grievance.",
-  "If the insurer does not resolve it, or the reply is not acceptable, the policyholder can go to the Insurance Ombudsman within one year. It is free, needs no lawyer and covers claims up to ₹50 lakh.",
-];
+export const NEXT_STEPS = {
+  write:
+    "First write to the insurer's grievance officer. Ask for the policy clause behind each cut that is contradicted or not explained, and for the items or rates it was based on.",
+  wait: "The insurer has 14 days to resolve a grievance.",
+  escalate:
+    "If the insurer rejects the complaint, or does not reply within one month, you can go to the Insurance Ombudsman. The time limit is one year from that rejection, or from the end of that month. It is free, needs no lawyer and covers claims up to ₹50 lakh.",
+};
 
 const MOST_CHARGES = 12;
 
