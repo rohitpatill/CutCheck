@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "eval": "node evals/run.mjs",
     "samples:build": "node samples/build.mjs",
-    "samples:record": "node samples/record.mjs"
+    "samples:record": "node samples/record.mjs",
+    "samples:speech": "node samples/record-speech.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -36,6 +37,7 @@
     "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "description": "Checks every deduction a health insurer made against the policy itself.",
