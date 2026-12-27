@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The first import of the module is slow when the whole suite runs at once.
-vi.setConfig({ testTimeout: 20_000 });
+const SLOW = 30_000;
 
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -29,14 +29,22 @@ afterEach(() => {
 });
 
 describe("spendBudget", () => {
-  it("charges the step's cost against the default limit", async () => {
-    vi.mocked(fetch).mockResolvedValue(reply(true));
-    await (
-      await load(configured)
-    )("verdicts");
-    const [, init] = vi.mocked(fetch).mock.calls[0]!;
-    expect(JSON.parse(init!.body as string)).toEqual({ token: "token", cost: 2, daily_limit: 150 });
-  });
+  it(
+    "charges the step's cost against the default limit",
+    async () => {
+      vi.mocked(fetch).mockResolvedValue(reply(true));
+      await (
+        await load(configured)
+      )("verdicts");
+      const [, init] = vi.mocked(fetch).mock.calls[0]!;
+      expect(JSON.parse(init!.body as string)).toEqual({
+        token: "token",
+        cost: 2,
+        daily_limit: 150,
+      });
+    },
+    SLOW,
+  );
 
   it("charges a document by its pages", async () => {
     vi.mocked(fetch).mockResolvedValue(reply(true));

@@ -38,6 +38,9 @@ function heavyPng(): Uint8Array {
 const pagesOf = async (file: Blob) =>
   (await PDFDocument.load(await file.arrayBuffer())).getPageCount();
 
+// Building and cutting real PDFs is slow when the whole suite runs at once.
+const SLOW = 30_000;
+
 describe("splitDocument", () => {
   it("sends a short PDF and a small picture as they are", async () => {
     const short = await pdf(20);
@@ -52,16 +55,20 @@ describe("splitDocument", () => {
     expect(await Promise.all(parts.map(({ file }) => pagesOf(file)))).toEqual([20, 20, 5]);
   });
 
-  it("cuts a heavy scan into parts that each fit one request", async () => {
-    const scan = await PDFDocument.create();
-    for (let page = 0; page < 3; page += 1) {
-      const picture = await scan.embedPng(heavyPng());
-      scan.addPage().drawImage(picture, { x: 0, y: 0, width: 500, height: 500 });
-    }
-    const parts = await splitDocument(new Blob([(await scan.save()).slice().buffer]));
-    expect(parts.map(({ offset }) => offset)).toEqual([0, 2]);
-    expect(Math.max(...parts.map(({ file }) => file.size))).toBeLessThan(4 * 1024 * 1024);
-  });
+  it(
+    "cuts a heavy scan into parts that each fit one request",
+    async () => {
+      const scan = await PDFDocument.create();
+      for (let page = 0; page < 3; page += 1) {
+        const picture = await scan.embedPng(heavyPng());
+        scan.addPage().drawImage(picture, { x: 0, y: 0, width: 500, height: 500 });
+      }
+      const parts = await splitDocument(new Blob([(await scan.save()).slice().buffer]));
+      expect(parts.map(({ offset }) => offset)).toEqual([0, 2]);
+      expect(Math.max(...parts.map(({ file }) => file.size))).toBeLessThan(4 * 1024 * 1024);
+    },
+    SLOW,
+  );
 
   it("refuses a file with more pages than any policy has", async () => {
     await expect(splitDocument(await pdf(201))).rejects.toMatchObject({
