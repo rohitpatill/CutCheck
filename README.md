@@ -28,8 +28,7 @@ Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 - Long policies and heavy scans: files of up to 200 pages are read in parts of 20 pages and joined, and only the clauses that matter to a deduction go to the model
 - The result, or any single cut, read aloud in all 11 languages
 - Questions about the claim, spoken or typed, answered from the findings in the language they were asked in, with links to the proof
-
-Next: a dispute letter.
+- A letter to the insurer, drafted from the findings, that asks it to pay or to give its basis for each cut that is not backed, with a copy in the reader's language and the dates that follow
 
 ## Run it
 
@@ -78,7 +77,8 @@ Six rules shape the code:
 3. **No claim without a quote.** Every quote is checked word for word against the policy. Two models must agree before a stamp says the policy allows or forbids a cut; otherwise it is "Can't tell". Saying that a policy contradicts the insurer needs the highest confidence.
 4. **Quotes stay as printed.** The interface follows the reader's language. Words from the documents do not, because they are the proof.
 5. **The voice says only what the screen shows.** Results are read from the same messages as the screen, never written by a model. An answer to a question is written by a model, so it has to pass two checks: every number must be in the claim, and a second model must agree that the findings support it. Otherwise CutCheck says that it does not know.
-6. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
+6. **The letter is filled in, not composed.** Its sentences are fixed and its figures and quotes come from the checked claim. It is translated paragraph by paragraph, and a paragraph whose figures do not survive stays in English.
+7. **Show the source.** Fields keep their page and position. When a scan is too poor to locate a line, the viewer outlines the area and says so.
 
 ### Sarvam products
 
@@ -90,6 +90,7 @@ Six rules shape the code:
 | Sarvam Prism         | Second opinion on each clause, each answer and each translated answer         |
 | Bulbul               | Reads results and answers aloud, streamed so that it starts at once           |
 | Saaras               | Writes down spoken questions                                                  |
+| Sarvam Translate     | Puts the letter to the insurer into the reader's language                     |
 
 ### Security and privacy
 
