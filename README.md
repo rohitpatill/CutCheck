@@ -25,6 +25,7 @@ Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 - The total that can be questioned, and a note when a co-payment would reduce it
 - Proof from all three documents side by side, or marked on the full page
 - Four checks that the letter and the bill agree to the paisa
+- Long policies and heavy scans: files of up to 200 pages are read in parts of 20 pages and joined, and only the clauses that matter to a deduction go to the model
 - The result, or any single cut, read aloud in all 11 languages
 - Questions about the claim, spoken or typed, answered from the findings in the language they were asked in, with links to the proof
 
