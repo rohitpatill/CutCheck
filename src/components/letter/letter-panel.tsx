@@ -45,7 +45,8 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
   if (!letter) return null;
 
   const date = (day: IsoDate) =>
-    new Intl.DateTimeFormat(`${locale}-IN`, {
+    // The digits 0 to 9, as everywhere else in the app.
+    new Intl.DateTimeFormat(`${locale}-IN-u-nu-latn`, {
       day: "numeric",
       month: "long",
       year: "numeric",
