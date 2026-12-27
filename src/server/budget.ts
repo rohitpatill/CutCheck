@@ -9,6 +9,7 @@ const COST = {
   speech: 1,
   question: 1,
   transcript: 1,
+  letter: 3,
 };
 
 /**

@@ -7,6 +7,7 @@ import {
   type View,
 } from "@/components/viewer/document-viewer";
 import { AskPanel } from "@/components/ask/ask-panel";
+import { LetterPanel } from "@/components/letter/letter-panel";
 import { ListenButton } from "@/components/speech/listen-button";
 import { useSpeech } from "@/components/speech/use-speech";
 import type { AnchorsByDocument } from "@/components/viewer/proof";
@@ -68,6 +69,10 @@ export function CaseView({
     setView({ tab: "proof" });
   };
   const digest = useMemo(() => settled && toDigest(claim, settled), [claim, settled]);
+  const parties = useMemo(() => {
+    const { insurer, claimNumber, policyNumber, patient } = letter;
+    return { insurer, claimNumber, policyNumber, patient };
+  }, [letter]);
 
   // Opens on the first in rank, which is the largest cut the user can question.
   const deductions = settled ? rank(letter.deductions, settled) : letter.deductions;
@@ -113,6 +118,8 @@ export function CaseView({
           </p>
         )}
         {settled && <Breakdown claim={claim} findings={settled} />}
+        {/* Right after the amount: the person's next question is how to get it back. */}
+        {digest && <LetterPanel key={locale} digest={digest} parties={parties} />}
         <DeductionList
           deductions={deductions}
           findings={findings}

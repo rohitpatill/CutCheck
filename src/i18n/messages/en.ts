@@ -128,6 +128,23 @@ export const en = {
   "ask.noMicrophone":
     "The microphone is not available. Allow it in your browser, or type your question.",
   "ask.failed": "The answer did not arrive. Try again.",
+  "letter.title": "Ask the insurer in writing",
+  "letter.intro":
+    "A letter that asks the insurer to pay, or to give its basis for, each cut you can question. It is drafted from your documents. Read it, add your details and send it yourself.",
+  "letter.open": "Draft my letter",
+  "letter.english": "English, to send",
+  "letter.own": "{language}, to read",
+  "letter.copy": "Copy the English letter",
+  "letter.copied": "Copied",
+  "letter.translating": "Putting the letter into your language",
+  "letter.ownNote":
+    "This copy is for you to read. Send the English letter. Words printed in your documents are left as they are.",
+  "letter.failed": "The copy in your language could not be made. The English letter is complete.",
+  "letter.next": "What happens next",
+  "letter.reply":
+    "The insurer has 14 days to reply. If it gets your letter today, that is by {date}.",
+  "letter.ombudsman":
+    "If the insurer says no, or does not reply within a month, you can go to the Insurance Ombudsman within one year. It is free and needs no lawyer.",
 
   "viewer.label": "Your documents",
   "viewer.choose": "Choose a view",
