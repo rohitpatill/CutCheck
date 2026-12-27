@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { Claim, Deduction, PolicyPassage } from "@/domain/claim";
 import { findClause, verifyQuote } from "@/domain/quote";
+import { relevantPassages } from "@/domain/retrieve";
 import { type Quote, type Stance, STANCES } from "@/domain/verdict";
 import { sarvam } from "../sarvam";
 import { askForJson } from "./chat";
@@ -119,8 +120,12 @@ export async function checkWording(
 
 /** Finds the deciding clauses and what they say. Two models must agree to permit or forbid. */
 async function readWording(claim: Claim, deduction: Deduction, link: Link): Promise<Wording> {
-  const { passages } = claim.policy;
   const subject = describe(claim, deduction, link);
+  // A long policy is too much to read for every deduction, and most of it is about other things.
+  const passages = relevantPassages(claim.policy.passages, {
+    texts: [subject.deduction, subject.insurer_reason ?? "", ...subject.charges_affected],
+    citedClause: subject.clause_cited,
+  });
 
   const reply = await askForJson("policy_check", schema, {
     system: SYSTEM,
