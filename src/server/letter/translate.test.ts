@@ -22,6 +22,14 @@ beforeEach(() => {
 });
 
 describe("the sample letter", () => {
+  it("is stored in every language, so that the sample costs nothing", () => {
+    const missing = (Object.keys(LOCALES) as Locale[])
+      .filter((locale) => locale !== "en")
+      .filter((locale) => !(letterId(locale, letter) in recorded));
+    // After changing a sentence of the letter, run: npm run samples:letters
+    expect(missing).toEqual([]);
+  });
+
   it("has the same name whatever the day, because the date is not translated", () => {
     const { insurer, claimNumber, policyNumber, patient } = sampleClaim.letter;
     const later = draftLetter(

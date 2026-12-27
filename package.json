@@ -18,7 +18,8 @@
     "eval:long": "node evals/long-policy.mjs",
     "samples:build": "node samples/build.mjs",
     "samples:record": "node samples/record.mjs",
-    "samples:speech": "node samples/record-speech.mjs"
+    "samples:speech": "node samples/record-speech.mjs",
+    "samples:letters": "node samples/record-letters.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
