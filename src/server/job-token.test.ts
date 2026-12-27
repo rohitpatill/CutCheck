@@ -4,6 +4,7 @@ import { Problem } from "./problem";
 
 const job: JobReference = {
   kind: "policy",
+  offset: 20,
   extractJob: "01a2a99a-c739-7ce5-a65d-64c5f6c8ad65",
   parseJob: "20260707_6eb74174-e2c3-490d-afe5-d2e7e9e2b6c7",
 };

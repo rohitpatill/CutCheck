@@ -1,5 +1,7 @@
 import type { DocumentKind, ReadDocument, ReadStatus } from "@/domain/claim";
+import { joinParts } from "@/domain/parts";
 import { ApiError, callApi } from "./api";
+import { type Part, splitDocument } from "./split-document";
 
 const POLL_INTERVAL_MS = 2_000;
 const GIVE_UP_AFTER_MS = 3 * 60 * 1000;
@@ -29,22 +31,22 @@ function wait(milliseconds: number, signal: AbortSignal): Promise<void> {
   });
 }
 
-/** Uploads a document and resolves with its contents once it has been read. */
-export async function readDocument(
-  kind: DocumentKind,
-  file: File,
-  { signal, onUploaded }: { signal: AbortSignal; onUploaded: () => void },
-): Promise<ReadDocument> {
+/** Sends one part and returns the token that its reading is asked for with. */
+async function upload(kind: DocumentKind, { file, offset }: Part, signal: AbortSignal) {
   const form = new FormData();
   form.set("kind", kind);
+  form.set("offset", String(offset));
   form.set("file", file);
   const { token } = await callApi<{ token: string }>("/api/documents", {
     method: "POST",
     body: form,
     signal,
   });
-  onUploaded();
+  return token;
+}
 
+/** Asks until a part has been read. */
+async function untilRead(token: string, signal: AbortSignal): Promise<ReadDocument> {
   let missed = 0;
   const startedAt = Date.now();
   while (Date.now() - startedAt < GIVE_UP_AFTER_MS) {
@@ -62,4 +64,21 @@ export async function readDocument(
     }
   }
   throw new ApiError("error.timeout");
+}
+
+/**
+ * Uploads a document and resolves with its contents once it has been read. A
+ * long or heavy file goes up in parts, which are read side by side and joined.
+ */
+export async function readDocument(
+  kind: DocumentKind,
+  file: File,
+  { signal, onUploaded }: { signal: AbortSignal; onUploaded: () => void },
+): Promise<ReadDocument> {
+  const parts = await splitDocument(file);
+  const tokens: string[] = [];
+  // One after the other: together they would be several heavy requests at once.
+  for (const part of parts) tokens.push(await upload(kind, part, signal));
+  onUploaded();
+  return joinParts(await Promise.all(tokens.map((token) => untilRead(token, signal))));
 }

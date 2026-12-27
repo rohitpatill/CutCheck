@@ -1,5 +1,6 @@
 import "server-only";
-import type { ReadStatus } from "@/domain/claim";
+import type { ReadDocument, ReadStatus } from "@/domain/claim";
+import { SCHEDULE_PAGES, shiftPages } from "@/domain/parts";
 import type { JobReference } from "../job-token";
 import { Problem } from "../problem";
 import { sarvam } from "../sarvam";
@@ -9,11 +10,16 @@ import type { Upload } from "./upload";
 
 const LANGUAGE = "en-IN";
 
+/** The later parts of a long policy hold wording only, so their figures are not looked for. */
+export const hasFigures = ({ kind, offset }: Pick<Upload, "kind" | "offset">) =>
+  kind !== "policy" || offset < SCHEDULE_PAGES;
+
 /**
- * Starts reading a document and returns at once. The policy is read twice:
- * Extract for the schedule's figures and Parse for its wording with positions.
+ * Starts reading one part of a document and returns at once. The policy is
+ * read twice: Extract for the schedule's figures and Parse for its wording
+ * with positions.
  */
-export async function startReading({ kind, ...upload }: Upload): Promise<JobReference> {
+export async function startReading({ kind, offset, ...upload }: Upload): Promise<JobReference> {
   const docAi = sarvam().docAi;
   // A generic name: the user's file name can hold personal details.
   const file = () => [
@@ -25,16 +31,18 @@ export async function startReading({ kind, ...upload }: Upload): Promise<JobRefe
   ];
 
   const [extract, parse] = await Promise.all([
-    docAi.extract({
-      file: file(),
-      schema: JSON.stringify(EXTRACT_SCHEMAS[kind]),
-      language: LANGUAGE,
-      output_format: "json",
-      mode: "basic",
-    }),
+    hasFigures({ kind, offset })
+      ? docAi.extract({
+          file: file(),
+          schema: JSON.stringify(EXTRACT_SCHEMAS[kind]),
+          language: LANGUAGE,
+          output_format: "json",
+          mode: "basic",
+        })
+      : null,
     kind === "policy" ? docAi.parse({ file: file(), language: LANGUAGE }) : null,
   ]);
-  return { kind, extractJob: extract.job_id, parseJob: parse?.job_id ?? null };
+  return { kind, offset, extractJob: extract?.job_id ?? null, parseJob: parse?.job_id ?? null };
 }
 
 async function isFinished(jobId: string): Promise<boolean> {
@@ -67,25 +75,28 @@ async function extractResults(jobId: string) {
   return { result: results.result, annotations: results.annotations };
 }
 
-export async function checkReading(job: JobReference): Promise<ReadStatus> {
-  const jobs = job.parseJob ? [job.extractJob, job.parseJob] : [job.extractJob];
-  const finished = await Promise.all(jobs.map(isFinished));
-  if (finished.includes(false)) return { status: "reading" };
-
-  const { result, annotations } = await extractResults(job.extractJob);
+async function readResults(job: JobReference): Promise<ReadDocument> {
+  // A part without figures maps like one where none were found.
+  const { result, annotations } = job.extractJob
+    ? await extractResults(job.extractJob)
+    : { result: {}, annotations: {} };
   switch (job.kind) {
     case "letter":
-      return { status: "done", document: { kind: "letter", data: toLetter(result, annotations) } };
+      return { kind: "letter", data: toLetter(result, annotations) };
     case "bill":
-      return { status: "done", document: { kind: "bill", data: toBill(result, annotations) } };
+      return { kind: "bill", data: toBill(result, annotations) };
     case "policy": {
       const passages = job.parseJob
         ? toPassages(await sarvam().docAi.getResults(job.parseJob))
         : [];
-      return {
-        status: "done",
-        document: { kind: "policy", data: { schedule: toSchedule(result), passages } },
-      };
+      return { kind: "policy", data: { schedule: toSchedule(result), passages } };
     }
   }
+}
+
+export async function checkReading(job: JobReference): Promise<ReadStatus> {
+  const jobs = [job.extractJob, job.parseJob].filter((id) => id !== null);
+  const finished = await Promise.all(jobs.map(isFinished));
+  if (finished.includes(false)) return { status: "reading" };
+  return { status: "done", document: shiftPages(await readResults(job), job.offset) };
 }

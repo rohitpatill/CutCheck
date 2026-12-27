@@ -11,7 +11,10 @@ const jobId = z.string().regex(/^[\w-]{8,80}$/);
 
 const payloadSchema = z.object({
   kind: z.enum(DOCUMENT_KINDS),
-  extractJob: jobId,
+  /** Pages of the whole file before this part. */
+  offset: z.number().int().min(0).max(2_000),
+  /** Null for the later parts of a long policy, which are read for their wording only. */
+  extractJob: jobId.nullable(),
   parseJob: jobId.nullable(),
   expiresAt: z.number().int(),
 });
@@ -38,6 +41,6 @@ export function readJobToken(token: string, now = Date.now()): JobReference {
 
   const payload = payloadSchema.parse(JSON.parse(Buffer.from(body, "base64url").toString()));
   if (payload.expiresAt * 1000 <= now) throw invalid();
-  const { kind, extractJob, parseJob } = payload;
-  return { kind, extractJob, parseJob };
+  const { kind, offset, extractJob, parseJob } = payload;
+  return { kind, offset, extractJob, parseJob };
 }

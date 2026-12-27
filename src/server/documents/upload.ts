@@ -1,12 +1,20 @@
 import "server-only";
+import { PDFDocument } from "pdf-lib";
 import { DOCUMENT_KINDS, type DocumentKind } from "@/domain/claim";
+import { PART_PAGES } from "@/domain/parts";
 import { Problem } from "../problem";
 
 /** Serverless hosts cap request bodies at about 4.5 MB, so stay under that. */
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
+/** More pages than any real policy, bill or letter has. */
+const LAST_OFFSET = 2_000;
+
 export interface Upload {
   kind: DocumentKind;
+  /** How many pages of the whole file come before this part. */
+  offset: number;
+  pages: number;
   bytes: Uint8Array;
   contentType: string;
   extension: string;
@@ -26,7 +34,33 @@ export function identify(bytes: Uint8Array) {
 }
 
 function tooLarge(): Problem {
-  return new Problem("file_too_large", 413, "This file is over 4 MB. Try a smaller scan.");
+  return new Problem("file_too_large", 413, "This file is too big to read. Try a smaller scan.");
+}
+
+/**
+ * Sarvam charges by the page, so the pages are counted here and not taken on
+ * trust. The browser sends long files in parts of at most PART_PAGES pages.
+ */
+async function countPages(bytes: Uint8Array, contentType: string): Promise<number> {
+  if (contentType !== "application/pdf") return 1;
+  const pages = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false })
+    .then((document) => document.getPageCount())
+    .catch(() => {
+      throw new Problem(
+        "unreadable_document",
+        422,
+        "This file could not be read. Try a clearer copy.",
+      );
+    });
+  if (pages < 1) {
+    throw new Problem(
+      "unreadable_document",
+      422,
+      "This file could not be read. Try a clearer copy.",
+    );
+  }
+  if (pages > PART_PAGES) throw tooLarge();
+  return pages;
 }
 
 export async function readUpload(request: Request): Promise<Upload> {
@@ -39,7 +73,9 @@ export async function readUpload(request: Request): Promise<Upload> {
 
   const kind = DOCUMENT_KINDS.find((candidate) => candidate === form.get("kind"));
   const file = form.get("file");
-  if (!kind || !(file instanceof File) || file.size === 0) {
+  const offset = Number(form.get("offset") ?? 0);
+  const isOffset = Number.isInteger(offset) && offset >= 0 && offset <= LAST_OFFSET;
+  if (!kind || !isOffset || !(file instanceof File) || file.size === 0) {
     throw new Problem("bad_request", 400, "Choose a file to upload.");
   }
   if (file.size > MAX_UPLOAD_BYTES) throw tooLarge();
@@ -49,5 +85,6 @@ export async function readUpload(request: Request): Promise<Upload> {
   if (!type) {
     throw new Problem("unsupported_file", 415, "Use a PDF, JPG or PNG file.");
   }
-  return { kind, bytes, contentType: type.contentType, extension: type.extension };
+  const pages = await countPages(bytes, type.contentType);
+  return { kind, offset, pages, bytes, contentType: type.contentType, extension: type.extension };
 }

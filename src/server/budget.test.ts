@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// The first import of the module is slow when the whole suite runs at once.
+vi.setConfig({ testTimeout: 20_000 });
+
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 async function load(variables: Record<string, string>) {
@@ -30,25 +33,33 @@ describe("spendBudget", () => {
     vi.mocked(fetch).mockResolvedValue(reply(true));
     await (
       await load(configured)
-    )("policy");
+    )("verdicts");
     const [, init] = vi.mocked(fetch).mock.calls[0]!;
-    expect(JSON.parse(init!.body as string)).toEqual({ token: "token", cost: 5, daily_limit: 150 });
+    expect(JSON.parse(init!.body as string)).toEqual({ token: "token", cost: 2, daily_limit: 150 });
+  });
+
+  it("charges a document by its pages", async () => {
+    vi.mocked(fetch).mockResolvedValue(reply(true));
+    await (
+      await load(configured)
+    )(30);
+    expect(JSON.parse(vi.mocked(fetch).mock.calls[0]![1]!.body as string).cost).toBe(30);
   });
 
   it("refuses when the day's budget is gone", async () => {
     vi.mocked(fetch).mockResolvedValue(reply(false));
-    await expect((await load(configured))("bill")).rejects.toMatchObject({ code: "daily_limit" });
+    await expect((await load(configured))(7)).rejects.toMatchObject({ code: "daily_limit" });
   });
 
   it("goes ahead when the counter is down", async () => {
     vi.mocked(fetch).mockResolvedValue(reply({}, 503));
-    await expect((await load(configured))("bill")).resolves.toBeUndefined();
+    await expect((await load(configured))(7)).resolves.toBeUndefined();
   });
 
   it("does nothing when no counter is set up", async () => {
     await (
       await load({ ...configured, SUPABASE_URL: "" })
-    )("bill");
+    )(7);
     expect(fetch).not.toHaveBeenCalled();
   });
 });

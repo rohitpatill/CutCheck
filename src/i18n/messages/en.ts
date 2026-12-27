@@ -30,7 +30,7 @@ export const en = {
   "intake.policy.found": "Passages read: {count}",
   "intake.replace": "Choose another file",
   "intake.privacy":
-    "PDF, JPG or PNG, up to 4 MB each. Files are sent to Sarvam AI to be read as soon as you choose them, and Sarvam may keep them for up to 45 days. CutCheck keeps no copy.",
+    "PDF, JPG or PNG. Files are sent to Sarvam AI to be read as soon as you choose them, and Sarvam may keep them for up to 45 days. CutCheck keeps no copy.",
   "intake.check": "Check the deductions",
   "intake.sample": "Open a sample claim",
   "intake.change": "Change documents",
@@ -158,7 +158,7 @@ export const en = {
   "error.bad_request": "The upload was incomplete. Try again.",
   "error.forbidden": "This request was not allowed.",
   "error.not_found": "This upload has expired. Add the file again.",
-  "error.file_too_large": "This file is over 4 MB. Try a smaller scan.",
+  "error.file_too_large": "This file is too big to read. Try a smaller scan.",
   "error.unsupported_file": "Use a PDF, JPG or PNG file.",
   "error.unreadable_document": "This file could not be read. Try a clearer copy.",
   "error.rate_limited": "Too many requests. Wait a little and try again.",
