@@ -45,6 +45,9 @@ const letter: ObjectField = {
       {
         description: text("What was deducted, as printed."),
         amount: rupees("Amount deducted or disallowed in this row."),
+        billed_amount: rupees(
+          "Amount billed or claimed in this row, when the table has such a column. Null if it has none.",
+        ),
         reason: text("The insurer's reason or remark for this row, word for word. Null if blank."),
         cited_clause: text(
           "Policy clause number cited for this row, such as 4.2. Null if blank or a dash.",
@@ -99,6 +102,7 @@ const policy: ObjectField = {
       "Condition printed in the schedule for when co-payment applies, word for word. Null if none.",
     ),
     first_inception_date: date("Date the insured was first covered."),
+    date_of_birth: date("Date of birth of the insured person."),
   },
 };
 

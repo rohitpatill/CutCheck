@@ -25,6 +25,8 @@ export interface Deduction {
   id: string;
   description: string;
   amount: Paise;
+  /** What the letter says was billed under this head, when its table prints that. */
+  billed?: Paise | null;
   /** The insurer's stated reason, verbatim, or null when none is printed. */
   reason: string | null;
   /** The clause number the insurer cited, or null when none is printed. */
@@ -74,6 +76,7 @@ export interface PolicySchedule {
   copayPercent: number | null;
   copayCondition: string | null;
   firstInceptionDate: IsoDate | null;
+  dateOfBirth?: IsoDate | null;
 }
 
 /** One block of policy text as printed, used to quote and highlight clauses. */

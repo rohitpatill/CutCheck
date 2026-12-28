@@ -55,7 +55,13 @@ const letterResult = z.object({
   total_deducted: rupees,
   paid_amount: rupees,
   deductions: rows(
-    z.object({ description: text, amount: rupees, reason: text, cited_clause: text }),
+    z.object({
+      description: text,
+      amount: rupees,
+      billed_amount: rupees,
+      reason: text,
+      cited_clause: text,
+    }),
   ),
 });
 
@@ -81,6 +87,7 @@ const policyResult = z.object({
   copay_percent: number,
   copay_condition: text,
   first_inception_date: date,
+  date_of_birth: date,
 });
 
 function rowAnnotation(annotations: Record<string, unknown>, list: string, index: number) {
@@ -108,6 +115,7 @@ export function toLetter(result: unknown, annotations: Record<string, unknown>):
               id: `deduction-${index + 1}`,
               description: row.description ?? "Unnamed deduction",
               amount: row.amount,
+              billed: row.billed_amount,
               reason: row.reason,
               citedClause: row.cited_clause,
               anchor: rowAnchor("letter", rowAnnotation(annotations, "deductions", index), [
@@ -171,6 +179,7 @@ export function toSchedule(result: unknown): PolicySchedule {
     copayPercent: data.copay_percent,
     copayCondition: data.copay_condition,
     firstInceptionDate: data.first_inception_date,
+    dateOfBirth: data.date_of_birth,
   };
 }
 
