@@ -30,6 +30,24 @@ Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 - Questions about the claim, spoken or typed, answered from the findings in the language they were asked in, with links to the proof
 - A letter to the insurer, drafted from the findings, that asks it to pay or to give its basis for each cut that is not backed, with a copy in the reader's language and the dates that follow
 
+## How often it is right
+
+On 28 Dec 2026 we wrote three claims the app had never seen (`evals/cataract`, `evals/hip`, `evals/fracture`), fixed the right stamp for each of their 19 deductions first, and ran each claim once through the real reading and checking. Nothing was changed to fit them before the run.
+
+|                                                       | CutCheck | A tool that questions every cut |
+| ----------------------------------------------------- | -------- | ------------------------------- |
+| Stamps right, of 19                                   | 12       | 11                              |
+| Insurer accused when the policy backed the cut (of 8) | 0        | 8                               |
+| Wrong cut passed as backed (of 11)                    | 0        | 0                               |
+| Answered "Can't tell" when the documents did tell     | 7        | 0                               |
+
+- Every figure was read correctly: all totals, all 36 bill lines, all 19 amounts and cited clauses.
+- All 12 stamps where CutCheck took a side were right. Its 7 misses were all "Can't tell", so it failed by saying less, never by saying something false.
+- What it could not yet decide: a limit spread over several bill lines, a limit applied with a wrong figure, a waiting period that had already ended, a clause cited for an item it does not cover, and two conditions that the schedule itself answers.
+- This is a small test on documents we wrote ourselves, with clean print and invented insurers. It is not a measure on real insurers' letters, scans or handwriting. Changes made after this run may use these three claims, so they are no longer unseen.
+
+Run it again with `npm run eval -- cataract` (then `hip`, `fracture`).
+
 ## Run it
 
 Needs Node 22 and a [Sarvam API key](https://dashboard.sarvam.ai).
