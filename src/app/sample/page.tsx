@@ -17,7 +17,7 @@ export default async function SamplePage() {
       <SiteHeader>
         <Link
           href="/#add"
-          className="text-right text-sm leading-snug font-semibold underline underline-offset-4"
+          className="-my-2 py-2 text-right text-sm leading-snug font-semibold underline underline-offset-4"
         >
           {t("sample.own")}
         </Link>

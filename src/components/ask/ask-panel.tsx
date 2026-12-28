@@ -115,13 +115,13 @@ export function AskPanel({
 
       {/* The examples stay after an answer: the next question is one tap away. */}
       {!isListening && !isBusy && (
-        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <ul className="mt-1 flex flex-wrap gap-x-5 text-sm">
           {EXAMPLES.map((key) => (
             <li key={key}>
               <button
                 type="button"
                 onClick={() => submit(t(key))}
-                className="text-left text-ink-soft underline underline-offset-4 hover:text-ink"
+                className="py-1.5 text-left text-ink-soft underline underline-offset-4 hover:text-ink"
               >
                 {t(key)}
               </button>
@@ -132,7 +132,7 @@ export function AskPanel({
 
       <div aria-live="polite">
         {isBusy && (
-          <div className="mt-3">
+          <div className="appear mt-3">
             {asking.state === "thinking" && <p className="font-semibold">{asking.question}</p>}
             <p className="mt-1 text-sm text-ink-soft">
               {t(asking.state === "hearing" ? "ask.hearing" : "ask.thinking")}
@@ -149,7 +149,7 @@ export function AskPanel({
           </p>
         )}
         {asking.state === "answered" && (
-          <section className="relative mt-3 rounded-md bg-sheet p-4">
+          <section className="appear relative mt-3 rounded-md bg-sheet p-4">
             <button
               type="button"
               onClick={() => {

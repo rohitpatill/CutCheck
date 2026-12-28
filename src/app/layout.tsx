@@ -88,7 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   await connection();
   const { locale, messages } = await getLanguage();
   return (
-    <html lang={`${locale}-IN`} className={fonts}>
+    <html lang={`${locale}-IN`} className={fonts} data-scroll-behavior="smooth">
       <body>
         <LanguageProvider locale={locale} messages={messages}>
           {children}

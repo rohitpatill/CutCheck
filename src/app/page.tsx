@@ -29,7 +29,7 @@ export default async function HomePage() {
               >
                 {t("intake.sample")}
               </Link>
-              <a href="#add" className="font-semibold underline underline-offset-4">
+              <a href="#add" className="-my-2 py-2 font-semibold underline underline-offset-4">
                 {t("sample.own")}
               </a>
             </div>

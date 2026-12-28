@@ -144,14 +144,20 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
             : "bg-ink text-sheet hover:bg-ink/85"
         }`}
       >
-        <svg viewBox="0 0 20 20" className="size-4.5 fill-current" aria-hidden>
-          <path d="M2 4h16v12H2zm1.8 1.6v.5L10 10.4l6.2-4.3v-.5zm12.4 2.4L10 12.3 3.8 8v6.4h12.4z" />
-        </svg>
+        {today ? (
+          <svg viewBox="0 0 20 20" className="size-4.5 stroke-current" fill="none" aria-hidden>
+            <path d="m5 5 10 10M15 5 5 15" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 20 20" className="size-4.5 fill-current" aria-hidden>
+            <path d="M2 4h16v12H2zm1.8 1.6v.5L10 10.4l6.2-4.3v-.5zm12.4 2.4L10 12.3 3.8 8v6.4h12.4z" />
+          </svg>
+        )}
         {t(today ? "viewer.close" : "letter.open")}
       </button>
 
       {today && (
-        <div className="mt-5">
+        <div className="appear mt-5">
           {locale !== "en" && (
             <div role="group" className="flex border-b border-line-strong">
               {tab(true, t("letter.own", { language: LOCALES[locale] }))}

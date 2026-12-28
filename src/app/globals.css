@@ -40,6 +40,7 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
@@ -106,6 +107,18 @@
   }
   to {
     box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+/* What a tap opens arrives gently instead of snapping in. */
+@utility appear {
+  animation: appear 220ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
