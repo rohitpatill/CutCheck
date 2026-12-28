@@ -8,7 +8,9 @@ import type { MessageKey } from "@/i18n/messages/en";
 
 export type Reading =
   | { state: "empty" }
-  | { state: "uploading" | "reading"; file: File }
+  | { state: "uploading"; file: File }
+  /** A long document is read in parts; `read` of `parts` are done. */
+  | { state: "reading"; file: File; read: number; parts: number }
   | { state: "done"; file: File; document: ReadDocument }
   | { state: "failed"; file: File; error: MessageKey };
 
@@ -43,7 +45,7 @@ export function useReadings() {
     try {
       const document = await readDocument(kind, file, {
         signal: controller.signal,
-        onUploaded: () => update({ state: "reading", file }),
+        onUploaded: (progress) => update({ state: "reading", file, ...progress }),
       });
       update({ state: "done", file, document });
     } catch (error) {
@@ -51,5 +53,12 @@ export function useReadings() {
     }
   }, []);
 
-  return { readings, start };
+  /** Takes a document out again and stops reading it. */
+  const clear = useCallback((kind: DocumentKind) => {
+    controllers.current.get(kind)?.abort();
+    controllers.current.delete(kind);
+    setReadings((all) => ({ ...all, [kind]: { state: "empty" } }));
+  }, []);
+
+  return { readings, start, clear };
 }

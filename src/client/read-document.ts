@@ -73,12 +73,29 @@ async function untilRead(token: string, signal: AbortSignal): Promise<ReadDocume
 export async function readDocument(
   kind: DocumentKind,
   file: File,
-  { signal, onUploaded }: { signal: AbortSignal; onUploaded: () => void },
+  {
+    signal,
+    onUploaded,
+  }: {
+    signal: AbortSignal;
+    /** Called once all parts are up, and again as each part has been read. */
+    onUploaded: (progress: { read: number; parts: number }) => void;
+  },
 ): Promise<ReadDocument> {
   const parts = await splitDocument(file);
   const tokens: string[] = [];
   // One after the other: together they would be several heavy requests at once.
   for (const part of parts) tokens.push(await upload(kind, part, signal));
-  onUploaded();
-  return joinParts(await Promise.all(tokens.map((token) => untilRead(token, signal))));
+  let read = 0;
+  onUploaded({ read, parts: parts.length });
+  return joinParts(
+    await Promise.all(
+      tokens.map(async (token) => {
+        const part = await untilRead(token, signal);
+        read += 1;
+        onUploaded({ read, parts: parts.length });
+        return part;
+      }),
+    ),
+  );
 }

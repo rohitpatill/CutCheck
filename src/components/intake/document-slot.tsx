@@ -13,7 +13,10 @@ function status(t: Translate, reading: Reading): string {
     case "uploading":
       return t("intake.uploading");
     case "reading":
-      return t("intake.reading");
+      // A long document is read in parts, so the wait shows how far it is.
+      return reading.parts > 1
+        ? `${t("intake.reading")} ${reading.read}/${reading.parts}`
+        : t("intake.reading");
     case "done":
       return t(`intake.${reading.document.kind}.found`, { count: size(reading.document) });
     case "failed":
@@ -36,10 +39,12 @@ export function DocumentSlot({
   kind,
   reading,
   onFile,
+  onRemove,
 }: {
   kind: DocumentKind;
   reading: Reading;
   onFile: (file: File) => void;
+  onRemove: () => void;
 }) {
   const id = useId();
   const [isOver, setIsOver] = useState(false);
@@ -95,13 +100,24 @@ export function DocumentSlot({
           </button>
         </>
       )}
-      <span
-        role="status"
-        className={`mt-auto pt-4 text-sm font-semibold ${
-          reading.state === "done" ? "text-green" : "underline-offset-4"
-        } ${reading.state === "empty" || reading.state === "failed" ? "underline" : ""}`}
-      >
-        {status(t, reading)}
+      <span className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 pt-4 text-sm font-semibold">
+        <span
+          role="status"
+          className={`${reading.state === "done" ? "text-green" : "underline-offset-4"} ${
+            reading.state === "empty" || reading.state === "failed" ? "underline" : ""
+          }`}
+        >
+          {status(t, reading)}
+        </span>
+        {reading.state !== "empty" && (
+          <button
+            type="button"
+            onClick={onRemove}
+            className="-my-2 py-2 text-ink-soft underline underline-offset-4 hover:text-ink"
+          >
+            {t("intake.remove")}
+          </button>
+        )}
       </span>
       {isBusy && <span aria-hidden className="reading-bar absolute inset-x-0 bottom-0 h-1.5" />}
     </label>

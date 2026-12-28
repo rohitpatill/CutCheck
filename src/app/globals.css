@@ -92,6 +92,23 @@
   animation: reading 1.6s ease-in-out infinite alternate;
 }
 
+/* Draws the eye once, when a button that was waiting can be pressed. */
+@utility ready {
+  animation: ready 900ms ease-out;
+}
+
+@keyframes ready {
+  from {
+    box-shadow: 0 0 0 0 var(--color-marker);
+  }
+  60% {
+    box-shadow: 0 0 0 10px var(--color-marker);
+  }
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
 @utility fade-in {
   animation: fade-in 200ms ease-out;
 }

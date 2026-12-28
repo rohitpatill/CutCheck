@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { CaseView } from "@/components/case/case-view";
 import { SiteHeader } from "@/components/site-header";
 import type { DocumentSources } from "@/components/viewer/document-viewer";
@@ -30,15 +30,35 @@ function toSources({ letter, bill, policy }: Readings): DocumentSources | null {
 /** Shows the landing page until all three documents are read, then the case. */
 export function Intake({ children }: { children: ReactNode }) {
   const t = useTranslate();
-  const { readings, start } = useReadings();
+  const { readings, start, clear } = useReadings();
   const { verdicts, check } = useVerdicts();
   const [isOpen, setIsOpen] = useState(false);
   const claim = toClaim(readings);
   const sources = toSources(readings);
 
+  const added = DOCUMENT_KINDS.filter((kind) => readings[kind].state === "done").length;
+  const hasFiles = DOCUMENT_KINDS.some((kind) => readings[kind].state !== "empty");
+  const isReady = claim !== null;
+
   useEffect(() => {
     if (isOpen) window.scrollTo(0, 0);
   }, [isOpen]);
+
+  // A reload would lose the documents, so the browser asks before leaving.
+  useEffect(() => {
+    if (!hasFiles) return;
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [hasFiles]);
+
+  // The button may be below the screen when the last document has been read.
+  const checkButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isReady || isOpen) return;
+    const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    checkButton.current?.scrollIntoView({ block: "nearest", behavior: isCalm ? "auto" : "smooth" });
+  }, [isReady, isOpen]);
 
   if (isOpen && claim && sources) {
     return (
@@ -72,13 +92,20 @@ export function Intake({ children }: { children: ReactNode }) {
               kind={kind}
               reading={readings[kind]}
               onFile={(file) => void start(kind, file)}
+              onRemove={() => clear(kind)}
             />
           ))}
         </div>
         <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
           <p className="max-w-[62ch] text-sm text-ink-soft">{t("intake.privacy")}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {!isReady && (
+              <p role="status" className="amount w-full text-sm font-semibold md:text-right">
+                {t("intake.added", { count: added })}
+              </p>
+            )}
             <button
+              ref={checkButton}
               type="button"
               disabled={!claim}
               onClick={() => {
@@ -86,7 +113,9 @@ export function Intake({ children }: { children: ReactNode }) {
                 setIsOpen(true);
                 void check(claim);
               }}
-              className="h-12 rounded-md bg-ink px-6 font-semibold text-sheet transition-colors hover:bg-ink/85 disabled:bg-line disabled:text-ink-soft"
+              className={`h-12 scroll-mb-24 rounded-md bg-ink px-6 font-semibold text-sheet transition-colors hover:bg-ink/85 disabled:bg-line disabled:text-ink-soft ${
+                isReady ? "ready" : ""
+              }`}
             >
               {t("intake.check")}
             </button>
