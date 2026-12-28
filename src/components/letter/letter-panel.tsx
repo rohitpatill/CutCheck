@@ -10,6 +10,24 @@ import { useLanguage } from "@/i18n/provider";
 
 type Copy = { state: "loading" } | { state: "done"; blocks: string[] } | { state: "failed" };
 
+/** For browsers that refuse the clipboard, as some do inside other apps. */
+function copyTheOldWay(text: string): boolean {
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+  }
+}
+
 /** The person's own calendar day, which is what they will write on the letter. */
 const todayHere = (): IsoDate => new Date().toLocaleDateString("en-CA");
 
@@ -25,6 +43,7 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
   const [copy, setCopy] = useState<Copy>({ state: "loading" });
   const [isCopied, setIsCopied] = useState(false);
   const panel = useRef<HTMLElement>(null);
+  const paper = useRef<HTMLDivElement>(null);
 
   const letter = useMemo(
     () => draftLetter(digest, parties, today ?? "2000-01-01"),
@@ -53,11 +72,25 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
       timeZone: "UTC",
     }).format(new Date(`${day}T00:00:00Z`));
 
+  /** Says "Copied" only when the letter really is on the clipboard. */
   async function copyLetter() {
     if (!letter) return;
-    await navigator.clipboard.writeText(letterText(letter)).catch(() => {});
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2500);
+    const text = letterText(letter);
+    const isDone = await navigator.clipboard
+      .writeText(text)
+      .then(() => true)
+      .catch(() => copyTheOldWay(text));
+    if (isDone) {
+      setIsCopied(true);
+      setTimeout(() => setIsCopied(false), 2500);
+      return;
+    }
+    // Nothing could be copied: show the English letter with its words selected,
+    // so that the person can copy it by hand.
+    setIsOwn(false);
+    requestAnimationFrame(() => {
+      if (paper.current) window.getSelection()?.selectAllChildren(paper.current);
+    });
   }
 
   const showsOwn = isOwn && locale !== "en";
@@ -122,19 +155,7 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
               className="reading-bar mt-2 block h-1 w-40 [--bar:var(--color-ink)]"
             />
           )}
-          {(!showsOwn || copy.state !== "loading") && (
-            <div className="mt-3 space-y-3 rounded-md bg-sheet p-4 font-serif text-sm leading-relaxed shadow-sheet sm:p-6">
-              {letter.map(({ text, asPrinted }, index) => {
-                const own = showsOwn && copy.state === "done" && !asPrinted;
-                return (
-                  <p key={index} lang={own ? locale : "en-IN"} className="break-words">
-                    {own ? (copy.blocks[index] ?? text) : text}
-                  </p>
-                );
-              })}
-            </div>
-          )}
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <button
               type="button"
               onClick={() => void copyLetter()}
@@ -149,6 +170,25 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
               {isCopied && t("letter.copied")}
             </span>
           </div>
+          {(!showsOwn || copy.state !== "loading") && (
+            // The letter is long. It scrolls inside its own sheet, so that the
+            // cuts below stay within reach.
+            <div
+              ref={paper}
+              tabIndex={0}
+              aria-label={t("letter.title")}
+              className="mt-3 max-h-[60svh] space-y-3 overflow-y-auto rounded-md bg-sheet p-4 font-serif text-sm leading-relaxed shadow-sheet sm:p-6"
+            >
+              {letter.map(({ text, asPrinted }, index) => {
+                const own = showsOwn && copy.state === "done" && !asPrinted;
+                return (
+                  <p key={index} lang={own ? locale : "en-IN"} className="break-words">
+                    {own ? (copy.blocks[index] ?? text) : text}
+                  </p>
+                );
+              })}
+            </div>
+          )}
           <h3 className="mt-6 font-semibold">{t("letter.next")}</h3>
           <ul className="mt-2 max-w-[62ch] list-disc space-y-1.5 pl-5 text-sm">
             <li>{t("letter.reply", { date: date(replyDue(today)) })}</li>
