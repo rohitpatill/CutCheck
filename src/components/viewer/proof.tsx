@@ -78,13 +78,15 @@ function Source({
         <button
           type="button"
           onClick={() => band.anchors[0] && onOpen(band.anchors[0])}
-          className="underline underline-offset-4"
+          className="-my-2 py-2 underline underline-offset-4"
         >
           {t("viewer.openPage")}
         </button>
       </div>
       {document.type === "loading" ? (
-        <div className="h-20 bg-sheet" />
+        <div className="relative h-20 bg-sheet">
+          <span aria-hidden className="reading-bar absolute inset-x-0 bottom-0 h-1" />
+        </div>
       ) : (
         <PageCrop document={document} band={band} alt={place(band.page)} fitMarks={!isWide} />
       )}

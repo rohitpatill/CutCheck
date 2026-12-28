@@ -102,6 +102,25 @@ export function DocumentViewer({
               {t(`viewer.${tab}`)}
             </button>
           ))}
+          {!isShown && (
+            // Shows that the bar opens upwards and is not a row of links.
+            <button
+              type="button"
+              onClick={() => onView(view)}
+              aria-label={t("viewer.label")}
+              title={t("viewer.label")}
+              className="grid w-12 shrink-0 place-items-center border-l border-line text-ink-soft lg:hidden"
+            >
+              <svg viewBox="0 0 20 20" className="size-5 stroke-current" fill="none" aria-hidden>
+                <path
+                  d="m5 12.5 5-5 5 5"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
           {isOpen && (
             <button
               type="button"

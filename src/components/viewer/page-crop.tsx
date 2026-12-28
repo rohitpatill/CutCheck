@@ -53,6 +53,21 @@ export function PageCrop({
         <PageImage document={document} page={band.page} alt={alt} onReady={onReady} />
         {ratio !== undefined && <Marks anchors={band.anchors} />}
       </div>
+      {/* A strip starts and ends in the middle of the page, often through a
+          line of print. The edges fade, so that a cut line reads as "the page
+          goes on" and not as a fault. */}
+      {band.top > 0 && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-2.5 bg-linear-to-b from-sheet to-sheet/0"
+        />
+      )}
+      {band.bottom < 1 && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2.5 bg-linear-to-t from-sheet to-sheet/0"
+        />
+      )}
     </div>
   );
 }
