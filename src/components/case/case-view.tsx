@@ -50,7 +50,7 @@ export function CaseView({
   sources: DocumentSources;
   note?: string;
 }) {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const { letter, bill } = claim;
   const { findings } = verdicts;
   // Totals and order wait for the last finding, so nothing moves while reading.
