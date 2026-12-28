@@ -19,18 +19,23 @@ export function LanguagePicker() {
   }
 
   return (
-    <select
-      aria-label={t("site.language")}
-      value={locale}
-      disabled={isPending}
-      onChange={(event) => choose(event.target.value)}
-      className="h-10 max-w-32 cursor-pointer rounded-md border border-line-strong bg-sheet px-2 text-sm font-semibold"
-    >
-      {(Object.keys(LOCALES) as Locale[]).map((code) => (
-        <option key={code} value={code} lang={code}>
-          {LOCALES[code]}
-        </option>
-      ))}
-    </select>
+    <span className="relative inline-flex overflow-hidden rounded-md">
+      <select
+        aria-label={t("site.language")}
+        aria-busy={isPending}
+        value={locale}
+        disabled={isPending}
+        onChange={(event) => choose(event.target.value)}
+        className="h-10 max-w-32 cursor-pointer rounded-md border border-line-strong bg-sheet px-2 text-sm font-semibold disabled:cursor-progress disabled:text-ink-soft"
+      >
+        {(Object.keys(LOCALES) as Locale[]).map((code) => (
+          <option key={code} value={code} lang={code}>
+            {LOCALES[code]}
+          </option>
+        ))}
+      </select>
+      {/* The new language takes a moment to arrive. */}
+      {isPending && <span aria-hidden className="reading-bar absolute inset-x-0 bottom-0 h-1" />}
+    </span>
   );
 }

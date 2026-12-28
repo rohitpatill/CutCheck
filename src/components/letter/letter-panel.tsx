@@ -10,6 +10,19 @@ import { useLanguage } from "@/i18n/provider";
 
 type Copy = { state: "loading" } | { state: "done"; blocks: string[] } | { state: "failed" };
 
+/** Marks what the person still has to fill in, such as "[Your name]". */
+function WithBlanks({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\])/).map((piece, index) =>
+    index % 2 === 1 ? (
+      <mark key={index} className="marked text-ink">
+        {piece}
+      </mark>
+    ) : (
+      piece
+    ),
+  );
+}
+
 /** For browsers that refuse the clipboard, as some do inside other apps. */
 function copyTheOldWay(text: string): boolean {
   const field = document.createElement("textarea");
@@ -41,6 +54,13 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
   const [today, setToday] = useState<IsoDate>();
   const [isOwn, setIsOwn] = useState(locale !== "en");
   const [copy, setCopy] = useState<Copy>({ state: "loading" });
+  // A change of language keeps the letter open and shows the new copy first.
+  const [shownIn, setShownIn] = useState(locale);
+  if (shownIn !== locale) {
+    setShownIn(locale);
+    setIsOwn(locale !== "en");
+    setCopy({ state: "loading" });
+  }
   const [isCopied, setIsCopied] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const paper = useRef<HTMLDivElement>(null);
@@ -183,7 +203,7 @@ export function LetterPanel({ digest, parties }: { digest: Digest; parties: Part
                 const own = showsOwn && copy.state === "done" && !asPrinted;
                 return (
                   <p key={index} lang={own ? locale : "en-IN"} className="break-words">
-                    {own ? (copy.blocks[index] ?? text) : text}
+                    <WithBlanks text={own ? (copy.blocks[index] ?? text) : text} />
                   </p>
                 );
               })}

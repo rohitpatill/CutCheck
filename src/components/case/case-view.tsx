@@ -101,7 +101,6 @@ export function CaseView({
           <div className="mt-5">
             <ListenButton id="result" spoken={{ digest }} speech={speech} />
             <AskPanel
-              key={locale}
               digest={digest}
               speech={speech}
               onProof={(id) => {
@@ -130,7 +129,7 @@ export function CaseView({
         )}
         {settled && <Breakdown claim={claim} findings={settled} />}
         {/* Right after the amount: the person's next question is how to get it back. */}
-        {digest && <LetterPanel key={locale} digest={digest} parties={parties} />}
+        {digest && <LetterPanel digest={digest} parties={parties} />}
         <DeductionList
           deductions={deductions}
           findings={findings}
