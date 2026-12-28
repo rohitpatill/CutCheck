@@ -31,7 +31,7 @@ export function AskPanel({
   const t = useTranslate();
   const [text, setText] = useState("");
   // Someone who asked by voice wants to hear the answer, not press another button.
-  const { asking, ask, askAloud } = useAsk(digest, (answer) =>
+  const { asking, ask, askAloud, reset } = useAsk(digest, (answer) =>
     speech.toggle(ANSWER_ID, spokenAnswer(answer)),
   );
   // On a phone the documents cover the lower half, so the answer needs the upper one.
@@ -113,7 +113,8 @@ export function AskPanel({
         )}
       </form>
 
-      {asking.state === "idle" && (
+      {/* The examples stay after an answer: the next question is one tap away. */}
+      {!isListening && !isBusy && (
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {EXAMPLES.map((key) => (
             <li key={key}>
@@ -148,8 +149,22 @@ export function AskPanel({
           </p>
         )}
         {asking.state === "answered" && (
-          <section className="mt-3 rounded-md bg-sheet p-4">
-            <h2 className="font-semibold">{asking.question}</h2>
+          <section className="relative mt-3 rounded-md bg-sheet p-4">
+            <button
+              type="button"
+              onClick={() => {
+                if (speech.playback?.id === ANSWER_ID) speech.stop();
+                reset();
+              }}
+              aria-label={t("viewer.close")}
+              title={t("viewer.close")}
+              className="absolute top-0 right-0 grid size-11 place-items-center text-ink-soft hover:text-ink"
+            >
+              <svg viewBox="0 0 20 20" className="size-4.5 stroke-current" fill="none" aria-hidden>
+                <path d="m5 5 10 10M15 5 5 15" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </button>
+            <h2 className="pr-8 font-semibold">{asking.question}</h2>
             <p lang={asking.answer.locale} className="mt-2 max-w-[60ch]">
               {asking.answer.text}
             </p>

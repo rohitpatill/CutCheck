@@ -72,5 +72,11 @@ export function useAsk(digest: Digest, onSpokenAnswer: (answer: Answer) => void)
       if (!signal.aborted) onSpokenAnswer(answer);
     });
 
-  return { asking, ask, askAloud };
+  /** Puts the answer away. */
+  const reset = useCallback(() => {
+    controller.current?.abort();
+    setAsking({ state: "idle" });
+  }, []);
+
+  return { asking, ask, askAloud, reset };
 }
