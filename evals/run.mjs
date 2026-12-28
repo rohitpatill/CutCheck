@@ -98,4 +98,16 @@ expected.deductions.forEach(([description, , amount, , clause, stamp, contestabl
   );
 });
 console.log(`${passed} of ${total} checks passed`);
+
+// The figure that matters to a person: was each stamp right, and how would a
+// tool that questions every deduction have done on the same claim?
+const CONTESTED = ["contradicted", "unexplained"];
+const wanted = expected.deductions.map(([, , , , , stamp]) => stamp);
+const got = findings.map((finding) => finding?.stamp);
+const count = (test) => wanted.filter((stamp, index) => test(stamp, got[index])).length;
+console.log(
+  `stamps right: ${count((stamp, given) => stamp === given)} of ${wanted.length};`,
+  `insurer wrongly accused: ${count((stamp, given) => stamp === "backed" && CONTESTED.includes(given))};`,
+  `"question everything" would be right on ${count((stamp) => CONTESTED.includes(stamp))}`,
+);
 process.exitCode = passed === total ? 0 : 1;
