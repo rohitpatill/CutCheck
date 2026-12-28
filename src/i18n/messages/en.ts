@@ -29,6 +29,8 @@ export const en = {
   "intake.bill.found": "Charges found: {count}",
   "intake.policy.found": "Passages read: {count}",
   "intake.replace": "Choose another file",
+  "intake.remove": "Remove",
+  "intake.added": "{count} of 3 documents ready",
   "intake.privacy":
     "PDF, JPG or PNG. Files are sent to Sarvam AI to be read as soon as you choose them, and Sarvam may keep them for up to 45 days. CutCheck keeps no copy.",
   "intake.check": "Check the deductions",
@@ -111,6 +113,7 @@ export const en = {
 
   "speech.listen": "Listen",
   "speech.stop": "Stop",
+  "speech.pause": "Pause",
   "speech.failed": "The voice is not responding. Try again.",
 
   "ask.label": "Ask about this claim",
