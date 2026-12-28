@@ -8,12 +8,20 @@ import { useLanguage } from "@/i18n/provider";
 
 export type Playback =
   | { state: "loading"; id: string }
-  | { state: "playing"; id: string; progress: number }
+  | {
+      state: "playing";
+      id: string;
+      progress: number;
+      isPaused: boolean;
+      /** Seconds played, and the clip's length once the browser knows it. */
+      elapsed: number;
+      length: number | null;
+    }
   | { state: "failed"; id: string; error: MessageKey };
 
 export interface Speech {
   playback: Playback | null;
-  /** Starts a clip, or stops it if it is the one playing. */
+  /** Starts a clip. On the one that is playing it pauses, then goes on. */
   toggle: (id: string, spoken: Spoken) => void;
   stop: () => void;
 }
@@ -38,9 +46,15 @@ export function useSpeech(): Speech {
 
   const toggle = useCallback(
     (id: string, spoken: Spoken) => {
-      const isSame = current.current?.id === id;
+      const same = current.current?.id === id ? current.current.audio : null;
+      // A clip that has started is paused and taken up again where it was.
+      if (same && same.currentTime > 0 && !same.ended) {
+        if (same.paused) void same.play().catch(() => stop());
+        else same.pause();
+        return;
+      }
       stop();
-      if (isSame) return;
+      if (same) return;
 
       const controller = new AbortController();
       const { signal } = controller;
@@ -56,11 +70,20 @@ export function useSpeech(): Speech {
         setPlayback({ state: "failed", id, error: errorKeyOr(error, "speech.failed") });
       };
       const showProgress = () => {
-        const { currentTime, duration } = audio;
-        const progress = Number.isFinite(duration) && duration > 0 ? currentTime / duration : 0;
-        setPlayback({ state: "playing", id, progress });
+        const { currentTime, duration, paused } = audio;
+        const length = Number.isFinite(duration) && duration > 0 ? duration : null;
+        setPlayback({
+          state: "playing",
+          id,
+          progress: length ? currentTime / length : 0,
+          isPaused: paused,
+          elapsed: currentTime,
+          length,
+        });
       };
       audio.addEventListener("playing", showProgress, { signal });
+      audio.addEventListener("pause", showProgress, { signal });
+      audio.addEventListener("durationchange", showProgress, { signal });
       audio.addEventListener("timeupdate", showProgress, { signal });
       audio.addEventListener("ended", stop, { signal });
       audio.addEventListener("error", () => fail(audio.error), { signal });
