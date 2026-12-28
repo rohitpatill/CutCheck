@@ -43,11 +43,40 @@ export function DeductionList({
     if (moved !== 0) window.scrollBy({ top: moved, behavior: "instant" });
   });
 
+  // When the last stamp arrives the cuts are put in order. Each row glides to
+  // its new place, so the person can follow where it went.
+  const list = useRef<HTMLUListElement>(null);
+  const places = useRef(new Map<string, number>());
+  const order = deductions.map(({ id }) => id).join();
+  const lastOrder = useRef(order);
+  useLayoutEffect(() => {
+    const rows = [...(list.current?.querySelectorAll<HTMLElement>("[data-cut]") ?? [])];
+    const from = places.current;
+    const start = list.current?.getBoundingClientRect().top ?? 0;
+    const now = new Map(
+      rows.map((row) => [row.dataset.cut!, row.getBoundingClientRect().top - start]),
+    );
+    const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (lastOrder.current !== order && !isCalm) {
+      for (const row of rows) {
+        const moved = (from.get(row.dataset.cut!) ?? 0) - (now.get(row.dataset.cut!) ?? 0);
+        if (from.has(row.dataset.cut!) && moved !== 0) {
+          row.animate([{ transform: `translateY(${moved}px)` }, { transform: "none" }], {
+            duration: 450,
+            easing: "cubic-bezier(0.2, 0, 0, 1)",
+          });
+        }
+      }
+    }
+    lastOrder.current = order;
+    places.current = now;
+  });
+
   if (deductions.length === 0) {
     return <p className="mt-8 border-t border-line-strong pt-5">{t("case.empty")}</p>;
   }
   return (
-    <ul className="mt-8 border-t border-line-strong">
+    <ul ref={list} className="mt-8 border-t border-line-strong">
       {deductions.map((deduction) => {
         const isSelected = deduction.id === selectedId;
         const finding = findings.find(({ deductionId }) => deductionId === deduction.id);
