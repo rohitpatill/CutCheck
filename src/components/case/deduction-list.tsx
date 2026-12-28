@@ -16,6 +16,7 @@ export function DeductionList({
   findings,
   isChecking,
   selectedId,
+  isFolded,
   speech,
   onSelect,
   onOpen,
@@ -25,6 +26,8 @@ export function DeductionList({
   findings: readonly Finding[];
   isChecking: boolean;
   selectedId: string | null;
+  /** The selected cut's explanation is put away. */
+  isFolded: boolean;
   speech: Speech;
   onSelect: (id: string) => void;
   onOpen: (anchor: Anchor) => void;
@@ -92,6 +95,7 @@ export function DeductionList({
             <button
               type="button"
               aria-pressed={isSelected}
+              aria-expanded={finding ? isSelected && !isFolded : undefined}
               onClick={({ currentTarget: row }) => {
                 tapped.current = { row, top: row.getBoundingClientRect().top };
                 onSelect(deduction.id);
@@ -109,7 +113,7 @@ export function DeductionList({
               >
                 {deduction.reason ?? t("case.noReason")} ({clause})
               </span>
-              <span className="col-span-2 mt-2 flex h-7 items-center">
+              <span className="col-span-2 mt-2 flex h-7 items-center justify-between">
                 {finding ? (
                   <Stamp stamp={finding.stamp} />
                 ) : (
@@ -117,9 +121,26 @@ export function DeductionList({
                     <span aria-hidden className="reading-bar h-1 w-40 [--bar:var(--color-ink)]" />
                   )
                 )}
+                {finding && (
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden
+                    className={`size-5 shrink-0 stroke-current transition-transform duration-200 ${
+                      isSelected && !isFolded ? "rotate-180" : "text-ink-soft"
+                    }`}
+                  >
+                    <path
+                      d="m5 7.5 5 5 5-5"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
               </span>
             </button>
-            {isSelected && finding && (
+            {isSelected && !isFolded && finding && (
               <Explanation
                 deduction={deduction}
                 finding={finding}
@@ -150,7 +171,7 @@ function Explanation({
 }) {
   const t = useTranslate();
   return (
-    <div className="bg-sheet px-3 pt-3 pb-5">
+    <div className="appear bg-sheet px-3 pt-3 pb-5">
       <p className="max-w-[60ch]">{describeReason(t, finding.reason)}</p>
       <div className="mt-4 flex flex-wrap items-start gap-3">
         <ListenButton
@@ -177,7 +198,7 @@ function Explanation({
             <button
               type="button"
               onClick={() => onOpen(passage.anchor)}
-              className="text-left underline underline-offset-4 hover:text-ink"
+              className="-my-2 py-2 text-left underline underline-offset-4 hover:text-ink"
             >
               {t("case.policySays", { page: passage.anchor.page })}
             </button>

@@ -75,9 +75,16 @@ export function CaseView({
     show(next);
   };
   const speech = useSpeech();
-  const select = (id: string) => {
+  // A second tap on the open cut folds its explanation away.
+  const [isFolded, setIsFolded] = useState(false);
+  const choose = (id: string) => {
     setChosenId(id);
+    setIsFolded(false);
     setView({ tab: "proof" });
+  };
+  const select = (id: string) => {
+    if (id === selectedId) setIsFolded((folded) => !folded);
+    else choose(id);
   };
   const digest = useMemo(() => settled && toDigest(claim, settled), [claim, settled]);
   const parties = useMemo(() => {
@@ -104,7 +111,7 @@ export function CaseView({
               digest={digest}
               speech={speech}
               onProof={(id) => {
-                select(id);
+                choose(id);
                 setIsViewerOpen(true);
               }}
             />
@@ -135,6 +142,7 @@ export function CaseView({
           findings={findings}
           isChecking={verdicts.state === "checking"}
           selectedId={selectedId}
+          isFolded={isFolded}
           speech={speech}
           onSelect={select}
           onOpen={(anchor) => showFromCut({ tab: anchor.document, focus: anchor })}
