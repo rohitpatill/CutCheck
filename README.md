@@ -44,6 +44,7 @@ On 28 Dec 2026 we wrote three claims the app had never seen (`evals/cataract`, `
 - Every figure was read correctly: all totals, all 36 bill lines, all 19 amounts and cited clauses.
 - All 12 stamps where CutCheck took a side were right. Its 7 misses were all "Can't tell", so it failed by saying less, never by saying something false.
 - What it could not yet decide: a limit spread over several bill lines, a limit applied with a wrong figure, a waiting period that had already ended, a clause cited for an item it does not cover, and two conditions that the schedule itself answers.
+- After the run we fixed four of the seven: limits are now checked against the insurer's own billed figure, and ages and lengths of cover are worked out in code from the printed dates. The same three claims then gave 16 of 19, still with no wrong accusation. That second figure is not a blind result, because the fixes were made with these claims in view.
 - This is a small test on documents we wrote ourselves, with clean print and invented insurers. It is not a measure on real insurers' letters, scans or handwriting. Changes made after this run may use these three claims, so they are no longer unseen.
 
 Run it again with `npm run eval -- cataract` (then `hip`, `fracture`).
