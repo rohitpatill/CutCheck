@@ -81,6 +81,8 @@ export const en = {
   "reason.copay-over-deducted": "Your co-payment comes to {allowed}. The insurer took more.",
   "reason.limit-matches":
     "Your policy pays up to {limit} for this. The bill was {billed}, so this cut is the difference.",
+  "reason.limit-over-deducted":
+    "Your policy pays up to {limit} for this. The bill was {billed}, so only {allowed} could be cut. The insurer took more.",
   "reason.limit-differs":
     "Your policy limits this charge, but the amount taken does not match the limit we found. Ask the insurer to show its calculation.",
   "reason.condition-not-in-documents":

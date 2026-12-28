@@ -224,6 +224,38 @@ describe("limits on one item", () => {
     const [finding] = judge(claim([deduction("x", 2500)]), new Map([["x", ambulance]]));
     expect(finding).toMatchObject({ stamp: "unclear", reason: { code: "limit-differs" } });
   });
+
+  it("trusts the letter's own figure for the bill over the lines a model linked", () => {
+    const cut = { ...deduction("x", 22_000), billed: fromRupees(62_000) };
+    const cataract = evidence({
+      kind: "sublimit",
+      billLines: [line("surgery", 38_000), line("lens", 18_000), line("kit", 10_900)],
+      quotes: [{ passage: clause, text: "We pay up to Rs. 40,000 for each eye." }],
+    });
+    const [finding] = judge(claim([cut]), new Map([["x", cataract]]));
+    expect(finding).toMatchObject({ stamp: "backed", reason: { code: "limit-matches" } });
+  });
+
+  it("holds the insurer to its own figure when it cut more than the limit leaves", () => {
+    const cut = { ...deduction("x", 2200), billed: fromRupees(3500) };
+    const [finding] = judge(claim([cut]), new Map([["x", ambulance]]));
+    expect(finding).toMatchObject({
+      stamp: "contradicted",
+      reason: { code: "limit-over-deducted", allowed: fromRupees(1500) },
+      contestable: fromRupees(700),
+    });
+  });
+
+  it("accuses no one when the wording holds more than one figure", () => {
+    const cut = { ...deduction("x", 2200), billed: fromRupees(3500) };
+    const two = evidence({
+      kind: "sublimit",
+      billLines: [line("ambulance", 3500)],
+      quotes: [{ passage: clause, text: "Up to Rs. 2,000 by road and Rs. 5,000 by air." }],
+    });
+    const [finding] = judge(claim([cut]), new Map([["x", two]]));
+    expect(finding).toMatchObject({ stamp: "unclear", reason: { code: "limit-differs" } });
+  });
 });
 
 describe("judgeSoFar", () => {

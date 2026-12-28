@@ -31,6 +31,7 @@ export type Reason =
   | { code: "copay-matches"; percent: number; base: Paise }
   | { code: "copay-over-deducted"; allowed: Paise }
   | { code: "limit-matches"; limit: Paise; billed: Paise }
+  | { code: "limit-over-deducted"; limit: Paise; billed: Paise; allowed: Paise }
   | { code: "limit-differs" }
   | { code: "condition-not-in-documents" }
   | { code: "clause-permits" }
@@ -190,18 +191,34 @@ function decide(
       );
     }
     case "sublimit": {
-      if (billLines.length === 0) return unclear("figures-missing");
-      const billed = sum(billLines.map((line) => line.amount));
-      const limit = quotes
-        .flatMap(({ text }) => rupeeAmounts(text))
-        .find((candidate) => Math.abs(billed - candidate - amount) <= ROUNDING);
-      return limit === undefined
-        ? unclear("limit-differs")
-        : {
+      const limits = [...new Set(quotes.flatMap(({ text }) => rupeeAmounts(text)))];
+      const stated = deduction.billed ?? null;
+      const linked = billLines.length > 0 ? sum(billLines.map((line) => line.amount)) : null;
+      for (const billed of [stated, linked]) {
+        const limit = limits.find(
+          (candidate) => billed !== null && Math.abs(billed - candidate - amount) <= ROUNDING,
+        );
+        if (billed !== null && limit !== undefined) {
+          return {
             stamp: "backed",
             reason: { code: "limit-matches", limit, billed },
             contestable: ZERO,
           };
+        }
+      }
+      // Only the insurer's own figure for the bill and a single limit in the wording
+      // leave no room for a mistake of ours, so only then is the insurer held to them.
+      const [limit] = limits;
+      if (stated === null || limit === undefined || limits.length > 1 || stated <= limit) {
+        return unclear("limit-differs");
+      }
+      const allowed = subtract(stated, limit);
+      return against(amount, allowed, { code: "limit-matches", limit, billed: stated }, () => ({
+        code: "limit-over-deducted",
+        limit,
+        billed: stated,
+        allowed,
+      }));
     }
     default:
       return { stamp: "backed", reason: { code: "clause-permits" }, contestable: ZERO };

@@ -60,6 +60,11 @@ function objection({ stamp, reason }: Cut): [string, string] | null {
         `My policy allows a room rent deduction of ${formatRupees(reason.allowed)} only.`,
         pay,
       ];
+    case "limit-over-deducted":
+      return [
+        `My policy pays up to ${formatRupees(reason.limit)} for this, and your letter puts the bill at ${formatRupees(reason.billed)}, so only ${formatRupees(reason.allowed)} can be deducted.`,
+        pay,
+      ];
     case "copay-over-deducted":
       return [`The co-payment under my policy comes to ${formatRupees(reason.allowed)} only.`, pay];
     case "no-clause-given":
