@@ -58,7 +58,11 @@ export function Pages({
   }
   return (
     <>
-      <div ref={scroller} className="min-h-0 flex-1 overflow-auto overscroll-contain bg-paper" tabIndex={0}>
+      <div
+        ref={scroller}
+        className="min-h-0 flex-1 overflow-auto overscroll-contain bg-paper"
+        tabIndex={0}
+      >
         <div className="relative min-w-[640px] lg:min-w-0">
           <PageImage
             document={document}
