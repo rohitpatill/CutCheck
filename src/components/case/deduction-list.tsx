@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
 import { ListenButton } from "@/components/speech/listen-button";
 import type { Speech } from "@/components/speech/use-speech";
 import type { Anchor, Deduction } from "@/domain/claim";
@@ -29,6 +32,17 @@ export function DeductionList({
   onProof: () => void;
 }) {
   const t = useTranslate();
+  // Closing the open cut above shortens the page. The tapped row must stay
+  // under the finger, so the page is moved by as much as the row moved.
+  const tapped = useRef<{ row: HTMLElement; top: number }>(undefined);
+  useLayoutEffect(() => {
+    const last = tapped.current;
+    tapped.current = undefined;
+    if (!last) return;
+    const moved = last.row.getBoundingClientRect().top - last.top;
+    if (moved !== 0) window.scrollBy({ top: moved, behavior: "instant" });
+  });
+
   if (deductions.length === 0) {
     return <p className="mt-8 border-t border-line-strong pt-5">{t("case.empty")}</p>;
   }
@@ -41,11 +55,18 @@ export function DeductionList({
           ? t("case.clause", { number: deduction.citedClause })
           : t("case.noClause");
         return (
-          <li key={deduction.id} className="border-b border-line">
+          <li
+            key={deduction.id}
+            data-cut={deduction.id}
+            className="scroll-mt-2 border-b border-line"
+          >
             <button
               type="button"
               aria-pressed={isSelected}
-              onClick={() => onSelect(deduction.id)}
+              onClick={({ currentTarget: row }) => {
+                tapped.current = { row, top: row.getBoundingClientRect().top };
+                onSelect(deduction.id);
+              }}
               className={`grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-3 py-3.5 text-left transition-colors ${
                 isSelected ? "bg-marker" : "hover:bg-marker-soft"
               }`}
