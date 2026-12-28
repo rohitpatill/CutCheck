@@ -44,9 +44,9 @@ const printed = (text: string): Block => ({ text, asPrinted: true });
 /** What the policyholder says about a cut, and what they ask for. Null when the cut stands. */
 function objection({ stamp, reason }: Cut): [string, string] | null {
   const pay =
-    "Please pay this amount, or state the specific term of my policy that permits the deduction.";
+    "Please pay this amount, or state the specific clause of my policy that permits the deduction.";
   const show =
-    "Please show how this amount was worked out and which term of my policy it rests on.";
+    "Please show how this amount was worked out and which clause of my policy it rests on.";
   switch (reason.code) {
     case "proportion-not-allowed-here":
       return [
@@ -70,12 +70,12 @@ function objection({ stamp, reason }: Cut): [string, string] | null {
     case "no-clause-given":
       return [
         "Your letter does not state the clause of my policy that this deduction is based on.",
-        "Please state the specific term relied on and list the items that were deducted.",
+        "Please state the specific clause relied on and list the items that were deducted.",
       ];
     case "no-rate-comparison":
       return [
         "Your letter says that the charge is too high but gives no rates to compare it with.",
-        "Please share the rates this charge was compared with and the term of my policy relied on.",
+        "Please share the rates this charge was compared with and the clause of my policy relied on.",
       ];
     case "condition-not-in-documents":
       return [
