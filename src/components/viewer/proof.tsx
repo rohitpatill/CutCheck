@@ -1,6 +1,7 @@
 "use client";
 
 import type { Anchor, DocumentKind } from "@/domain/claim";
+import { useIsWide } from "@/components/use-is-wide";
 import { toBands } from "@/domain/crop";
 import { useTranslate } from "@/i18n/provider";
 import { PageCrop } from "./page-crop";
@@ -26,8 +27,8 @@ export function Proof({
     return <p className="p-6 text-sm text-ink-soft">{t("viewer.noProof")}</p>;
   }
   return (
-    <div className="min-h-0 flex-1 overflow-auto bg-paper" tabIndex={0}>
-      <div className="min-w-[600px] space-y-5 py-4 lg:min-w-0">
+    <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-paper" tabIndex={0}>
+      <div className="space-y-5 py-4">
         {(["letter", "policy", "bill"] as const).map((kind) =>
           anchors[kind].length > 0 ? (
             <Source
@@ -64,6 +65,7 @@ function Source({
 }) {
   const document = useDocument(source);
   const t = useTranslate();
+  const isWide = useIsWide();
   const place = (page: number) => t("viewer.place", { document: t(`viewer.${kind}`), page });
 
   if (document.type === "failed") {
@@ -84,7 +86,7 @@ function Source({
       {document.type === "loading" ? (
         <div className="h-20 bg-sheet" />
       ) : (
-        <PageCrop document={document} band={band} alt={place(band.page)} />
+        <PageCrop document={document} band={band} alt={place(band.page)} fitMarks={!isWide} />
       )}
     </section>
   ));
