@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { CaseView } from "@/components/case/case-view";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { DocumentSources } from "@/components/viewer/document-viewer";
 import { type Claim, DOCUMENT_KINDS } from "@/domain/claim";
@@ -41,7 +42,7 @@ export function Intake({ children }: { children: ReactNode }) {
   const isReady = claim !== null;
 
   useEffect(() => {
-    if (isOpen) window.scrollTo(0, 0);
+    if (isOpen) window.scrollTo({ top: 0, behavior: "instant" });
   }, [isOpen]);
 
   // A reload would lose the documents, so the browser asks before leaving.
@@ -66,7 +67,7 @@ export function Intake({ children }: { children: ReactNode }) {
         <SiteHeader>
           <button
             type="button"
-            className="text-right text-sm leading-snug font-semibold underline underline-offset-4"
+            className="-my-2 py-2 text-right text-sm leading-snug font-semibold underline underline-offset-4"
             onClick={() => setIsOpen(false)}
           >
             {t("intake.change")}
@@ -119,12 +120,13 @@ export function Intake({ children }: { children: ReactNode }) {
             >
               {t("intake.check")}
             </button>
-            <Link href="/sample" className="font-semibold underline underline-offset-4">
+            <Link href="/sample" className="-my-2 py-2 font-semibold underline underline-offset-4">
               {t("intake.sample")}
             </Link>
           </div>
         </div>
       </section>
+      <SiteFooter />
     </>
   );
 }
