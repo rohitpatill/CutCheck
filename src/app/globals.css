@@ -92,6 +92,16 @@
   animation: reading 1.6s ease-in-out infinite alternate;
 }
 
+@utility fade-in {
+  animation: fade-in 200ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes reading {
   from {
     background-position: 0 0;

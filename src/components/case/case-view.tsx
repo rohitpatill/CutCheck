@@ -63,6 +63,17 @@ export function CaseView({
     setView(next);
     setIsViewerOpen(true);
   };
+  // The sheet covers the lower part of a phone, so the cut it is about moves
+  // to the top, where its words stay readable above the sheet.
+  const showFromCut = (next: View) => {
+    if (selectedId && window.matchMedia("(max-width: 1023px)").matches) {
+      const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document
+        .querySelector(`[data-cut="${CSS.escape(selectedId)}"]`)
+        ?.scrollIntoView({ behavior: isCalm ? "auto" : "smooth" });
+    }
+    show(next);
+  };
   const speech = useSpeech();
   const select = (id: string) => {
     setChosenId(id);
@@ -127,8 +138,8 @@ export function CaseView({
           selectedId={selectedId}
           speech={speech}
           onSelect={select}
-          onOpen={(anchor) => show({ tab: anchor.document, focus: anchor })}
-          onProof={() => show({ tab: "proof" })}
+          onOpen={(anchor) => showFromCut({ tab: anchor.document, focus: anchor })}
+          onProof={() => showFromCut({ tab: "proof" })}
         />
         <Checks checks={reconcile(letter, bill)} />
         <p className="mt-6 text-sm text-ink-soft">{t("case.disclaimer")}</p>
