@@ -25,6 +25,8 @@ const CAREFUL: Attempts = ["low", "low", null];
  * Asks Sarvam 105B for JSON of a fixed shape and validates the reply. The model
  * sometimes reasons until its tokens run out. Another try usually works, and an
  * answer without reasoning is much weaker, so that is only the last resort.
+ * When the shared model is so busy that a reply times out, the quick answer is
+ * asked for at once: a weaker answer is checked again later, a missing one is not.
  *
  * The shape is described in the prompt instead of `response_format`: enforcing a
  * schema stops the model from reasoning first, which made its answers much worse.
@@ -36,7 +38,10 @@ export async function askForJson<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const shape = JSON.stringify(z.toJSONSchema(schema, { target: "draft-7" }));
 
+  let isSlow = false;
   for (const reasoning of attempts) {
+    // A model too busy to reason in time will not manage it on the next try either.
+    if (isSlow && reasoning !== null) continue;
     const response = await sarvam()
       .chat.completions({
         model: "sarvam-105b",
@@ -57,8 +62,13 @@ export async function askForJson<T extends z.ZodType>(
         max_tokens: 10_000,
       })
       .catch((error: unknown) => {
-        // The SDK retries failed requests, but not a reply that breaks off half way.
+        // The SDK retries failed requests, but not a reply that breaks off half way
+        // and not one that takes too long.
         if (error instanceof TypeError) return null;
+        if (error instanceof Error && error.name === "SarvamAITimeoutError") {
+          isSlow = true;
+          return null;
+        }
         throw error;
       });
     const choice = response?.choices[0];

@@ -35,6 +35,16 @@ describe("askForJson", () => {
     ]);
   });
 
+  it("asks without reasoning as soon as a reply takes too long", async () => {
+    const slow = Object.assign(new Error("timeout"), { name: "SarvamAITimeoutError" });
+    completions.mockRejectedValueOnce(slow).mockResolvedValueOnce(reply('{"ok": true}'));
+    await expect(ask()).resolves.toEqual({ ok: true });
+    expect(completions.mock.calls.map(([request]) => request.reasoning_effort)).toEqual([
+      "low",
+      null,
+    ]);
+  });
+
   it("gives up when every reply has the wrong shape", async () => {
     completions.mockResolvedValue(reply('{"ok": "maybe"}'));
     await expect(ask()).rejects.toThrow(/did not finish/);
