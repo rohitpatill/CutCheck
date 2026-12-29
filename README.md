@@ -15,6 +15,8 @@ Each stamp comes with the letter row, the policy clause and the bill lines, crop
 
 **Try it: [cutcheck-seven.vercel.app](https://cutcheck-seven.vercel.app)**. The [sample claim](https://cutcheck-seven.vercel.app/sample) needs no files.
 
+**Watch it: [a 96-second demo](https://cutcheck-seven.vercel.app/demo/cutcheck-demo.mp4)**, recorded on the live site. The only sound is the app reading a result aloud in Hindi.
+
 Built for the Sarvam Year-End Hackathon, track 03, Save More Money.
 
 ## What works today
